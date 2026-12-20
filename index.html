@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smithing Shop</title>
+<meta name="claude:search" content="Smithing Shop is an idle blacksmith game for phones. You mine copper, iron, silver, gold and mithril ore, then hammer swords, axes, shields and helmets on an anvil for customers who walk into your forge. Upgrades add miners, bigger bellows and more customers, and miners keep digging while you are away. Dark forge look with glowing embers, like a forge or crafting clicker game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'%3E%3Cpath d='M14 30H150Q182 30 196 18Q192 52 150 56H134V72H122L134 100H150V118H50V100H66L78 72H66V56H36Q16 52 14 30Z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16120f;--panel:#241d19;--panel2:#2f2620;--line:#3d322a;--ink:#f4eadc;--mut:#b6a594;--ember:#ff7a1a;--gold:#f2c230;--red:#e0543a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Pirata One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:30px;margin:22px 0 10px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--ember);color:#1d0f05;font-weight:800;white-space:nowrap}
+.btn.alt{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{background:#3a302a;color:#857565;cursor:default}
+main{max-width:720px;margin:0 auto;padding:12px 16px calc(96px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:#16120fee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.top{max-width:688px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.logo{width:44px;color:var(--ember);flex:none}
+h1{font-size:34px;flex:1}
+.money{text-align:right;line-height:1.2}
+.money b{font-size:22px;color:var(--gold)}
+.money span{display:block;font-size:13px;color:var(--mut)}
+.ores{max-width:688px;margin:8px auto 0;display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px 10px 3px 6px;font-size:14px;font-weight:600}
+.chip svg{width:18px;height:18px}
+</style>
+<header>
+  <div class="top">
+    <svg class="logo" viewBox="0 0 200 130" aria-hidden="true"><path d="M14 30H150Q182 30 196 18Q192 52 150 56H134V72H122L134 100H150V118H50V100H66L78 72H66V56H36Q16 52 14 30Z" fill="currentColor"/></svg>
+    <h1>Smithing Shop</h1>
+    <div class="money"><b id="gold">0</b> gold<span id="rep">★ 0 reputation</span></div>
+  </div>
+  <div class="ores" id="oreRow"></div>
+</header>
+
+<main>
+
+<style>
+.scene{position:relative;height:clamp(240px,44vh,360px);border-radius:20px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;border:1px solid var(--line);
+background:radial-gradient(ellipse at 50% 100%,#ff7a1a40,transparent 62%),repeating-linear-gradient(0deg,#00000030 0 2px,transparent 2px 26px),repeating-linear-gradient(90deg,#00000022 0 2px,transparent 2px 52px),linear-gradient(#2a1f19,#33231a 74%,#1c1511 74%)}
+.furnace{position:absolute;right:4%;bottom:26%;width:26%;max-width:150px}
+.fire{animation:flick 1.4s ease-in-out infinite alternate}
+@keyframes flick{from{opacity:.75}to{opacity:1}}
+.label{position:absolute;left:14px;top:12px;right:14px;font-weight:700;font-size:15px;text-shadow:0 1px 3px #000}
+.label small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.anvilWrap{position:absolute;left:50%;bottom:9%;width:min(58%,300px);transform:translateX(-50%)}
+.onAnvil{position:absolute;left:50%;bottom:84%;width:38%;transform:translateX(-50%);filter:drop-shadow(0 0 10px #ff7a1acc)}
+.onAnvil svg{display:block;width:100%}
+.pbar{position:absolute;left:14px;right:14px;bottom:12px;height:10px;border-radius:9px;background:#00000070;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--gold));border-radius:9px}
+.hint{position:absolute;right:14px;top:12px;font-size:13px;color:var(--mut);text-shadow:0 1px 3px #000}
+.label + .hint{top:auto;bottom:28px;left:14px;right:auto}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;background:var(--gold);box-shadow:0 0 8px var(--ember)}
+.pop{position:absolute;pointer-events:none;font-weight:800;color:var(--gold);text-shadow:0 1px 3px #000}
+.card{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.card.busy{border-color:var(--ember)}
+.face{width:52px;height:52px;border-radius:12px;background:var(--panel2)}
+.want{display:flex;align-items:center;gap:6px;font-weight:700}
+.want svg{width:26px;height:26px;flex:none}
+.gem{width:16px;height:16px;vertical-align:-3px}
+.gc{color:var(--gold);font-weight:700}
+.pat{grid-column:1/-1;height:5px;border-radius:5px;background:#00000060;overflow:hidden}
+.pat i{display:block;height:100%;background:#7fae5a;border-radius:5px}
+.pat i.low{background:var(--red)}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:18px;text-align:center;color:var(--mut)}
+</style>
+<section id="v-shop">
+  <div class="scene" id="forge" role="button" aria-label="Anvil: tap to hammer">
+    <svg class="furnace" viewBox="0 0 120 140" aria-hidden="true">
+      <defs><radialGradient id="fireG" cx=".5" cy=".85" r=".8"><stop offset="0" stop-color="#ffe08a"/><stop offset=".45" stop-color="#ff7a1a"/><stop offset="1" stop-color="#6e1a06"/></radialGradient></defs>
+      <path d="M8 140V60Q8 8 60 8Q112 8 112 60V140Z" fill="#4a3529" stroke="#1d1410" stroke-width="4"/>
+      <path d="M8 60Q8 8 60 8Q112 8 112 60" fill="none" stroke="#5c4232" stroke-width="10" stroke-dasharray="14 4"/>
+      <path class="fire" d="M30 140V78Q30 42 60 42Q90 42 90 78V140Z" fill="url(#fireG)"/>
+    </svg>
+    <div class="label" id="fLabel"></div>
+    <div class="hint" id="fHint"></div>
+    <div class="anvilWrap" id="anvil">
+      <div class="onAnvil" id="onAnvil"></div>
+      <svg viewBox="0 0 200 130" aria-hidden="true">
+        <defs><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a929b"/><stop offset=".25" stop-color="#4d545b"/><stop offset="1" stop-color="#23272b"/></linearGradient></defs>
+        <path d="M14 30H150Q182 30 196 18Q192 52 150 56H134V72H122L134 100H150V118H50V100H66L78 72H66V56H36Q16 52 14 30Z" fill="url(#steel)" stroke="#121416" stroke-width="3"/>
+        <path d="M18 31H150Q178 31 192 21" stroke="#c9d1d9" stroke-width="3" fill="none" opacity=".7"/>
+        <rect x="40" y="118" width="120" height="10" rx="3" fill="#4a3220"/>
+      </svg>
+    </div>
+    <div class="pbar"><i id="fBar"></i></div>
+  </div>
+  <h2>Orders</h2>
+  <div id="orders"></div>
+  <p class="mut sm" id="nextC"></p>
+</section>
+
+<style>
+.veins{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.vein{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-weight:700}
+.vein[aria-pressed=true]{border-color:var(--ember);background:#3a2418}
+.vein:disabled{opacity:.45;cursor:default}
+.vein svg{width:20px;height:20px}
+.cave{background:radial-gradient(ellipse at 50% 60%,#ffffff12,transparent 60%),linear-gradient(#1a1714,#26201b 76%,#151210 76%)}
+.rock{position:absolute;left:50%;top:54%;width:min(64%,320px);transform:translate(-50%,-50%)}
+.rock svg{display:block;width:100%}
+.lamp{position:absolute;left:8%;top:18%;width:10px;height:10px;border-radius:50%;background:#ffd36b;box-shadow:0 0 30px 14px #ffb34a55}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:22px}
+</style>
+<section id="v-mine" hidden>
+  <div class="veins" id="veins"></div>
+  <div class="scene cave" id="mine" role="button" aria-label="Rock: tap to mine">
+    <div class="lamp"></div>
+    <div class="label" id="mLabel"></div>
+    <div class="hint">Tap the rock to mine</div>
+    <div class="rock" id="rock"></div>
+    <div class="pbar"><i id="hpBar"></i></div>
+  </div>
+  <div class="stats" id="mStats"></div>
+</section>
+
+<style>
+.up{grid-template-columns:48px minmax(0,1fr) auto}
+.up .ic{width:48px;height:48px;border-radius:12px;background:var(--panel2);padding:4px}
+.up b{display:block}
+.lv{font-size:13px;color:var(--ember);font-weight:700}
+.reset{margin-top:18px;width:100%}
+</style>
+<section id="v-ups" hidden>
+  <h2 style="margin-top:4px">Upgrades</h2>
+  <div id="ups"></div>
+  <button class="btn alt reset" id="reset">Start over</button>
+</section>
+
+</main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#120f0cf5;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;background:none;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:13px;font-weight:700}
+nav button svg{width:28px;height:22px}
+nav button[aria-current=true]{color:var(--ember)}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:7;background:#2f2620;border:1px solid var(--ember);border-radius:12px;padding:10px 16px;font-size:15px;font-weight:600;max-width:calc(100vw - 32px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<nav>
+  <button data-tab="shop" aria-current="true"><svg viewBox="0 0 200 130"><path d="M14 30H150Q182 30 196 18Q192 52 150 56H134V72H122L134 100H150V118H50V100H66L78 72H66V56H36Q16 52 14 30Z" fill="currentColor"/></svg>Forge</button>
+  <button data-tab="mine"><svg viewBox="0 0 48 40"><path d="M6 14Q24 0 42 14Q24 7 6 14Z" fill="currentColor"/><rect x="22" y="9" width="4" height="30" rx="2" fill="currentColor"/></svg>Mine</button>
+  <button data-tab="ups"><svg viewBox="0 0 48 40"><path d="M24 4L40 22H30V38H18V22H8Z" fill="currentColor"/></svg>Upgrades</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const ORES=[
+  {id:'copper',n:'Copper',c:'#d07a3c',hp:4,m:1},
+  {id:'iron',n:'Iron',c:'#a3adb8',hp:7,m:2.2},
+  {id:'silver',n:'Silver',c:'#e6edf3',hp:11,m:4},
+  {id:'gold',n:'Gold',c:'#f2c230',hp:16,m:7},
+  {id:'mithril',n:'Mithril',c:'#5fd8d2',hp:24,m:12}];
+const ITEMS=[
+  {id:'dagger',n:'Dagger',bars:2,t:3,v:6},
+  {id:'axe',n:'Axe',bars:3,t:5,v:10},
+  {id:'sword',n:'Sword',bars:4,t:6,v:14},
+  {id:'helmet',n:'Helmet',bars:5,t:8,v:18},
+  {id:'shield',n:'Shield',bars:6,t:9,v:22}];
+const NAMES=['Bram','Elsa','Hilde','Tomas','Ivo','Mara','Sven','Greta','Otto','Lina','Rolf','Ada','Finn','Wren','Jorik','Nell'];
+const JOBS=['knight','farmer','hunter','guard','adventurer'];
+const SKIN=['#f1c7a1','#d9a47a','#b07a52','#7d5236','#f6d6bd'];
+const SHIRT=['#4f6d8f','#7a3b3b','#4c6b3c','#6b4f7a','#8a6a3a'];
+const O=Object.fromEntries(ORES.map((o,i)=>[o.id,{...o,i}]));
+const I=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
+const KEY='smithing-shop-v1';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+let S, dirty={};
+const mark=(...k)=>k.forEach(x=>dirty[x]=1);
+
+const fresh=()=>({gold:0,rep:0,ore:Object.fromEntries(ORES.map(o=>[o.id,0])),unlocked:1,vein:'copper',rockHp:4,
+  lv:{pick:0,miners:0,bellows:0,hammer:0,sign:0,stalls:0},orders:[],craft:null,next:3,last:Date.now(),sold:0,uid:1,tab:'shop'});
+
+const fmt=n=>n<1000?String(Math.floor(n)):n<1e6?(n/1e3).toFixed(n<1e4?1:0)+'k':(n/1e6).toFixed(1)+'M';
+const dark=h=>{const n=parseInt(h.slice(1),16),f=x=>Math.round(x*.55);return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+const gem=(o,cls='gem')=>`<svg class="${cls}" viewBox="0 0 24 24"><path d="M12 3L21 9L18 20L6 21L3 10Z" fill="${o.c}" stroke="${dark(o.c)}" stroke-width="2"/><path d="M8 9L12 6" stroke="#fff" stroke-width="1.5" opacity=".6"/></svg>`;
+
+function itemSVG(id,c){
+  const d=dark(c),w='#6b4a2b',g='#4a3220';
+  const p={
+    dagger:`<path d="M24 10L27.5 15V30H20.5V15Z" fill="${c}" stroke="${d}" stroke-width="1.5"/><rect x="16" y="30" width="16" height="3.5" rx="1.7" fill="${w}"/><rect x="22" y="33.5" width="4" height="8" fill="${g}"/><circle cx="24" cy="43" r="2.5" fill="${c}"/>`,
+    sword:`<path d="M24 2L28 8V30H20V8Z" fill="${c}" stroke="${d}" stroke-width="1.5"/><path d="M24 8V28" stroke="${d}" stroke-width="1"/><rect x="13" y="30" width="22" height="4" rx="2" fill="${w}"/><rect x="22" y="34" width="4" height="8" fill="${g}"/><circle cx="24" cy="44" r="2.6" fill="${c}"/>`,
+    axe:`<rect x="22" y="6" width="4" height="38" rx="2" fill="#7a5530"/><path d="M26 9Q42 6 43 24Q35 20 26 23Z" fill="${c}" stroke="${d}" stroke-width="1.5"/><path d="M22 11L15 13V20L22 20Z" fill="${c}" stroke="${d}" stroke-width="1.5"/>`,
+    shield:`<path d="M24 4L41 10Q41 32 24 44Q7 32 7 10Z" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M24 10V38M13 18H35" stroke="${d}" stroke-width="2.5"/>`,
+    helmet:`<path d="M9 32Q9 9 24 9Q39 9 39 32V38H29V26H19V38H9Z" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M24 9V4" stroke="#b83a2a" stroke-width="4" stroke-linecap="round"/><path d="M19 26H29" stroke="${d}" stroke-width="2"/>`};
+  return `<svg viewBox="0 0 48 48">${p[id]}</svg>`;
+}
+const HATS={
+  knight:'<path d="M13 22Q13 9 24 9Q35 9 35 22V25H13Z" fill="#9aa3ad"/><path d="M15 21H33" stroke="#3a3f45" stroke-width="2"/><rect x="22" y="4" width="4" height="7" rx="2" fill="#c0392b"/>',
+  farmer:'<ellipse cx="24" cy="14" rx="17" ry="3.5" fill="#d9b45a"/><path d="M16 14Q16 5 24 5Q32 5 32 14Z" fill="#e3c26a"/>',
+  hunter:'<path d="M11 28Q11 7 24 7Q37 7 37 28H33Q33 14 24 14Q15 14 15 28Z" fill="#3f6b3a"/>',
+  guard:'<path d="M14 15Q14 7 24 7Q34 7 34 15Z" fill="#a83232"/><rect x="12" y="14" width="24" height="3.5" rx="1.7" fill="#6e1f1f"/>',
+  adventurer:'<path d="M14 15Q16 8 24 8Q32 8 34 15Z" fill="#8a5a33"/><path d="M33 12L41 15L34 18Z" fill="#8a5a33"/>',
+  miner:'<path d="M13 19Q13 8 24 8Q35 8 35 19Z" fill="#e0b13a"/><circle cx="24" cy="12" r="3" fill="#fff6c8"/>'};
+const face=(o,cls='face')=>`<svg class="${cls}" viewBox="0 0 48 48"><path d="M8 48Q8 34 24 34Q40 34 40 48Z" fill="${o.shirt}"/><circle cx="24" cy="22" r="10" fill="${o.skin}"/><circle cx="20.5" cy="22" r="1.4" fill="#2a1a10"/><circle cx="27.5" cy="22" r="1.4" fill="#2a1a10"/><path d="M21 27Q24 29 27 27" stroke="#2a1a10" stroke-width="1.2" fill="none"/>${HATS[o.job]}</svg>`;
+
+// ----- rules -----
+const tapPow=l=>+(0.6*(1+0.5*l)).toFixed(1);
+const iv=l=>Math.max(4,Math.round(14*0.85**l));
+const cap=()=>2+S.lv.stalls;
+const forgeRate=()=>1+0.25*S.lv.bellows;
+const DEEP=[60,400,2500,15000];
+const UPS=[
+  {id:'pick',n:'Sharper pickaxe',d:l=>`${l+1} → ${l+2} damage per tap`,c:l=>15*1.7**l,ic:'<path d="M6 16Q24 2 42 16Q24 9 6 16Z" fill="#a3adb8"/><rect x="22" y="11" width="4" height="32" rx="2" fill="#7a5530"/>'},
+  {id:'miners',n:'Hire a miner',d:l=>`${l} → ${l+1} miners dig on their own`,c:l=>30*1.55**l,ic:null},
+  {id:'deep',n:'Dig deeper',d:()=>S.unlocked<5?`Find the ${ORES[S.unlocked].n.toLowerCase()} vein`:'Every vein found',c:()=>DEEP[S.unlocked-1],max:()=>S.unlocked>=5,ic:null},
+  {id:'bellows',n:'Bigger bellows',d:l=>`Forge works at ${100+25*l}% → ${125+25*l}% on its own`,c:l=>40*1.8**l,ic:'<path d="M6 14L30 7V41L6 34Z" fill="#8a5a33"/><path d="M10 24H26" stroke="#5a3a20" stroke-width="2"/><path d="M30 20L43 22V26L30 28Z" fill="#a3adb8"/>'},
+  {id:'hammer',n:'Heavier hammer',d:l=>`Each tap forges ${tapPow(l)}s → ${tapPow(l+1)}s`,c:l=>25*1.7**l,ic:'<rect x="10" y="7" width="28" height="13" rx="2" fill="#a3adb8"/><rect x="22" y="20" width="4" height="23" rx="2" fill="#7a5530"/>'},
+  {id:'sign',n:'Painted sign',d:l=>`A customer every ${iv(l)}s → ${iv(l+1)}s`,c:l=>50*1.9**l,max:l=>l>=8,ic:'<rect x="7" y="9" width="34" height="21" rx="3" fill="#b07a3e"/><path d="M14 20H34" stroke="#ff7a1a" stroke-width="3"/><rect x="22" y="30" width="4" height="13" fill="#6b4a2b"/>'},
+  {id:'stalls',n:'Bigger counter',d:l=>`${2+l} → ${3+l} customers can wait`,c:l=>120*2.5**l,max:l=>l>=3,ic:'<rect x="5" y="18" width="38" height="8" rx="2" fill="#b07a3e"/><rect x="9" y="26" width="5" height="16" fill="#6b4a2b"/><rect x="34" y="26" width="5" height="16" fill="#6b4a2b"/>'}];
+const lvl=u=>u.id==='deep'?S.unlocked-1:S.lv[u.id];
+
+// ----- toast & effects -----
+let tt;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
+function sparks(box,x,y,n=8){
+  if(RM)return;
+  for(let i=0;i<n;i++){const s=document.createElement('i');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';box.appendChild(s);
+    const a=Math.random()*Math.PI-Math.PI,r=30+Math.random()*60;
+    s.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+20}px)`,opacity:0}],{duration:450+Math.random()*250,easing:'ease-out'}).onfinish=()=>s.remove()}
+}
+function pop(box,x,y,text){
+  const p=document.createElement('div');p.className='pop';p.textContent=text;p.style.left=x+'px';p.style.top=y+'px';box.appendChild(p);
+  if(RM){setTimeout(()=>p.remove(),700);return}
+  p.animate([{transform:'translate(-50%,0)',opacity:1},{transform:'translate(-50%,-40px)',opacity:0}],{duration:800,easing:'ease-out'}).onfinish=()=>p.remove()
+}
+const bump=el=>RM||el.animate([{transform:el.style.transform+' scale(1)'},{transform:el.style.transform+' scale(.96)'},{transform:el.style.transform+' scale(1)'}],{duration:120});
+
+// ----- game actions -----
+function spawn(){
+  if(S.orders.length>=cap())return;
+  const tier=Math.min(S.unlocked-1,Math.floor(Math.random()**0.75*S.unlocked));
+  const it=ITEMS[Math.floor(Math.random()*ITEMS.length)],or=ORES[tier];
+  const r=a=>a[Math.floor(Math.random()*a.length)];
+  const max=60+Math.random()*40;
+  S.orders.push({id:S.uid++,name:r(NAMES),job:r(JOBS),skin:r(SKIN),shirt:r(SHIRT),item:it.id,ore:or.id,
+    reward:Math.round(it.v*or.m*(1+S.rep*0.02)),pat:max,max});
+  mark('orders');
+}
+function startCraft(id){
+  const o=S.orders.find(x=>x.id===id);if(!o||S.craft)return;
+  const it=I[o.item];if(S.ore[o.ore]<it.bars)return;
+  S.ore[o.ore]-=it.bars;
+  S.craft={id,t:0,total:it.t*(1+0.35*O[o.ore].i)};
+  mark('orders','forge','head');
+}
+function finish(){
+  const o=S.orders.find(x=>x.id===S.craft.id);S.craft=null;
+  if(o){S.gold+=o.reward;S.rep++;S.sold++;S.orders=S.orders.filter(x=>x!==o);
+    toast(`${o.name} paid ${fmt(o.reward)} gold for the ${O[o.ore].n} ${I[o.item].n}`)}
+  mark('orders','forge','head','ups');
+}
+function hit(dmg){
+  const o=O[S.vein];let got=0;S.rockHp-=dmg;
+  while(S.rockHp<=0){S.ore[S.vein]++;S.rockHp+=o.hp;got++}
+  if(got)mark('head','orders','mineStats');
+  return got;
+}
+function hammer(){
+  if(!S.craft){toast(S.orders.length?'Pick an order below to start forging':'Wait for a customer to walk in');return false}
+  S.craft.t+=tapPow(S.lv.hammer);
+  if(S.craft.t>=S.craft.total)finish();
+  return true;
+}
+function buy(id){
+  const u=UPS.find(x=>x.id===id),l=lvl(u);
+  if(u.max&&u.max(l))return;
+  const c=Math.round(u.c(l));if(S.gold<c)return;
+  S.gold-=c;
+  if(id==='deep'){S.unlocked++;toast(`You found a ${ORES[S.unlocked-1].n.toLowerCase()} vein!`)}
+  else S.lv[id]++;
+  if(id==='miners'&&S.lv.miners===1)toast('Your first miner is digging. Pick their vein in the Mine.');
+  mark('head','ups','mineStats','orders','veins');
+}
+function catchUp(sec){
+  S.last=Date.now();
+  sec=Math.min(sec,8*3600);if(sec<2)return;
+  const msgs=[];
+  if(S.lv.miners){const got=hit(S.lv.miners*sec);if(got)msgs.push(`dug ${got} ${O[S.vein].n.toLowerCase()} ore`)}
+  if(S.craft){S.craft.t+=sec*forgeRate();if(S.craft.t>=S.craft.total){finish();msgs.push('finished an order')}}
+  if(sec>30&&msgs.length)setTimeout(()=>toast('While you were away, your shop '+msgs.join(' and ')),400);
+}
+
+// ----- rendering -----
+function renderHead(){
+  $('gold').textContent=fmt(S.gold);
+  $('rep').textContent=`★ ${S.rep} reputation`;
+  $('oreRow').innerHTML=ORES.slice(0,S.unlocked).map(o=>`<span class="chip">${gem(o,'')}${fmt(S.ore[o.id])}</span>`).join('');
+}
+function renderOrders(){
+  const el=$('orders');
+  if(!S.orders.length){el.innerHTML='<div class="empty">No customers yet. Someone will walk in soon.</div>';return}
+  el.innerHTML=S.orders.map(o=>{
+    const it=I[o.item],or=O[o.ore],have=S.ore[or.id],busy=S.craft&&S.craft.id===o.id,enough=have>=it.bars;
+    const btn=busy?'<button class="btn" disabled>Forging</button>'
+      :enough?`<button class="btn" data-act="craft" data-id="${o.id}" ${S.craft?'disabled':''}>Forge</button>`
+      :`<button class="btn alt" data-act="goMine" data-ore="${or.id}">Mine ore</button>`;
+    return `<div class="card${busy?' busy':''}">${face(o)}<div>
+      <div class="sm"><b>${o.name}</b> <span class="mut">the ${o.job}</span></div>
+      <div class="want">${itemSVG(o.item,or.c)}${or.n} ${it.n}</div>
+      <div class="sm mut">${gem(or)} ${Math.min(have,it.bars)}/${it.bars} ore · <span class="gc">${fmt(o.reward)} gold</span></div>
+    </div>${btn}<div class="pat"><i id="p${o.id}"></i></div></div>`}).join('');
+  updateBars();
+}
+function renderForge(){
+  const c=S.craft,o=c&&S.orders.find(x=>x.id===c.id);
+  if(o){$('onAnvil').innerHTML=itemSVG(o.item,O[o.ore].c);
+    $('fLabel').innerHTML=`Forging a ${O[o.ore].n} ${I[o.item].n}<small>for ${o.name} · ${fmt(o.reward)} gold</small>`;
+    $('fHint').textContent='Tap to hammer faster'}
+  else{$('onAnvil').innerHTML='';$('fLabel').innerHTML='The anvil is cold<small>Pick an order to start forging</small>';$('fHint').textContent=''}
+}
+function renderVeins(){
+  $('veins').innerHTML=ORES.map((o,i)=>`<button class="vein" data-act="vein" data-ore="${o.id}" aria-pressed="${S.vein===o.id}" ${i>=S.unlocked?'disabled':''}>${gem(o,'')}${i>=S.unlocked?'Locked':o.n}</button>`).join('');
+  const o=O[S.vein],d=dark(o.c),spots=[[70,100],[122,68],[142,114],[96,128],[56,64],[104,92]];
+  $('rock').innerHTML=`<svg viewBox="0 0 200 160"><polygon points="18,128 34,58 84,22 146,30 186,84 176,138 64,152" fill="#5b524b" stroke="#2e2824" stroke-width="4"/><polygon points="34,58 84,22 100,60 60,80" fill="#6c625a"/><polygon points="146,30 186,84 132,92 110,58" fill="#4b433d"/><polygon points="64,152 96,118 176,138" fill="#463f39"/>${spots.map(([x,y])=>`<polygon points="${x-9},${y} ${x},${y-8} ${x+10},${y-2} ${x+6},${y+8} ${x-6},${y+8}" fill="${o.c}" stroke="${d}" stroke-width="2"/>`).join('')}<path id="crack" d="M90 26L100 62L84 86L104 110L96 146M100 62L132 76M84 86L56 98" stroke="#15110e" stroke-width="3.5" fill="none" opacity="0"/></svg>`;
+  $('mLabel').innerHTML=`${o.n} vein<small>${o.hp} damage per ore</small>`;
+  updateBars();
+}
+function renderMineStats(){
+  const st=[[S.lv.pick+1,'damage per tap'],[S.lv.miners,S.lv.miners===1?'miner digging':'miners digging'],
+    [fmt(S.ore[S.vein]),O[S.vein].n.toLowerCase()+' ore'],[S.lv.miners?(S.lv.miners/O[S.vein].hp*60).toFixed(1):'0','ore per minute from miners']];
+  $('mStats').innerHTML=st.map(([v,l])=>`<div class="stat"><b>${v}</b><span class="mut sm">${l}</span></div>`).join('');
+}
+function renderUps(){
+  $('ups').innerHTML=UPS.map(u=>{
+    const l=lvl(u),maxed=u.max&&u.max(l),c=maxed?0:Math.round(u.c(l));
+    const ic=u.id==='miners'?face({shirt:'#5a4a3a',skin:'#d9a47a',job:'miner'},'ic'):u.id==='deep'?gem(ORES[Math.min(S.unlocked,4)],'ic'):`<svg class="ic" viewBox="0 0 48 48">${u.ic}</svg>`;
+    return `<div class="card up">${ic}<div><b>${u.n}</b><span class="lv">Level ${l}</span><div class="sm mut">${u.d(l)}</div></div>
+      <button class="btn" data-act="buy" data-id="${u.id}" ${maxed||S.gold<c?'disabled':''}>${maxed?'Max':fmt(c)+' g'}</button></div>`}).join('');
+}
+function updateBars(){
+  for(const o of S.orders){const e=$('p'+o.id);if(e){const f=o.pat/o.max;e.style.width=f*100+'%';e.classList.toggle('low',f<.3)}}
+  $('fBar').style.width=S.craft?Math.min(100,S.craft.t/S.craft.total*100)+'%':'0';
+  const o=O[S.vein];$('hpBar').style.width=(S.rockHp/o.hp*100)+'%';
+  const cr=$('crack');if(cr)cr.setAttribute('opacity',(1-S.rockHp/o.hp).toFixed(2));
+  $('nextC').textContent=S.orders.length>=cap()?'The counter is full. Finish an order to make room.':`Next customer in about ${Math.ceil(S.next)}s`;
+}
+function show(tab){
+  S.tab=tab;
+  for(const t of['shop','mine','ups'])$('v-'+t).hidden=t!==tab;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab));
+  scrollTo(0,0);
+}
+function flush(){
+  if(dirty.head)renderHead();
+  if(dirty.orders)renderOrders();
+  if(dirty.forge)renderForge();
+  if(dirty.veins)renderVeins();
+  if(dirty.mineStats)renderMineStats();
+  if(dirty.ups)renderUps();
+  dirty={};
+}
+
+// ----- loop -----
+let lastT=performance.now(),upsTimer=0;
+function tick(){
+  const now=performance.now(),dt=Math.min(1,(now-lastT)/1000);lastT=now;
+  S.next-=dt;if(S.next<=0){spawn();S.next=iv(S.lv.sign)}
+  for(const o of S.orders)if(!(S.craft&&S.craft.id===o.id)){o.pat-=dt;if(o.pat<=0){S.orders=S.orders.filter(x=>x!==o);toast(`${o.name} got tired of waiting and left`);mark('orders')}}
+  if(S.craft){S.craft.t+=dt*forgeRate();if(S.craft.t>=S.craft.total)finish()}
+  if(S.lv.miners)hit(S.lv.miners*dt);
+  if((upsTimer+=dt)>1){upsTimer=0;mark('ups')}
+  S.last=Date.now();
+  flush();updateBars();
+}
+function save(){S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+// ----- events -----
+const xy=(e,box)=>{const r=box.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+$('forge').addEventListener('pointerdown',e=>{
+  const box=$('forge');
+  if(hammer()){const a=$('anvil').getBoundingClientRect(),r=box.getBoundingClientRect();sparks(box,a.left-r.left+a.width*.45,a.top-r.top+a.height*.1,10);bump($('anvil'));updateBars()}
+  flush();
+});
+$('mine').addEventListener('pointerdown',e=>{
+  const box=$('mine'),[x,y]=xy(e,box);
+  sparks(box,x,y,6);bump($('rock'));
+  const got=hit(S.lv.pick+1);
+  if(got)pop(box,x,y-10,`+${got} ${O[S.vein].n}`);
+  flush();updateBars();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act],[data-tab]');if(!b||b.disabled)return;
+  if(b.dataset.tab)return show(b.dataset.tab);
+  const a=b.dataset.act;
+  if(a==='craft')startCraft(+b.dataset.id);
+  if(a==='goMine'){S.vein=b.dataset.ore;S.rockHp=Math.min(S.rockHp,O[S.vein].hp);mark('veins','mineStats');show('mine')}
+  if(a==='vein'&&S.vein!==b.dataset.ore){S.vein=b.dataset.ore;S.rockHp=O[S.vein].hp;mark('veins','mineStats')}
+  if(a==='buy')buy(b.dataset.id);
+  flush();save();
+});
+let armed=0;
+$('reset').addEventListener('click',()=>{
+  const b=$('reset');
+  if(!armed){armed=1;b.textContent='Tap again to erase all progress';setTimeout(()=>{armed=0;b.textContent='Start over'},3000);return}
+  armed=0;S=fresh();save();b.textContent='Start over';mark('head','orders','forge','veins','mineStats','ups');flush();show('shop');toast('A fresh start at the forge');
+});
+function resume(){catchUp((Date.now()-S.last)/1000);lastT=performance.now();mark('head','orders','forge','veins','mineStats','ups');flush()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else resume()});
+window.__save=()=>S&&save();window.__resume=()=>S&&resume();
+
+function start(d){
+  let s=d&&d.S;
+  if(!s){try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+  const f=fresh();
+  S=Object.assign(f,s||{});S.lv=Object.assign(fresh().lv,S.lv||{});S.ore=Object.assign(fresh().ore,S.ore||{});
+  if(!O[S.vein])S.vein='copper';
+  catchUp((Date.now()-S.last)/1000);
+  mark('head','orders','forge','veins','mineStats','ups');flush();show(S.tab||'shop');
+  window.claude?.hot?.snapshot?.(()=>({S}));
+  setInterval(tick,100);setInterval(save,5000);
+}
+const h=window.claude?.hot;
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
