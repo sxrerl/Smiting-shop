@@ -3,417 +3,796 @@
 <head>
 <meta charset="utf-8">
 <title>Smithing Shop</title>
-<meta name="claude:search" content="Smithing Shop is an idle blacksmith game for phones. You mine copper, iron, silver, gold and mithril ore, then hammer swords, axes, shields and helmets on an anvil for customers who walk into your forge. Upgrades add miners, bigger bellows and more customers, and miners keep digging while you are away. Dark forge look with glowing embers, like a forge or crafting clicker game.">
+<meta name="claude:search" content="Smithing Shop is an idle blacksmith game for phones. You mine ore in a torch-lit cave, smelt it into bars in a furnace, and hammer swords, bows, armor, rings and crowns on an anvil for customers, including rare royal visitors. Upgrades, a rebirth system with embers, sound effects and offline progress. Rich dark forge look with glowing fire and parchment order tickets, like a crafting or forge clicker game.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120e0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'%3E%3Cpath d='M14 30H150Q182 30 196 18Q192 52 150 56H134V72H122L134 100H150V118H50V100H66L78 72H66V56H36Q16 52 14 30Z' fill='%23ff7a1a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#16120f;--panel:#241d19;--panel2:#2f2620;--line:#3d322a;--ink:#f4eadc;--mut:#b6a594;--ember:#ff7a1a;--gold:#f2c230;--red:#e0543a}
+:root{color-scheme:dark;--bg:#120e0b;--panel:#2a1f18;--panel2:#3a2b21;--line:#4d3b2d;--brass:#c9a35a;--ink:#f6ecdc;--mut:#bba893;--ember:#ff7a1a;--gold:#f2c230;--red:#d9472f;--parch:#ecd9b0;--brown:#3a2414}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Pirata One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-h2{font-size:30px;margin:22px 0 10px}
-.mut{color:var(--mut)}.sm{font-size:14px}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(ellipse 120% 60% at 50% 0,#2a1a10,transparent 60%),var(--bg);min-height:100vh}
+h1,h2,h3{font-family:"Pirata One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.5px}
+h2{font-size:32px;margin:26px 0 12px;display:flex;align-items:baseline;gap:10px}
+h2 small{font:600 15px "Alegreya Sans",sans-serif;color:var(--mut)}
+.mut{color:var(--mut)}.sm{font-size:15px}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.btn{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--ember);color:#1d0f05;font-weight:800;white-space:nowrap}
-.btn.alt{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{background:#3a302a;color:#857565;cursor:default}
-main{max-width:720px;margin:0 auto;padding:12px 16px calc(96px + env(safe-area-inset-bottom))}
+.btn{min-height:44px;padding:0 16px;border:0;border-radius:12px;font-weight:800;white-space:nowrap;color:#2a1205;background:linear-gradient(#ffb054,#ff7a1a 55%,#d9560a);box-shadow:inset 0 1px 0 #ffe0b0,0 3px 0 #8a3405,0 6px 12px #0006}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #ffe0b0,0 1px 0 #8a3405}
+.btn.alt{color:var(--ink);background:linear-gradient(#5a4535,#3a2b21);box-shadow:inset 0 1px 0 #ffffff22,0 3px 0 #1a120c,0 6px 12px #0006}
+.btn:disabled{background:#4a3c32;color:#9a8878;box-shadow:none;cursor:default}
+main{max-width:720px;margin:0 auto;padding:14px 16px calc(100px + env(safe-area-inset-bottom))}
+svg{overflow:visible}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4bdc6"/><stop offset=".16" stop-color="#6c747d"/><stop offset=".5" stop-color="#3d434a"/><stop offset="1" stop-color="#1b1e22"/></linearGradient>
+  <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2e18"/><stop offset=".45" stop-color="#8a5a33"/><stop offset="1" stop-color="#3e2614"/></linearGradient>
+  <radialGradient id="gFire" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="#fff3c0"/><stop offset=".3" stop-color="#ffb347"/><stop offset=".65" stop-color="#e8580c"/><stop offset="1" stop-color="#5a1003"/></radialGradient>
+  <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".45" stop-color="#f2c230"/><stop offset="1" stop-color="#a87412"/></linearGradient>
+  <radialGradient id="gShade" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>
+  <linearGradient id="gSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".42" stop-color="#fff" stop-opacity=".08"/><stop offset=".55" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+  <radialGradient id="gEmber" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+</defs></svg>
 
 <style>
-header{position:sticky;top:0;z-index:5;background:#16120fee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+header{position:sticky;top:0;z-index:5;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:linear-gradient(#1c140fee,#140f0bee);backdrop-filter:blur(10px);border-bottom:1px solid #5a4330;box-shadow:0 6px 18px #0008}
 .top{max-width:688px;margin:0 auto;display:flex;align-items:center;gap:10px}
-.logo{width:44px;color:var(--ember);flex:none}
-h1{font-size:34px;flex:1}
-.money{text-align:right;line-height:1.2}
-.money b{font-size:22px;color:var(--gold)}
-.money span{display:block;font-size:13px;color:var(--mut)}
-.ores{max-width:688px;margin:8px auto 0;display:flex;gap:8px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px 10px 3px 6px;font-size:14px;font-weight:600}
-.chip svg{width:18px;height:18px}
+.logo{width:46px;flex:none;filter:drop-shadow(0 0 8px #ff7a1a88)}
+h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#2a1f18;display:grid;place-items:center;flex:none}
+.iconbtn svg{width:24px;height:24px}
+.hud{max-width:688px;margin:8px auto 0;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.hud::-webkit-scrollbar{display:none}
+.res{flex:none;display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 5px;border-radius:99px;background:linear-gradient(#33261d,#241a14);border:1px solid #57412f;font-weight:800;font-size:15px;box-shadow:inset 0 1px 0 #ffffff12}
+.res svg{width:20px;height:20px}
+.res.big{font-size:17px;padding-right:12px}
+.res.big b{color:var(--gold)}
+.res i{font-style:normal;color:var(--mut);font-weight:600}
+.sep{flex:none;width:1px;background:var(--line);margin:2px 2px}
 </style>
 <header>
   <div class="top">
-    <svg class="logo" viewBox="0 0 200 130" aria-hidden="true"><path d="M14 30H150Q182 30 196 18Q192 52 150 56H134V72H122L134 100H150V118H50V100H66L78 72H66V56H36Q16 52 14 30Z" fill="currentColor"/></svg>
+    <svg class="logo" viewBox="0 0 200 130" aria-hidden="true"><path d="M14 30H150Q182 30 196 18Q192 52 150 56H134V72H122L134 100H150V118H50V100H66L78 72H66V56H36Q16 52 14 30Z" fill="url(#gSteel)" stroke="#ff7a1a" stroke-width="5"/></svg>
     <h1>Smithing Shop</h1>
-    <div class="money"><b id="gold">0</b> gold<span id="rep">★ 0 reputation</span></div>
+    <button class="iconbtn" id="snd" aria-label="Sound on or off"></button>
   </div>
-  <div class="ores" id="oreRow"></div>
+  <div class="hud" id="hud"></div>
 </header>
 
 <main>
 
 <style>
-.scene{position:relative;height:clamp(240px,44vh,360px);border-radius:20px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;border:1px solid var(--line);
-background:radial-gradient(ellipse at 50% 100%,#ff7a1a40,transparent 62%),repeating-linear-gradient(0deg,#00000030 0 2px,transparent 2px 26px),repeating-linear-gradient(90deg,#00000022 0 2px,transparent 2px 52px),linear-gradient(#2a1f19,#33231a 74%,#1c1511 74%)}
-.furnace{position:absolute;right:4%;bottom:26%;width:26%;max-width:150px}
-.fire{animation:flick 1.4s ease-in-out infinite alternate}
-@keyframes flick{from{opacity:.75}to{opacity:1}}
-.label{position:absolute;left:14px;top:12px;right:14px;font-weight:700;font-size:15px;text-shadow:0 1px 3px #000}
-.label small{display:block;font-weight:400;color:var(--mut);font-size:13px}
-.anvilWrap{position:absolute;left:50%;bottom:9%;width:min(58%,300px);transform:translateX(-50%)}
-.onAnvil{position:absolute;left:50%;bottom:84%;width:38%;transform:translateX(-50%);filter:drop-shadow(0 0 10px #ff7a1acc)}
-.onAnvil svg{display:block;width:100%}
-.pbar{position:absolute;left:14px;right:14px;bottom:12px;height:10px;border-radius:9px;background:#00000070;overflow:hidden}
-.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--gold));border-radius:9px}
-.hint{position:absolute;right:14px;top:12px;font-size:13px;color:var(--mut);text-shadow:0 1px 3px #000}
-.label + .hint{top:auto;bottom:28px;left:14px;right:auto}
-.spark{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;background:var(--gold);box-shadow:0 0 8px var(--ember)}
-.pop{position:absolute;pointer-events:none;font-weight:800;color:var(--gold);text-shadow:0 1px 3px #000}
-.card{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}
-.card.busy{border-color:var(--ember)}
-.face{width:52px;height:52px;border-radius:12px;background:var(--panel2)}
-.want{display:flex;align-items:center;gap:6px;font-weight:700}
-.want svg{width:26px;height:26px;flex:none}
-.gem{width:16px;height:16px;vertical-align:-3px}
-.gc{color:var(--gold);font-weight:700}
-.pat{grid-column:1/-1;height:5px;border-radius:5px;background:#00000060;overflow:hidden}
-.pat i{display:block;height:100%;background:#7fae5a;border-radius:5px}
-.pat i.low{background:var(--red)}
-.empty{background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:18px;text-align:center;color:var(--mut)}
+.scene{position:relative;height:clamp(280px,47vh,410px);border-radius:22px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;box-shadow:0 0 0 1px #5a4330,0 12px 30px #000a}
+.scene::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px 10px #000c;border-radius:inherit}
+.plaque{position:absolute;left:12px;top:12px;max-width:62%;z-index:3;padding:7px 12px;border-radius:12px;background:linear-gradient(#2c2018e8,#1c140fe8);border:1px solid #6b5038;box-shadow:0 4px 10px #0008;font-weight:800;font-size:16px;line-height:1.2}
+.plaque small{display:block;font-weight:500;color:var(--mut);font-size:14px;margin-top:2px}
+.hint{position:absolute;right:12px;top:14px;z-index:3;font-size:14px;font-weight:700;color:#ffd9a8;text-shadow:0 1px 4px #000;animation:hint 1.6s ease-in-out infinite alternate}
+@keyframes hint{from{opacity:.55}to{opacity:1}}
+.pbar{position:absolute;left:14px;right:14px;bottom:12px;z-index:3;height:14px;border-radius:9px;background:#000a;border:1px solid #6b5038;overflow:hidden;box-shadow:0 2px 8px #0008}
+.pbar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(#ffd27a,#ff7a1a 60%,#c2410c);box-shadow:0 0 12px #ff7a1a}
+.spark{position:absolute;z-index:4;width:5px;height:5px;border-radius:50%;pointer-events:none;background:#ffe9a8;box-shadow:0 0 8px 2px #ff8a2a}
+.chip-fx{position:absolute;z-index:4;pointer-events:none;width:7px;height:6px;border-radius:2px}
+.pop{position:absolute;z-index:5;pointer-events:none;font-weight:800;font-size:18px;color:var(--gold);text-shadow:0 2px 4px #000,0 0 10px #ff7a1a}
+.flycoin{position:fixed;z-index:20;width:22px;height:22px;pointer-events:none}
+.floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:repeating-linear-gradient(90deg,#00000030 0 2px,transparent 2px 64px),linear-gradient(#2a1c13,#1a110c);border-top:2px solid #0006}
+.embers{position:absolute;inset:0;pointer-events:none;z-index:2}
+.embers span{position:absolute;bottom:22%;width:4px;height:4px;border-radius:50%;background:#ffcf7a;box-shadow:0 0 6px 2px #ff7a1a;opacity:0;animation:rise var(--t) linear var(--d) infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-240px);opacity:0}}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl .8s ease-in-out infinite alternate}
+.fl.b{animation-duration:1.1s;animation-delay:-.4s}.fl.c{animation-duration:.65s;animation-delay:-.2s}
+@keyframes fl{from{transform:scaleY(.82) skewX(-4deg)}to{transform:scaleY(1.12) skewX(5deg)}}
+.boost .fl{animation-duration:.25s}
+.pulse{animation:pulse 1.8s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.55}to{opacity:1}}
+.flash{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(circle at 47% 58%,#fff6d0 0,#ffb34a88 12%,transparent 38%)}
 </style>
-<section id="v-shop">
-  <div class="scene" id="forge" role="button" aria-label="Anvil: tap to hammer">
-    <svg class="furnace" viewBox="0 0 120 140" aria-hidden="true">
-      <defs><radialGradient id="fireG" cx=".5" cy=".85" r=".8"><stop offset="0" stop-color="#ffe08a"/><stop offset=".45" stop-color="#ff7a1a"/><stop offset="1" stop-color="#6e1a06"/></radialGradient></defs>
-      <path d="M8 140V60Q8 8 60 8Q112 8 112 60V140Z" fill="#4a3529" stroke="#1d1410" stroke-width="4"/>
-      <path d="M8 60Q8 8 60 8Q112 8 112 60" fill="none" stroke="#5c4232" stroke-width="10" stroke-dasharray="14 4"/>
-      <path class="fire" d="M30 140V78Q30 42 60 42Q90 42 90 78V140Z" fill="url(#fireG)"/>
+
+<style>
+.forge-bg{background:radial-gradient(ellipse 45% 55% at 84% 58%,#ff7a1a66,transparent 70%),radial-gradient(ellipse 70% 40% at 50% 100%,#ff8a3a33,transparent 70%),repeating-linear-gradient(0deg,transparent 0 24px,#00000066 24px 27px),repeating-linear-gradient(90deg,transparent 0 50px,#00000044 50px 53px),linear-gradient(#4a3426,#33241b 60%,#2a1d16)}
+.rack{position:absolute;left:3%;top:13%;width:30%;max-width:180px;z-index:1;opacity:.9}
+.furn{position:absolute;right:2%;bottom:16%;width:31%;max-width:190px;z-index:1}
+.fglow{position:absolute;right:-6%;bottom:6%;width:50%;height:70%;background:radial-gradient(closest-side,#ff8a2a55,transparent);z-index:1;pointer-events:none}
+.station{position:absolute;left:46%;bottom:4%;width:min(58%,320px);transform:translateX(-50%);z-index:3}
+.station>svg{display:block;width:100%}
+.work{position:absolute;left:44%;bottom:79%;width:34%;transform:translateX(-50%) rotate(-8deg);transition:filter .3s}
+.work svg{display:block;width:100%}
+.hammer{position:absolute;width:32%;right:-4%;top:-22%;transform-origin:95% 50%;transform:rotate(62deg);z-index:4;filter:drop-shadow(0 6px 6px #0008)}
+</style>
+<section id="v-forge">
+  <div class="scene forge-bg" id="forge" role="button" aria-label="Anvil, tap to hammer">
+    <svg class="rack" viewBox="0 0 180 110" aria-hidden="true">
+      <rect x="4" y="8" width="172" height="12" rx="3" fill="url(#gWood)"/><circle cx="14" cy="14" r="2.5" fill="#222"/><circle cx="166" cy="14" r="2.5" fill="#222"/>
+      <g fill="#262a2e" stroke="#0c0d0f" stroke-width="1.5">
+        <path d="M30 20V30"/><path d="M27 30L22 96L26 97L31 40L36 97L40 96L33 30Z" fill="#4a5058"/>
+        <path d="M70 20V28" /><rect x="67" y="28" width="6" height="60" rx="2" fill="#7a5530"/><rect x="56" y="82" width="28" height="16" rx="3" fill="#5c646d"/>
+        <path d="M110 20V30"/><path d="M96 32Q110 60 124 32Q122 70 110 70Q98 70 96 32Z" fill="#5c646d"/>
+        <path d="M150 20V26"/><rect x="147" y="26" width="6" height="52" rx="2" fill="#7a5530"/><path d="M140 72H160L156 92H144Z" fill="#4a5058"/>
+      </g>
     </svg>
-    <div class="label" id="fLabel"></div>
+    <div class="fglow pulse"></div>
+    <svg class="furn" viewBox="0 0 150 190" aria-hidden="true">
+      <rect x="55" y="0" width="40" height="60" fill="#3c2a20"/><rect x="55" y="0" width="40" height="60" fill="url(#gShade)"/>
+      <path d="M6 190V70Q6 40 36 40H114Q144 40 144 70V190Z" fill="#5a3d2e" stroke="#1d1410" stroke-width="4"/>
+      <path d="M6 80H144M6 108H144M6 136H144M6 164H144M40 40V80M80 40V80M120 40V80M24 80V108M60 80V108M100 80V108M136 80V108M40 108V136M120 108V136M24 136V164M126 136V164M40 164V190M110 164V190" stroke="#2e1f17" stroke-width="3"/>
+      <path d="M30 190V120Q30 86 75 86Q120 86 120 120V190Z" fill="#160804" stroke="#2a1a10" stroke-width="6"/>
+      <ellipse cx="75" cy="182" rx="40" ry="10" fill="#ff7a1a" opacity=".55"/>
+      <path class="fl" d="M38 190Q40 150 58 136Q54 160 75 120Q84 156 96 140Q112 166 112 190Z" fill="url(#gFire)"/>
+      <path class="fl b" d="M50 190Q54 164 66 152Q66 170 80 146Q88 172 100 190Z" fill="#ffd27a" opacity=".85"/>
+      <path class="fl c" d="M60 190Q64 174 74 166Q76 178 88 170Q92 182 92 190Z" fill="#fff3c0"/>
+      <path d="M30 186H120" stroke="#1a0d07" stroke-width="8"/>
+    </svg>
+    <div class="embers" id="embers"></div>
+    <div class="floor"></div>
+    <div class="flash" id="flash"></div>
+    <div class="plaque" id="fLabel"></div>
     <div class="hint" id="fHint"></div>
-    <div class="anvilWrap" id="anvil">
-      <div class="onAnvil" id="onAnvil"></div>
-      <svg viewBox="0 0 200 130" aria-hidden="true">
-        <defs><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a929b"/><stop offset=".25" stop-color="#4d545b"/><stop offset="1" stop-color="#23272b"/></linearGradient></defs>
-        <path d="M14 30H150Q182 30 196 18Q192 52 150 56H134V72H122L134 100H150V118H50V100H66L78 72H66V56H36Q16 52 14 30Z" fill="url(#steel)" stroke="#121416" stroke-width="3"/>
-        <path d="M18 31H150Q178 31 192 21" stroke="#c9d1d9" stroke-width="3" fill="none" opacity=".7"/>
-        <rect x="40" y="118" width="120" height="10" rx="3" fill="#4a3220"/>
+    <div class="station" id="station">
+      <div class="work" id="work"></div>
+      <svg viewBox="0 0 200 182" aria-hidden="true">
+        <ellipse cx="100" cy="176" rx="86" ry="7" fill="#000" opacity=".5"/>
+        <path d="M50 116H150L145 174H55Z" fill="url(#gWood)" stroke="#2a180c" stroke-width="2"/>
+        <path d="M62 122L60 170M84 122L83 172M118 122L119 172M138 122L140 170" stroke="#3a2412" stroke-width="2" opacity=".7"/>
+        <ellipse cx="100" cy="116" rx="50" ry="7" fill="#b07a45" stroke="#5a3a1c" stroke-width="2"/>
+        <ellipse cx="100" cy="116" rx="30" ry="4" fill="none" stroke="#8a5a30" stroke-width="1.5"/>
+        <path d="M14 30H150Q182 30 196 18Q192 52 150 56H134V72H122L134 100H150V118H50V100H66L78 72H66V56H36Q16 52 14 30Z" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="3" transform="translate(0 -4)"/>
+        <path d="M66 52H134V68H122L134 96H66L78 68H66Z" fill="#000" opacity=".25"/>
+        <path d="M17 26H150Q178 26 192 16" stroke="#e6edf3" stroke-width="3" fill="none" opacity=".75"/>
+        <rect x="34" y="29" width="9" height="6" rx="1" fill="#0b0c0e"/><circle cx="56" cy="32" r="2.5" fill="#0b0c0e"/>
+        <path d="M54 102H146" stroke="#8d969f" stroke-width="2" opacity=".5"/>
+      </svg>
+      <svg class="hammer" id="hammer" viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="26" y="45" width="72" height="10" rx="4" fill="url(#gWood)" stroke="#2a180c" stroke-width="1.5"/>
+        <rect x="84" y="44" width="10" height="12" rx="2" fill="#4a2e18"/>
+        <rect x="4" y="28" width="30" height="44" rx="5" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="2"/>
+        <rect x="4" y="28" width="30" height="44" rx="5" fill="url(#gSheen)"/>
+        <rect x="2" y="26" width="6" height="48" rx="2" fill="#9aa4ae"/>
       </svg>
     </div>
     <div class="pbar"><i id="fBar"></i></div>
   </div>
-  <h2>Orders</h2>
-  <div id="orders"></div>
-  <p class="mut sm" id="nextC"></p>
 </section>
 
 <style>
-.veins{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
-.vein{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-weight:700}
-.vein[aria-pressed=true]{border-color:var(--ember);background:#3a2418}
-.vein:disabled{opacity:.45;cursor:default}
-.vein svg{width:20px;height:20px}
-.cave{background:radial-gradient(ellipse at 50% 60%,#ffffff12,transparent 60%),linear-gradient(#1a1714,#26201b 76%,#151210 76%)}
-.rock{position:absolute;left:50%;top:54%;width:min(64%,320px);transform:translate(-50%,-50%)}
-.rock svg{display:block;width:100%}
-.lamp{position:absolute;left:8%;top:18%;width:10px;height:10px;border-radius:50%;background:#ffd36b;box-shadow:0 0 30px 14px #ffb34a55}
+.ticket{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:14px;padding:12px 12px 14px;color:var(--brown);border-radius:6px 16px 8px 14px;background:radial-gradient(ellipse at 25% 15%,#fbf0d2,#ecd6a8 60%,#d8b880);box-shadow:0 6px 14px #000a,inset 0 0 22px #a8803e66}
+.ticket::before{content:"";position:absolute;inset:5px;border:1px dashed #9a7a4a88;border-radius:4px 12px 6px 10px;pointer-events:none}
+.ticket.busy{box-shadow:0 0 0 3px var(--ember),0 0 22px #ff7a1a88,inset 0 0 22px #a8803e66}
+.ticket.special{background:radial-gradient(ellipse at 25% 15%,#fff6dc,#f0d89c 60%,#d9b268);box-shadow:0 0 0 2px #b8862a,0 0 18px #f2c23066,0 6px 14px #000a,inset 0 0 22px #b8862a66}
+.seal{position:absolute;right:14px;top:-10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e8584a,#9a1f16);color:#ffe7b0;font-size:16px;box-shadow:0 3px 6px #0007;border:2px solid #7a160f}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:99px;background:#9a1f16;color:#ffe7b0;margin-left:4px;vertical-align:2px}
+.face{width:62px;height:62px;border-radius:50%;border:3px solid #8a6a3a;box-shadow:0 3px 6px #0006;background:#3a2a20}
+.ticket.special .face{border-color:#d4a53a}
+.who{font-size:15px;line-height:1.2}
+.who b{font-size:17px}
+.who span{color:#7a5a3a}
+.want{display:flex;align-items:center;gap:6px;font-weight:800;font-size:18px;margin:3px 0 2px;color:#2a160a}
+.want svg{width:32px;height:32px;flex:none;filter:drop-shadow(0 2px 2px #0005)}
+.mats{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:#6a4a2a;font-weight:600}
+.mats svg{width:20px;height:13px;vertical-align:-1px}
+.pay{display:inline-flex;align-items:center;gap:3px;color:#8a5a00;font-weight:800}
+.pay svg{width:16px;height:16px}
+.pat{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:12px;color:#7a5a3a}
+.pat div{flex:1;height:6px;border-radius:5px;background:#00000025;overflow:hidden}
+.pat i{display:block;height:100%;background:linear-gradient(90deg,#5a8a3a,#8ab04a);border-radius:5px}
+.pat i.low{background:linear-gradient(90deg,#9a1f16,#d9472f)}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--mut)}
+.book{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.tile{flex:none;width:96px;scroll-snap-align:start;text-align:center;padding:10px 6px;border-radius:14px;background:linear-gradient(#33261d,#221912);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff10}
+.tile svg{width:52px;height:52px;filter:drop-shadow(0 3px 3px #000a)}
+.tile b{display:block;font-size:15px}
+.tile span{font-size:13px;color:var(--mut)}
+.tile.locked svg{filter:brightness(0) opacity(.45)}
+.tile.locked b{color:var(--mut)}
+</style>
+<section id="v-forge2">
+  <h2>Orders <small id="oCount"></small></h2>
+  <div id="orders"></div>
+  <p class="mut sm" id="nextC"></p>
+  <h2>Recipe book <small>unlock with reputation</small></h2>
+  <div class="book" id="book"></div>
+</section>
+
+<style>
+.pick{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.pick::-webkit-scrollbar{display:none}
+.opt{flex:none;display:flex;align-items:center;gap:7px;min-height:46px;padding:0 14px 0 10px;border-radius:14px;background:linear-gradient(#33261d,#241a14);border:1px solid var(--line);font-weight:800}
+.opt small{font-weight:600;color:var(--mut)}
+.opt[aria-pressed=true]{border-color:var(--ember);background:linear-gradient(#5a2e14,#3a1d0c);box-shadow:0 0 14px #ff7a1a55}
+.opt:disabled{opacity:.45;cursor:default}
+.opt svg{width:22px;height:22px}
+.smelt-bg{background:radial-gradient(ellipse 50% 55% at 32% 70%,#ff7a1a55,transparent 70%),repeating-linear-gradient(0deg,transparent 0 24px,#00000066 24px 27px),repeating-linear-gradient(90deg,transparent 0 50px,#00000044 50px 53px),linear-gradient(#41302a,#2e221c 60%,#241a15)}
+.smf{position:absolute;left:4%;bottom:6%;width:min(62%,300px);z-index:2}
+.smf svg{display:block;width:100%}
+.stream{stroke-dasharray:10 8;animation:flow .5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.stack{position:absolute;right:5%;bottom:8%;width:30%;max-width:160px;z-index:2;display:flex;flex-direction:column-reverse;align-items:center;gap:0}
+.stack div{display:flex;justify-content:center;margin-top:-6%}
+.stack svg{width:25%;filter:drop-shadow(0 3px 3px #0009)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.stat b{display:block;font-size:22px}
+.stat{background:linear-gradient(#33261d,#221912);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:inset 0 1px 0 #ffffff10}
+.stat b{display:block;font-size:24px;line-height:1.1}
+</style>
+<section id="v-smelt" hidden>
+  <div class="pick" id="smPick"></div>
+  <div class="scene smelt-bg" id="smelter" role="button" aria-label="Furnace, tap to stoke the fire">
+    <div class="embers" id="embers2"></div>
+    <div class="floor"></div>
+    <div class="plaque" id="sLabel"></div>
+    <div class="hint" id="sHint">Tap to stoke the fire</div>
+    <div class="smf" id="smf"></div>
+    <div class="stack" id="stack"></div>
+    <div class="pbar"><i id="sBar"></i></div>
+  </div>
+  <div class="stats" id="sStats"></div>
+</section>
+
+<style>
+.cave{background:radial-gradient(ellipse 40% 45% at 14% 30%,#ffb34a40,transparent 70%),radial-gradient(ellipse 60% 50% at 58% 50%,#ffffff12,transparent 70%),linear-gradient(#1d1814,#2b231c 78%,#16110d 78%)}
+.cavewall{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.post{position:absolute;bottom:18%;width:5%;height:76%;z-index:1;background:linear-gradient(90deg,#3e2614,#8a5a33 45%,#4a2e18);box-shadow:2px 0 6px #0008}
+.beam{position:absolute;left:2%;right:2%;top:6%;height:7%;z-index:1;background:linear-gradient(#8a5a33,#4a2e18);box-shadow:0 4px 8px #0009}
+.torch{position:absolute;left:8.5%;top:16%;width:7%;max-width:40px;z-index:2}
+.tglow{position:absolute;left:0;top:0;width:34%;height:60%;background:radial-gradient(closest-side,#ffb34a44,transparent);z-index:1;pointer-events:none}
+.rails{position:absolute;left:0;right:0;bottom:0;height:16%;width:100%;z-index:1}
+.cart{position:absolute;left:3%;bottom:7%;width:27%;max-width:150px;z-index:2}
+.rock{position:absolute;left:56%;top:48%;width:min(50%,270px);transform:translate(-50%,-50%);z-index:2}
+.rock svg{display:block;width:100%;filter:drop-shadow(0 12px 10px #000b)}
+.tw{animation:tw 2.4s ease-in-out infinite}
+.tw.b{animation-delay:-1.2s}.tw.c{animation-delay:-.6s}
+@keyframes tw{0%,100%{opacity:0}50%{opacity:1}}
+.miners{position:absolute;right:3%;bottom:6%;display:flex;gap:2px;align-items:flex-end;z-index:3}
+.miners svg{width:36px}
+.miners b{font-size:15px;color:#ffd9a8;text-shadow:0 1px 3px #000}
+.arm{transform-box:fill-box;transform-origin:15% 85%;animation:dig .7s ease-in-out infinite alternate}
+@keyframes dig{from{transform:rotate(-30deg)}to{transform:rotate(25deg)}}
 </style>
 <section id="v-mine" hidden>
-  <div class="veins" id="veins"></div>
-  <div class="scene cave" id="mine" role="button" aria-label="Rock: tap to mine">
-    <div class="lamp"></div>
-    <div class="label" id="mLabel"></div>
-    <div class="hint">Tap the rock to mine</div>
+  <div class="pick" id="veins"></div>
+  <div class="scene cave" id="mine" role="button" aria-label="Rock, tap to mine">
+    <svg class="cavewall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H100V20L93 28L85 17L75 25L63 13L51 21L39 11L27 23L15 15L0 27Z" fill="#0e0b09"/>
+      <path d="M0 27L7 40L3 58L9 78L0 100Z" fill="#0e0b09"/><path d="M100 20L94 42L99 64L92 82L100 100Z" fill="#0e0b09"/>
+      <path d="M15 15L27 23L22 30Z M63 13L75 25L68 27Z" fill="#2a221b"/>
+    </svg>
+    <div class="tglow pulse"></div>
+    <div class="beam"></div><div class="post" style="left:6%"></div><div class="post" style="right:6%"></div>
+    <svg class="torch" viewBox="0 0 30 70" aria-hidden="true">
+      <path class="fl" d="M15 2Q24 14 21 22Q19 28 15 28Q11 28 9 22Q6 14 15 2Z" fill="url(#gFire)"/>
+      <path class="fl b" d="M15 10Q19 17 18 22Q17 26 15 26Q13 26 12 22Q11 17 15 10Z" fill="#fff3c0"/>
+      <path d="M9 28H21L18 68H12Z" fill="url(#gWood)"/><rect x="8" y="27" width="14" height="5" rx="1" fill="#3d434a"/>
+    </svg>
+    <svg class="rails" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="#3a2614"><rect x="2" y="6" width="4" height="10"/><rect x="14" y="6" width="4" height="10"/><rect x="26" y="6" width="4" height="10"/><rect x="38" y="6" width="4" height="10"/><rect x="50" y="6" width="4" height="10"/><rect x="62" y="6" width="4" height="10"/><rect x="74" y="6" width="4" height="10"/><rect x="86" y="6" width="4" height="10"/></g>
+      <rect x="0" y="7" width="100" height="1.6" fill="#7d8790"/><rect x="0" y="12" width="100" height="1.6" fill="#7d8790"/>
+    </svg>
+    <div class="cart" id="cart"></div>
+    <div class="plaque" id="mLabel"></div>
+    <div class="hint">Tap the rock</div>
     <div class="rock" id="rock"></div>
-    <div class="pbar"><i id="hpBar"></i></div>
+    <div class="miners" id="miners"></div>
+    <div class="pbar"><i id="hpBar" style="background:linear-gradient(#e6edf3,#8d969f 60%,#4a5058);box-shadow:none"></i></div>
   </div>
   <div class="stats" id="mStats"></div>
 </section>
 
 <style>
-.up{grid-template-columns:48px minmax(0,1fr) auto}
-.up .ic{width:48px;height:48px;border-radius:12px;background:var(--panel2);padding:4px}
-.up b{display:block}
-.lv{font-size:13px;color:var(--ember);font-weight:700}
-.reset{margin-top:18px;width:100%}
+.legacy{position:relative;overflow:hidden;border-radius:20px;padding:18px;margin-bottom:8px;background:radial-gradient(ellipse at 85% 20%,#ff7a1a55,transparent 60%),linear-gradient(135deg,#3a1d0c,#1f120a);border:1px solid #8a4a1c;box-shadow:0 10px 24px #000a}
+.legacy h3{font-size:30px;color:#ffd9a8}
+.legacy .em{position:absolute;right:12px;top:10px;width:70px;filter:drop-shadow(0 0 14px #ff7a1a)}
+.legacy p{margin:6px 0 10px;color:#e6cfb4;max-width:80%}
+.lbar{height:10px;border-radius:6px;background:#0008;overflow:hidden;margin:6px 0 12px}
+.lbar i{display:block;height:100%;background:linear-gradient(90deg,#ff7a1a,#f2c230)}
+.up{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;margin-bottom:10px;border-radius:16px;background:linear-gradient(#33261d,#221912);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff12,0 6px 14px #0007}
+.up .ic{width:56px;height:56px;border-radius:14px;padding:6px;background:radial-gradient(circle at 40% 30%,#4a382b,#1e1610);border:1px solid #5a4330}
+.up b{display:block;font-size:18px}
+.lv{font-size:13px;color:var(--ember);font-weight:800}
+.up .d{font-size:15px;color:var(--mut)}
+.up .btn{display:inline-flex;align-items:center;gap:4px}
+.up .btn svg{width:18px;height:18px}
+.reset{margin-top:20px;width:100%}
+@media(min-width:700px){#ups{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}}
 </style>
 <section id="v-ups" hidden>
-  <h2 style="margin-top:4px">Upgrades</h2>
+  <div class="legacy" id="legacy"></div>
+  <h2>Upgrades</h2>
   <div id="ups"></div>
-  <button class="btn alt reset" id="reset">Start over</button>
+  <button class="btn alt reset" id="reset">Start over completely</button>
 </section>
 
 </main>
 
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#120f0cf5;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{border:0;background:none;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:13px;font-weight:700}
-nav button svg{width:28px;height:22px}
-nav button[aria-current=true]{color:var(--ember)}
-.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:7;background:#2f2620;border:1px solid var(--ember);border-radius:12px;padding:10px 16px;font-size:15px;font-weight:600;max-width:calc(100vw - 32px);transition:.25s;pointer-events:none}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:linear-gradient(#1f1610f5,#120d09f8);border-top:1px solid #5a4330;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 18px #0009}
+nav button{position:relative;border:0;background:none;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#9a8878;font-size:14px;font-weight:800}
+nav button svg{width:30px;height:24px}
+nav button[aria-current=true]{color:#ffb054}
+nav button[aria-current=true]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--ember);box-shadow:0 0 12px var(--ember)}
+nav button[aria-current=true] svg{filter:drop-shadow(0 0 6px #ff7a1a)}
+nav .dot{position:absolute;top:8px;right:calc(50% - 22px);min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font-size:12px;line-height:18px}
+.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:30;display:flex;align-items:center;gap:8px;background:linear-gradient(#3a2b21,#241a14);border:1px solid var(--brass);border-radius:14px;padding:10px 16px;font-size:16px;font-weight:700;max-width:calc(100vw - 32px);transition:.25s;pointer-events:none;box-shadow:0 8px 20px #000a}
+.toast svg{width:22px;height:22px;flex:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <nav>
-  <button data-tab="shop" aria-current="true"><svg viewBox="0 0 200 130"><path d="M14 30H150Q182 30 196 18Q192 52 150 56H134V72H122L134 100H150V118H50V100H66L78 72H66V56H36Q16 52 14 30Z" fill="currentColor"/></svg>Forge</button>
-  <button data-tab="mine"><svg viewBox="0 0 48 40"><path d="M6 14Q24 0 42 14Q24 7 6 14Z" fill="currentColor"/><rect x="22" y="9" width="4" height="30" rx="2" fill="currentColor"/></svg>Mine</button>
-  <button data-tab="ups"><svg viewBox="0 0 48 40"><path d="M24 4L40 22H30V38H18V22H8Z" fill="currentColor"/></svg>Upgrades</button>
+  <button data-tab="forge" aria-current="true"><svg viewBox="0 0 200 130"><path d="M14 30H150Q182 30 196 18Q192 52 150 56H134V72H122L134 100H150V118H50V100H66L78 72H66V56H36Q16 52 14 30Z" fill="currentColor"/></svg>Forge<span class="dot" id="dotF" hidden></span></button>
+  <button data-tab="smelt"><svg viewBox="0 0 48 40"><path d="M8 38V16Q8 6 24 6Q40 6 40 16V38Z" fill="currentColor"/><path d="M17 38V26Q17 20 24 20Q31 20 31 26V38Z" fill="#120d09"/><path d="M20 38Q21 30 24 27Q27 31 28 38Z" fill="currentColor"/></svg>Smelter</button>
+  <button data-tab="mine"><svg viewBox="0 0 48 40"><path d="M5 14Q24 -1 43 14Q24 6 5 14Z" fill="currentColor"/><rect x="22" y="8" width="4.5" height="31" rx="2" fill="currentColor"/></svg>Mine</button>
+  <button data-tab="ups"><svg viewBox="0 0 48 40"><path d="M24 3L41 21H31V38H17V21H7Z" fill="currentColor"/></svg>Upgrades<span class="dot" id="dotU" hidden></span></button>
 </nav>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
+// ================= data =================
 const ORES=[
-  {id:'copper',n:'Copper',c:'#d07a3c',hp:4,m:1},
-  {id:'iron',n:'Iron',c:'#a3adb8',hp:7,m:2.2},
-  {id:'silver',n:'Silver',c:'#e6edf3',hp:11,m:4},
-  {id:'gold',n:'Gold',c:'#f2c230',hp:16,m:7},
-  {id:'mithril',n:'Mithril',c:'#5fd8d2',hp:24,m:12}];
+  {id:'copper',n:'Copper',c:'#d8823f',hp:4,m:1},
+  {id:'iron',n:'Iron',c:'#a9b3bd',hp:7,m:2.2},
+  {id:'silver',n:'Silver',c:'#eef3f8',hp:11,m:4},
+  {id:'gold',n:'Gold',c:'#f5c63a',hp:16,m:7},
+  {id:'mithril',n:'Mithril',c:'#5fe0d8',hp:24,m:12}];
 const ITEMS=[
-  {id:'dagger',n:'Dagger',bars:2,t:3,v:6},
-  {id:'axe',n:'Axe',bars:3,t:5,v:10},
-  {id:'sword',n:'Sword',bars:4,t:6,v:14},
-  {id:'helmet',n:'Helmet',bars:5,t:8,v:18},
-  {id:'shield',n:'Shield',bars:6,t:9,v:22}];
-const NAMES=['Bram','Elsa','Hilde','Tomas','Ivo','Mara','Sven','Greta','Otto','Lina','Rolf','Ada','Finn','Wren','Jorik','Nell'];
-const JOBS=['knight','farmer','hunter','guard','adventurer'];
-const SKIN=['#f1c7a1','#d9a47a','#b07a52','#7d5236','#f6d6bd'];
-const SHIRT=['#4f6d8f','#7a3b3b','#4c6b3c','#6b4f7a','#8a6a3a'];
+  {id:'dagger',n:'Dagger',bars:1,t:3,v:8,rep:0},
+  {id:'axe',n:'Axe',bars:2,t:5,v:15,rep:0},
+  {id:'sword',n:'Sword',bars:2,t:6,v:20,rep:0},
+  {id:'helmet',n:'Helmet',bars:3,t:8,v:28,rep:5},
+  {id:'shield',n:'Shield',bars:3,t:9,v:32,rep:10},
+  {id:'bow',n:'Bow',bars:2,t:7,v:30,rep:15},
+  {id:'mace',n:'Mace',bars:3,t:8,v:36,rep:25},
+  {id:'armor',n:'Armor',bars:5,t:14,v:62,rep:40},
+  {id:'ring',n:'Ring',bars:1,t:10,v:48,rep:60},
+  {id:'crown',n:'Crown',bars:4,t:16,v:95,rep:90}];
+const SPECIALS=[
+  {job:'king',names:['King Aldric','Queen Isolde','King Ottmar'],want:['crown','armor','sword','helmet'],mult:4,hair:'#cbb78c',shirt:'#8e1d2a',bg:'#5a3f12',beard:1},
+  {job:'slayer',names:['Brann the Bold','Sigrun Dragonbane','Kael Ashborn'],want:['sword','shield','armor','axe'],mult:3,hair:'#a8431f',shirt:'#3d4651',bg:'#3a1a1a',beard:1},
+  {job:'wizard',names:['Archmage Veyl','Morwen the Grey','Elandor'],want:['ring','crown','dagger'],mult:3.5,hair:'#d9d4cc',shirt:'#3b2d7a',bg:'#1f1a3a',beard:2}];
+const TITLES={king:'royal visitor',slayer:'dragon slayer',wizard:'wizard'};
+const NAMES=['Bram','Elsa','Hilde','Tomas','Ivo','Mara','Sven','Greta','Otto','Lina','Rolf','Ada','Finn','Wren','Jorik','Nell','Ulrich','Freya','Anton','Lotte'];
+const JOBS=['knight','farmer','hunter','guard','adventurer','merchant'];
+const SKIN=['#f1c7a1','#e0b088','#c68e62','#8d5a3b','#f6d6bd','#a86f48'];
+const HAIR=['#2b1b12','#4a2f1d','#7a4a24','#b8862e','#1a1a1a','#8a3a1c'];
+const SHIRT=['#4f6d8f','#7a3b3b','#4c6b3c','#6b4f7a','#8a6a3a','#2f5a5a'];
 const O=Object.fromEntries(ORES.map((o,i)=>[o.id,{...o,i}]));
 const I=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
 const KEY='smithing-shop-v1';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
-let S, dirty={};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+let S,dirty={};
 const mark=(...k)=>k.forEach(x=>dirty[x]=1);
+const ALL=['hud','orders','forge','book','smelt','veins','mine','ups'];
 
-const fresh=()=>({gold:0,rep:0,ore:Object.fromEntries(ORES.map(o=>[o.id,0])),unlocked:1,vein:'copper',rockHp:4,
-  lv:{pick:0,miners:0,bellows:0,hammer:0,sign:0,stalls:0},orders:[],craft:null,next:3,last:Date.now(),sold:0,uid:1,tab:'shop'});
+const fresh=()=>({v:2,gold:0,rep:0,earned:0,embers:0,rebirths:0,sound:true,
+  ore:Object.fromEntries(ORES.map(o=>[o.id,0])),bars:Object.fromEntries(ORES.map(o=>[o.id,0])),
+  unlocked:1,vein:'copper',rockHp:4,smelt:{ore:'copper',t:0},
+  lv:{pick:0,miners:0,bellows:0,hammer:0,sign:0,stalls:0,furnace:0,charter:0},
+  orders:[],craft:null,next:3,last:Date.now(),sold:0,uid:1,tab:'forge'});
 
-const fmt=n=>n<1000?String(Math.floor(n)):n<1e6?(n/1e3).toFixed(n<1e4?1:0)+'k':(n/1e6).toFixed(1)+'M';
-const dark=h=>{const n=parseInt(h.slice(1),16),f=x=>Math.round(x*.55);return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
-const gem=(o,cls='gem')=>`<svg class="${cls}" viewBox="0 0 24 24"><path d="M12 3L21 9L18 20L6 21L3 10Z" fill="${o.c}" stroke="${dark(o.c)}" stroke-width="2"/><path d="M8 9L12 6" stroke="#fff" stroke-width="1.5" opacity=".6"/></svg>`;
-
-function itemSVG(id,c){
-  const d=dark(c),w='#6b4a2b',g='#4a3220';
-  const p={
-    dagger:`<path d="M24 10L27.5 15V30H20.5V15Z" fill="${c}" stroke="${d}" stroke-width="1.5"/><rect x="16" y="30" width="16" height="3.5" rx="1.7" fill="${w}"/><rect x="22" y="33.5" width="4" height="8" fill="${g}"/><circle cx="24" cy="43" r="2.5" fill="${c}"/>`,
-    sword:`<path d="M24 2L28 8V30H20V8Z" fill="${c}" stroke="${d}" stroke-width="1.5"/><path d="M24 8V28" stroke="${d}" stroke-width="1"/><rect x="13" y="30" width="22" height="4" rx="2" fill="${w}"/><rect x="22" y="34" width="4" height="8" fill="${g}"/><circle cx="24" cy="44" r="2.6" fill="${c}"/>`,
-    axe:`<rect x="22" y="6" width="4" height="38" rx="2" fill="#7a5530"/><path d="M26 9Q42 6 43 24Q35 20 26 23Z" fill="${c}" stroke="${d}" stroke-width="1.5"/><path d="M22 11L15 13V20L22 20Z" fill="${c}" stroke="${d}" stroke-width="1.5"/>`,
-    shield:`<path d="M24 4L41 10Q41 32 24 44Q7 32 7 10Z" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M24 10V38M13 18H35" stroke="${d}" stroke-width="2.5"/>`,
-    helmet:`<path d="M9 32Q9 9 24 9Q39 9 39 32V38H29V26H19V38H9Z" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M24 9V4" stroke="#b83a2a" stroke-width="4" stroke-linecap="round"/><path d="M19 26H29" stroke="${d}" stroke-width="2"/>`};
-  return `<svg viewBox="0 0 48 48">${p[id]}</svg>`;
-}
-const HATS={
-  knight:'<path d="M13 22Q13 9 24 9Q35 9 35 22V25H13Z" fill="#9aa3ad"/><path d="M15 21H33" stroke="#3a3f45" stroke-width="2"/><rect x="22" y="4" width="4" height="7" rx="2" fill="#c0392b"/>',
-  farmer:'<ellipse cx="24" cy="14" rx="17" ry="3.5" fill="#d9b45a"/><path d="M16 14Q16 5 24 5Q32 5 32 14Z" fill="#e3c26a"/>',
-  hunter:'<path d="M11 28Q11 7 24 7Q37 7 37 28H33Q33 14 24 14Q15 14 15 28Z" fill="#3f6b3a"/>',
-  guard:'<path d="M14 15Q14 7 24 7Q34 7 34 15Z" fill="#a83232"/><rect x="12" y="14" width="24" height="3.5" rx="1.7" fill="#6e1f1f"/>',
-  adventurer:'<path d="M14 15Q16 8 24 8Q32 8 34 15Z" fill="#8a5a33"/><path d="M33 12L41 15L34 18Z" fill="#8a5a33"/>',
-  miner:'<path d="M13 19Q13 8 24 8Q35 8 35 19Z" fill="#e0b13a"/><circle cx="24" cy="12" r="3" fill="#fff6c8"/>'};
-const face=(o,cls='face')=>`<svg class="${cls}" viewBox="0 0 48 48"><path d="M8 48Q8 34 24 34Q40 34 40 48Z" fill="${o.shirt}"/><circle cx="24" cy="22" r="10" fill="${o.skin}"/><circle cx="20.5" cy="22" r="1.4" fill="#2a1a10"/><circle cx="27.5" cy="22" r="1.4" fill="#2a1a10"/><path d="M21 27Q24 29 27 27" stroke="#2a1a10" stroke-width="1.2" fill="none"/>${HATS[o.job]}</svg>`;
-
-// ----- rules -----
+// ================= rules =================
+const spd=()=>1+0.05*S.embers;
+const gm=()=>1+0.1*S.embers;
 const tapPow=l=>+(0.6*(1+0.5*l)).toFixed(1);
 const iv=l=>Math.max(4,Math.round(14*0.85**l));
 const cap=()=>2+S.lv.stalls;
-const forgeRate=()=>1+0.25*S.lv.bellows;
+const forgeRate=()=>(1+0.25*S.lv.bellows)*spd();
+const smeltRate=()=>(1+0.3*S.lv.furnace)*spd();
+const smeltTime=o=>2.5*(1+0.4*o.i);
+const emberGain=()=>Math.floor(Math.sqrt(S.earned/500));
+const REB=2000;
 const DEEP=[60,400,2500,15000];
-const UPS=[
-  {id:'pick',n:'Sharper pickaxe',d:l=>`${l+1} → ${l+2} damage per tap`,c:l=>15*1.7**l,ic:'<path d="M6 16Q24 2 42 16Q24 9 6 16Z" fill="#a3adb8"/><rect x="22" y="11" width="4" height="32" rx="2" fill="#7a5530"/>'},
-  {id:'miners',n:'Hire a miner',d:l=>`${l} → ${l+1} miners dig on their own`,c:l=>30*1.55**l,ic:null},
-  {id:'deep',n:'Dig deeper',d:()=>S.unlocked<5?`Find the ${ORES[S.unlocked].n.toLowerCase()} vein`:'Every vein found',c:()=>DEEP[S.unlocked-1],max:()=>S.unlocked>=5,ic:null},
-  {id:'bellows',n:'Bigger bellows',d:l=>`Forge works at ${100+25*l}% → ${125+25*l}% on its own`,c:l=>40*1.8**l,ic:'<path d="M6 14L30 7V41L6 34Z" fill="#8a5a33"/><path d="M10 24H26" stroke="#5a3a20" stroke-width="2"/><path d="M30 20L43 22V26L30 28Z" fill="#a3adb8"/>'},
-  {id:'hammer',n:'Heavier hammer',d:l=>`Each tap forges ${tapPow(l)}s → ${tapPow(l+1)}s`,c:l=>25*1.7**l,ic:'<rect x="10" y="7" width="28" height="13" rx="2" fill="#a3adb8"/><rect x="22" y="20" width="4" height="23" rx="2" fill="#7a5530"/>'},
-  {id:'sign',n:'Painted sign',d:l=>`A customer every ${iv(l)}s → ${iv(l+1)}s`,c:l=>50*1.9**l,max:l=>l>=8,ic:'<rect x="7" y="9" width="34" height="21" rx="3" fill="#b07a3e"/><path d="M14 20H34" stroke="#ff7a1a" stroke-width="3"/><rect x="22" y="30" width="4" height="13" fill="#6b4a2b"/>'},
-  {id:'stalls',n:'Bigger counter',d:l=>`${2+l} → ${3+l} customers can wait`,c:l=>120*2.5**l,max:l=>l>=3,ic:'<rect x="5" y="18" width="38" height="8" rx="2" fill="#b07a3e"/><rect x="9" y="26" width="5" height="16" fill="#6b4a2b"/><rect x="34" y="26" width="5" height="16" fill="#6b4a2b"/>'}];
-const lvl=u=>u.id==='deep'?S.unlocked-1:S.lv[u.id];
 
-// ----- toast & effects -----
+// ================= art =================
+const fmt=n=>n<1000?String(Math.floor(n)):n<1e6?(n/1e3).toFixed(n<1e4?1:0)+'k':(n/1e6).toFixed(1)+'M';
+const dark=h=>{const n=parseInt(h.slice(1),16),f=x=>Math.round(x*.5);return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+const COIN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="url(#gGold)" stroke="#8a6410" stroke-width="1.5"/><circle cx="12" cy="12" r="6.3" fill="none" stroke="#a87b14" stroke-width="1.3"/><path d="M8.5 8.5Q12 6 15.5 8.5" stroke="#fff6c8" stroke-width="1.5" fill="none"/></svg>';
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z" fill="url(#gGold)" stroke="#8a6410" stroke-width="1.2"/></svg>';
+const FLAME='<svg viewBox="0 0 24 24"><path d="M12 1Q20 9 18 16Q16 22 12 22Q8 22 6 16Q4 10 10 6Q10 11 13 12Q15 7 12 1Z" fill="url(#gFire)" stroke="#8a3405" stroke-width="1"/></svg>';
+const gem=(o,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24"><path d="M12 2L21 8.5L18 20.5L6 21.5L3 9.5Z" fill="${o.c}" stroke="${dark(o.c)}" stroke-width="1.5"/><path d="M12 2L13 11L3 9.5Z" fill="#fff" opacity=".4"/><path d="M13 11L18 20.5L6 21.5Z" fill="#000" opacity=".25"/><path d="M13 11L21 8.5L18 20.5Z" fill="#000" opacity=".12"/></svg>`;
+const ingot=(o,cls='')=>`<svg class="${cls}" viewBox="0 0 32 20"><path d="M7 3H25L30 15H2Z" fill="${o.c}"/><path d="M7 3H25L23 8H9Z" fill="#fff" opacity=".45"/><path d="M2 15H30V18.5H2Z" fill="${dark(o.c)}"/><path d="M7 3H25L30 15H2Z" fill="none" stroke="${dark(o.c)}" stroke-width="1.2"/></svg>`;
+
+const SH={
+  dagger:[{k:'m',d:'M24 7L28 12.5V31H20V12.5Z'},{k:'m',d:'M14 31H34L32 35H16Z'},{k:'l',d:'M21.5 35h5v8h-5z'},{k:'m',c:[24,44.5,2.8]}],
+  sword:[{k:'m',d:'M24 1L28.5 7V30H19.5V7Z'},{k:'m',d:'M11 30H37L34 34.5H14Z'},{k:'l',d:'M21.5 34.5h5v8h-5z'},{k:'m',c:[24,45,3]}],
+  axe:[{k:'w',d:'M22 4h4v40h-4z'},{k:'m',d:'M26 7Q44 4 45 25Q36 19 26 23Z'},{k:'m',d:'M22 9L13 11V20L22 21Z'}],
+  helmet:[{k:'m',d:'M8 34Q8 8 24 8Q40 8 40 34V40H29V27H19V40H8Z'},{k:'r',d:'M24 8Q19 -1 31 1Q26 3 26.5 8Z'},{k:'m',d:'M19 27H29V30H19Z'}],
+  shield:[{k:'m',d:'M24 2L43 9Q43 33 24 46Q5 33 5 9Z'},{k:'l',d:'M22.5 6h3v36h-3zM9 17h30v3H9z'},{k:'m',c:[24,18.5,5]}],
+  bow:[{k:'ws',d:'M15 3Q38 24 15 45'},{k:'s',d:'M15 3V45'},{k:'l',d:'M23.5 19.5h5v9h-5z'},{k:'m',c:[15,3,2.8]},{k:'m',c:[15,45,2.8]}],
+  mace:[{k:'w',d:'M22 21h4v24h-4z'},{k:'m',d:'M24 0l3.5 7h-7zM24 28l3.5-7h-7zM10 14l7-3.5v7zM38 14l-7-3.5v7z'},{k:'m',c:[24,14,9]}],
+  armor:[{k:'m',d:'M14 5L20 8Q24 11 28 8L34 5L43 11L38 22L36 20V42Q24 47 12 42V20L10 22L5 11Z'},{k:'l',d:'M12 33h24v4H12z'},{k:'m',d:'M24 12V33'}],
+  ring:[{k:'m',d:'M24 16a14 14 0 1 0 .01 0ZM24 21a9 9 0 1 1 -.01 0Z'},{k:'m',d:'M18 17L20 9H28L30 17Z'},{k:'g',c:[24,9,5]}],
+  crown:[{k:'m',d:'M5 40L7 14L16 25L24 7L32 25L41 14L43 40Z'},{k:'m',d:'M5 35h38v7H5z'},{k:'g',c:[24,30,3.5]},{k:'g',c:[13,31,2.4]},{k:'g',c:[35,31,2.4]},{k:'m',c:[24,6,2.5]}]};
+function itemSVG(id,c){
+  const d=dark(c);
+  return '<svg viewBox="0 0 48 48">'+SH[id].map(p=>{
+    const fill={m:c,w:'#8a5a33',l:'#5a3a22',g:'#e0335e',r:'#c0392b',s:'none',ws:'none'}[p.k];
+    const stroke={m:d,s:'#efe3c8',ws:'#7a4a24',g:'#6a0f24'}[p.k]||'#2a1a10';
+    const sw=p.k==='s'?1.3:p.k==='ws'?4.5:1.3;
+    const geo=p.c?`<circle cx="${p.c[0]}" cy="${p.c[1]}" r="${p.c[2]}"`:`<path d="${p.d}"`;
+    let s=`${geo} fill="${fill}" stroke="${stroke}" stroke-width="${sw}" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if(p.k==='m'||p.k==='g'||p.k==='r')s+=`${geo} fill="url(#gSheen)" fill-rule="evenodd"/>`;
+    return s}).join('')+'</svg>';
+}
+const HATS={
+  knight:'<path d="M18 33Q18 13 32 13Q46 13 46 33V36H18Z" fill="#9aa4ae" stroke="#3a3f45" stroke-width="1.2"/><path d="M18 33Q18 13 32 13Q46 13 46 33V36H18Z" fill="url(#gSheen)"/><path d="M21 29H43" stroke="#1d2024" stroke-width="3"/><path d="M32 14V33" stroke="#5c646d" stroke-width="1.5"/><path d="M32 13Q28 3 38 4" stroke="#c0392b" stroke-width="5" fill="none" stroke-linecap="round"/>',
+  farmer:'<ellipse cx="32" cy="20" rx="23" ry="5" fill="#d9b45a" stroke="#9a7a2a"/><path d="M21 20Q21 8 32 8Q43 8 43 20Z" fill="#e6c56f" stroke="#9a7a2a"/><path d="M21 17.5h22v3H21z" fill="#8a5a33"/>',
+  hunter:'<path d="M15 42Q13 11 32 10Q51 11 49 42L44 42Q45 21 32 20Q19 21 20 42Z" fill="#3f6b3a"/><path d="M15 42Q13 11 32 10Q51 11 49 42L44 42Q45 21 32 20Q19 21 20 42Z" fill="url(#gShade)"/>',
+  guard:'<path d="M18 22Q20 11 32 11Q44 11 46 22Z" fill="#7d8790"/><path d="M18 22Q20 11 32 11Q44 11 46 22Z" fill="url(#gSheen)"/><path d="M11 22h42v4H11z" fill="#5c656e"/>',
+  adventurer:'<path d="M19 23Q20 13 32 13Q44 13 45 23Z" fill="#8a5a33"/><path d="M19 23Q20 13 32 13Q44 13 45 23Z" fill="url(#gShade)"/><path d="M43 19Q53 9 57 3Q53 14 46 21Z" fill="#c94f3a"/>',
+  merchant:'<path d="M16 21Q21 9 34 10Q49 11 48 21Q32 25 16 21Z" fill="#6b3f8f"/><path d="M16 21Q21 9 34 10Q49 11 48 21Q32 25 16 21Z" fill="url(#gShade)"/><path d="M44 14Q54 6 58 8Q52 12 46 17Z" fill="#f2c230"/>',
+  king:'<path d="M19 21L20 8L26 15L32 4L38 15L44 8L45 21Z" fill="url(#gGold)" stroke="#8a6410" stroke-width="1.2"/><circle cx="32" cy="17" r="2.2" fill="#e0335e"/><circle cx="24" cy="18" r="1.5" fill="#3a7bd5"/><circle cx="40" cy="18" r="1.5" fill="#3a7bd5"/>',
+  slayer:'<path d="M18 27Q18 12 32 12Q46 12 46 27Z" fill="#4a4f55"/><path d="M18 27Q18 12 32 12Q46 12 46 27Z" fill="url(#gSheen)"/><path d="M20 19Q9 15 8 3Q13 12 22 13Z M44 19Q55 15 56 3Q51 12 42 13Z" fill="#e8dcc0" stroke="#8a7a5a"/><path d="M38 27L42 37" stroke="#9a2a1a" stroke-width="1.5"/>',
+  wizard:'<path d="M11 23Q32 29 53 23L42 18L35 -4L26 18Z" fill="#3b2d7a"/><path d="M11 23Q32 29 53 23L42 18L35 -4L26 18Z" fill="url(#gShade)"/><path d="M17 21.5Q32 26.5 47 21.5" stroke="#d9b54a" stroke-width="2.5" fill="none"/><path d="M31 9l1 2 2 .3-1.5 1.4.4 2L31 13.7l-1.9 1 .4-2L28 11.3l2-.3z" fill="#f2c230"/>',
+  miner:'<path d="M18 22Q18 10 32 10Q46 10 46 22Z" fill="#e0b13a"/><path d="M18 22Q18 10 32 10Q46 10 46 22Z" fill="url(#gSheen)"/><path d="M15 22h34v3H15z" fill="#a87b14"/><circle cx="32" cy="15" r="3.5" fill="#fff6c8" stroke="#a87b14"/>'};
+function face(o,cls='face'){
+  const hair=o.hair||'#4a2f1d';
+  let s=`<svg class="${cls}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${o.bg||'#4a3528'}"/><circle cx="32" cy="32" r="32" fill="url(#gShade)"/>`;
+  s+=`<path d="M7 64Q8 46 32 45Q56 46 57 64Z" fill="${o.shirt}"/><path d="M7 64Q8 46 32 45Q56 46 57 64Z" fill="url(#gShade)"/><path d="M25 46L32 55L39 46" fill="none" stroke="#0006" stroke-width="2"/>`;
+  s+=`<rect x="27" y="38" width="10" height="9" fill="${o.skin}"/><rect x="27" y="38" width="10" height="9" fill="#0002"/><ellipse cx="20" cy="31" rx="2.6" ry="3.6" fill="${o.skin}"/><ellipse cx="44" cy="31" rx="2.6" ry="3.6" fill="${o.skin}"/><ellipse cx="32" cy="30" rx="12" ry="13.5" fill="${o.skin}"/><ellipse cx="32" cy="30" rx="12" ry="13.5" fill="url(#gShade)"/>`;
+  s+=`<path d="M20 29Q19 15 32 15.5Q45 15 44 29Q41 21 32 21Q23 21 20 29Z" fill="${hair}"/>`;
+  s+=`<path d="M24.5 26.3h5M34.5 26.3h5" stroke="${hair}" stroke-width="1.7" stroke-linecap="round"/><ellipse cx="27" cy="30" rx="1.9" ry="1.6" fill="#fff"/><ellipse cx="37" cy="30" rx="1.9" ry="1.6" fill="#fff"/><circle cx="27.3" cy="30.2" r="1.2" fill="#21140c"/><circle cx="37.3" cy="30.2" r="1.2" fill="#21140c"/><path d="M32 31.5L30.6 35.6H33.2" fill="none" stroke="#0004" stroke-width="1.3"/><ellipse cx="25" cy="35" rx="2.3" ry="1.3" fill="#e0606a" opacity=".25"/><ellipse cx="39" cy="35" rx="2.3" ry="1.3" fill="#e0606a" opacity=".25"/>`;
+  if(o.beard)s+=`<path d="M20.5 32Q21 ${o.beard===2?54:48} 32 ${o.beard===2?56:49}Q43 ${o.beard===2?54:48} 43.5 32Q41 40 37 39.5Q32 42.5 27 39.5Q23 40 20.5 32Z" fill="${o.beard===2?'#e8e4dc':hair}"/>`;
+  s+=`<path d="M28.5 38.3Q32 40.6 35.5 38.3" fill="none" stroke="#5a2a1a" stroke-width="1.4" stroke-linecap="round"/>`;
+  return s+(HATS[o.job]||'')+'</svg>';
+}
+const UPIC={
+  pick:'<path d="M5 17Q24 1 43 17Q24 9 5 17Z" fill="url(#gSteel)" stroke="#111" stroke-width="1"/><rect x="21.5" y="11" width="5" height="34" rx="2" fill="url(#gWood)"/>',
+  bellows:'<path d="M6 13L30 6V42L6 35Z" fill="#8a5a33" stroke="#3a2412"/><path d="M10 18H26M10 24H26M10 30H26" stroke="#5a3a20" stroke-width="2"/><path d="M30 19L44 22V26L30 29Z" fill="url(#gSteel)"/>',
+  hammer:'<rect x="9" y="6" width="30" height="15" rx="3" fill="url(#gSteel)" stroke="#111"/><rect x="21.5" y="21" width="5" height="23" rx="2" fill="url(#gWood)"/>',
+  sign:'<rect x="6" y="8" width="36" height="22" rx="3" fill="#b07a3e" stroke="#5a3a1c"/><path d="M13 19H35" stroke="#ff7a1a" stroke-width="3"/><rect x="21.5" y="30" width="5" height="14" fill="#6b4a2b"/>',
+  stalls:'<rect x="4" y="17" width="40" height="9" rx="2" fill="#b07a3e" stroke="#5a3a1c"/><rect x="8" y="26" width="5" height="17" fill="#6b4a2b"/><rect x="35" y="26" width="5" height="17" fill="#6b4a2b"/><path d="M14 17V11h8v6M26 17V9h8v8" fill="#d9b45a" stroke="#8a6410"/>',
+  furnace:'<path d="M7 44V18Q7 6 24 6Q41 6 41 18V44Z" fill="#6a4434" stroke="#2e1f17" stroke-width="1.5"/><path d="M15 44V28Q15 20 24 20Q33 20 33 28V44Z" fill="#1a0a05"/><path d="M17 44Q19 32 24 28Q29 34 31 44Z" fill="url(#gFire)"/>',
+  charter:'<path d="M8 6H38Q42 6 42 10V40H12Q8 40 8 36Z" fill="#ecd6a8" stroke="#8a6a3a"/><path d="M14 14H36M14 20H36M14 26H28" stroke="#8a6a3a" stroke-width="2"/><circle cx="34" cy="36" r="7" fill="#b8201a"/><path d="M34 31.5l1.3 2.7 3 .3-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.3z" fill="#ffe7b0"/>'};
+const UPS=[
+  {id:'pick',n:'Sharper pickaxe',d:l=>`${l+1} → ${l+2} damage per tap`,c:l=>15*1.7**l},
+  {id:'miners',n:'Hire a miner',d:l=>`${l} → ${l+1} miners dig on their own`,c:l=>30*1.55**l},
+  {id:'deep',n:'Dig deeper',d:()=>S.unlocked<5?`Find the ${ORES[S.unlocked].n.toLowerCase()} vein`:'Every vein found',c:()=>DEEP[S.unlocked-1],max:()=>S.unlocked>=5},
+  {id:'furnace',n:'Hotter furnace',d:l=>`Smelting at ${100+30*l}% → ${130+30*l}% speed`,c:l=>35*1.75**l},
+  {id:'bellows',n:'Bigger bellows',d:l=>`Forge works at ${100+25*l}% → ${125+25*l}% on its own`,c:l=>40*1.8**l},
+  {id:'hammer',n:'Heavier hammer',d:l=>`Each strike forges ${tapPow(l)}s → ${tapPow(l+1)}s`,c:l=>25*1.7**l},
+  {id:'sign',n:'Painted sign',d:l=>`A customer every ${iv(l)}s → ${iv(l+1)}s`,c:l=>50*1.9**l,max:l=>l>=8},
+  {id:'stalls',n:'Bigger counter',d:l=>`${2+l} → ${3+l} customers can wait`,c:l=>120*2.5**l,max:l=>l>=3},
+  {id:'charter',n:'Royal charter',d:l=>`Special visitors: ${6+3*l}% → ${9+3*l}% chance`,c:l=>300*2.2**l,max:l=>l>=5}];
+const lvl=u=>u.id==='deep'?S.unlocked-1:S.lv[u.id];
+const upIcon=u=>u.id==='miners'?face({shirt:'#5a4a3a',skin:'#d9a47a',hair:'#3a2414',job:'miner',bg:'#2a2018'},'ic'):u.id==='deep'?gem(ORES[Math.min(S.unlocked,4)],'ic'):`<svg class="ic" viewBox="0 0 48 48">${UPIC[u.id]}</svg>`;
+
+// ================= sound =================
+let AC,NB;
+function ac(){if(!S||!S.sound)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
+function env(g,t,v,d){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(0.0001,t+d)}
+function osc(f,d,type='sine',v=.1,delay=0,f2){const c=ac();if(!c)return;const t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);env(g,t,v,d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,ft='highpass',fq=1000,v=.2,delay=0,f2){const c=ac();if(!c)return;if(!NB){NB=c.createBuffer(1,c.sampleRate,c.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const t=c.currentTime+delay,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=NB;f.type=ft;f.frequency.setValueAtTime(fq,t);if(f2)f.frequency.exponentialRampToValueAtTime(f2,t+d);env(g,t,v,d);s.connect(f).connect(g).connect(c.destination);s.start(t);s.stop(t+d+.05)}
+const sfx={
+  clang(){const b=470+Math.random()*90;[1,2.76,5.4,8.9].forEach((m,i)=>osc(b*m,.75-i*.13,'sine',.1/(i+1)));noise(.05,'highpass',2500,.28)},
+  mine(){noise(.1,'lowpass',900,.4);osc(170,.13,'triangle',.14,0,60)},
+  ore(){osc(1320,.12,'sine',.07);osc(1760,.25,'sine',.05,.06)},
+  coin(){osc(988,.08,'square',.03);osc(1319,.35,'square',.03,.08)},
+  bell(){[1,2.4,3.9].forEach((m,i)=>osc(740*m,1.2,'sine',.045/(i+1)))},
+  fanfare(){[523,659,784,1047].forEach((f,i)=>osc(f,.4,'triangle',.07,i*.12))},
+  whoosh(){noise(.45,'bandpass',300,.22,0,1500)},
+  bar(){osc(660,.15,'triangle',.05);osc(880,.2,'triangle',.04,.07)},
+  rebirth(){[392,523,659,784,1047,1319].forEach((f,i)=>osc(f,.7,'triangle',.06,i*.09))},
+  unlock(){[659,784,988].forEach((f,i)=>osc(f,.3,'triangle',.06,i*.1))},
+  click(){osc(520,.05,'triangle',.04)}};
+const SND_ON='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#ffb054"/><path d="M16 8.5q2 3.5 0 7M18.5 6q4 6 0 12" stroke="#ffb054" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const SND_OFF='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#9a8878"/><path d="M16 9l6 6M22 9l-6 6" stroke="#9a8878" stroke-width="2" stroke-linecap="round"/></svg>';
+
+// ================= effects =================
 let tt;
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
-function sparks(box,x,y,n=8){
+function toast(msg,icon=''){const t=$('toast');t.innerHTML=icon;t.append(msg);t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function sparks(box,x,y,n=10){
   if(RM)return;
   for(let i=0;i<n;i++){const s=document.createElement('i');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';box.appendChild(s);
-    const a=Math.random()*Math.PI-Math.PI,r=30+Math.random()*60;
-    s.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+20}px)`,opacity:0}],{duration:450+Math.random()*250,easing:'ease-out'}).onfinish=()=>s.remove()}
+    const a=-Math.PI*(.1+Math.random()*.8),r=40+Math.random()*80,dx=Math.cos(a)*r,dy=Math.sin(a)*r;
+    s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.8)`,opacity:1,offset:.6},{transform:`translate(${dx*1.2}px,${dy+50}px) scale(.3)`,opacity:0}],{duration:500+Math.random()*300,easing:'ease-out'}).onfinish=()=>s.remove()}
+}
+function chips(box,x,y,c){
+  if(RM)return;
+  for(let i=0;i<9;i++){const s=document.createElement('i');s.className='chip-fx';s.style.left=x+'px';s.style.top=y+'px';s.style.background=i%3?'#6a6058':c;box.appendChild(s);
+    const dx=(Math.random()-.5)*140,dy=-30-Math.random()*60;
+    s.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx*.6}px,${dy}px) rotate(200deg)`,offset:.4},{transform:`translate(${dx}px,${dy+120}px) rotate(400deg)`,opacity:0}],{duration:700,easing:'ease-out'}).onfinish=()=>s.remove()}
 }
 function pop(box,x,y,text){
   const p=document.createElement('div');p.className='pop';p.textContent=text;p.style.left=x+'px';p.style.top=y+'px';box.appendChild(p);
   if(RM){setTimeout(()=>p.remove(),700);return}
-  p.animate([{transform:'translate(-50%,0)',opacity:1},{transform:'translate(-50%,-40px)',opacity:0}],{duration:800,easing:'ease-out'}).onfinish=()=>p.remove()
+  p.animate([{transform:'translate(-50%,0) scale(.8)',opacity:0},{transform:'translate(-50%,-14px) scale(1.1)',opacity:1,offset:.2},{transform:'translate(-50%,-50px) scale(1)',opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>p.remove()
 }
-const bump=el=>RM||el.animate([{transform:el.style.transform+' scale(1)'},{transform:el.style.transform+' scale(.96)'},{transform:el.style.transform+' scale(1)'}],{duration:120});
+const bump=(el,s=.95)=>RM||el.animate([{scale:'1'},{scale:String(s)},{scale:'1'}],{duration:140});
+function coinFly(from,n=6){
+  const t=$('coinIcon');if(RM||!t||!from)return;
+  const a=from.getBoundingClientRect(),b=t.getBoundingClientRect(),sx=a.left+a.width/2-11,sy=a.top+a.height/3,ex=b.left+b.width/2-11,ey=b.top+b.height/2-11;
+  for(let i=0;i<n;i++){const c=document.createElement('div');c.className='flycoin';c.innerHTML=COIN;c.style.left=sx+'px';c.style.top=sy+'px';document.body.appendChild(c);
+    const mx=(Math.random()-.5)*160,my=-40-Math.random()*80;
+    c.animate([{transform:'translate(0,0) scale(.6)'},{transform:`translate(${mx}px,${my}px) scale(1.2)`,offset:.35},{transform:`translate(${ex-sx}px,${ey-sy}px) scale(.8)`}],{duration:750+i*70,easing:'ease-in-out'}).onfinish=()=>{c.remove();bump(t,1.3)}}
+}
+function strike(){
+  const h=$('hammer');
+  if(!RM)h.animate([{transform:'rotate(62deg)'},{transform:'rotate(-2deg)',offset:.45},{transform:'rotate(62deg)'}],{duration:240,easing:'ease-in'});
+  if(!RM)$('flash').animate([{opacity:0},{opacity:.85,offset:.45},{opacity:0}],{duration:300});
+  setTimeout(()=>{const box=$('forge'),w=$('work').getBoundingClientRect(),r=box.getBoundingClientRect();sparks(box,w.left-r.left+w.width*.6,w.top-r.top+w.height*.5,12);bump($('station'),.98)},105);
+}
+function embersInit(id,left,width){
+  if(RM)return;
+  $(id).innerHTML=Array.from({length:14},()=>`<span style="left:${left+Math.random()*width}%;--t:${2.5+Math.random()*2.5}s;--d:${-Math.random()*5}s;--dx:${(Math.random()-.5)*80}px"></span>`).join('');
+}
 
-// ----- game actions -----
+// ================= actions =================
 function spawn(){
   if(S.orders.length>=cap())return;
-  const tier=Math.min(S.unlocked-1,Math.floor(Math.random()**0.75*S.unlocked));
-  const it=ITEMS[Math.floor(Math.random()*ITEMS.length)],or=ORES[tier];
-  const r=a=>a[Math.floor(Math.random()*a.length)];
-  const max=60+Math.random()*40;
-  S.orders.push({id:S.uid++,name:r(NAMES),job:r(JOBS),skin:r(SKIN),shirt:r(SHIRT),item:it.id,ore:or.id,
-    reward:Math.round(it.v*or.m*(1+S.rep*0.02)),pat:max,max});
-  mark('orders');
+  const avail=ITEMS.filter(i=>S.rep>=i.rep);
+  let o;
+  if(S.sold>=3&&Math.random()<0.06+0.03*S.lv.charter){
+    const sp=rnd(SPECIALS),want=sp.want.filter(id=>S.rep>=I[id].rep),item=want.length?rnd(want):rnd(avail).id,or=ORES[S.unlocked-1];
+    o={special:1,name:rnd(sp.names),job:sp.job,skin:rnd(SKIN.slice(0,5)),hair:sp.hair,shirt:sp.shirt,bg:sp.bg,beard:sp.beard,item,ore:or.id,max:150,repGain:5,
+      reward:Math.round(I[item].v*or.m*(1+S.rep*0.01)*gm()*sp.mult)};
+    sfx.fanfare();toast(`${o.name} has entered your shop!`,STAR);
+  }else{
+    const tier=Math.min(S.unlocked-1,Math.floor(Math.random()**0.75*S.unlocked)),it=rnd(avail),or=ORES[tier];
+    o={name:rnd(NAMES),job:rnd(JOBS),skin:rnd(SKIN),hair:rnd(HAIR),shirt:rnd(SHIRT),beard:Math.random()<.3?1:0,item:it.id,ore:or.id,max:60+Math.random()*40,repGain:1,
+      reward:Math.round(it.v*or.m*(1+S.rep*0.01)*gm())};
+    sfx.bell();
+  }
+  o.id=S.uid++;o.pat=o.max;S.orders.push(o);mark('orders');
 }
 function startCraft(id){
   const o=S.orders.find(x=>x.id===id);if(!o||S.craft)return;
-  const it=I[o.item];if(S.ore[o.ore]<it.bars)return;
-  S.ore[o.ore]-=it.bars;
-  S.craft={id,t:0,total:it.t*(1+0.35*O[o.ore].i)};
-  mark('orders','forge','head');
+  const it=I[o.item];if(S.bars[o.ore]<it.bars)return;
+  S.bars[o.ore]-=it.bars;
+  S.craft={id,t:0,total:it.t*(1+0.3*O[o.ore].i)};
+  sfx.whoosh();mark('orders','forge','hud');
 }
 function finish(){
   const o=S.orders.find(x=>x.id===S.craft.id);S.craft=null;
-  if(o){S.gold+=o.reward;S.rep++;S.sold++;S.orders=S.orders.filter(x=>x!==o);
-    toast(`${o.name} paid ${fmt(o.reward)} gold for the ${O[o.ore].n} ${I[o.item].n}`)}
-  mark('orders','forge','head','ups');
+  if(o){
+    const before=S.rep;
+    S.gold+=o.reward;S.earned+=o.reward;S.rep+=o.repGain||1;S.sold++;S.orders=S.orders.filter(x=>x!==o);
+    sfx.coin();coinFly($('work'),o.special?12:6);
+    toast(`${o.name} paid ${fmt(o.reward)} gold for the ${O[o.ore].n} ${I[o.item].n}`,COIN);
+    const nu=ITEMS.find(i=>i.rep>before&&i.rep<=S.rep);
+    if(nu)setTimeout(()=>{sfx.unlock();toast(`New recipe unlocked: ${nu.n}!`,STAR)},1800);
+  }
+  mark('orders','forge','hud','ups','book');
 }
 function hit(dmg){
   const o=O[S.vein];let got=0;S.rockHp-=dmg;
   while(S.rockHp<=0){S.ore[S.vein]++;S.rockHp+=o.hp;got++}
-  if(got)mark('head','orders','mineStats');
+  if(got)mark('hud','orders','mine','smelt');
   return got;
 }
-function hammer(){
-  if(!S.craft){toast(S.orders.length?'Pick an order below to start forging':'Wait for a customer to walk in');return false}
-  S.craft.t+=tapPow(S.lv.hammer);
-  if(S.craft.t>=S.craft.total)finish();
-  return true;
+function smeltStep(dt){
+  const sm=S.smelt,o=O[sm.ore],need=smeltTime(o);let got=0;
+  if(S.ore[sm.ore]<2){sm.t=0;return 0}
+  sm.t+=dt;
+  while(sm.t>=need&&S.ore[sm.ore]>=2){S.ore[sm.ore]-=2;S.bars[sm.ore]++;sm.t-=need;got++}
+  if(S.ore[sm.ore]<2)sm.t=0;
+  if(got)mark('hud','orders','smelt','mine');
+  return got;
 }
 function buy(id){
   const u=UPS.find(x=>x.id===id),l=lvl(u);
   if(u.max&&u.max(l))return;
   const c=Math.round(u.c(l));if(S.gold<c)return;
-  S.gold-=c;
-  if(id==='deep'){S.unlocked++;toast(`You found a ${ORES[S.unlocked-1].n.toLowerCase()} vein!`)}
+  S.gold-=c;sfx.unlock();
+  if(id==='deep'){S.unlocked++;toast(`You found a ${ORES[S.unlocked-1].n.toLowerCase()} vein!`,gem(ORES[S.unlocked-1]))}
   else S.lv[id]++;
-  if(id==='miners'&&S.lv.miners===1)toast('Your first miner is digging. Pick their vein in the Mine.');
-  mark('head','ups','mineStats','orders','veins');
+  if(id==='miners'&&S.lv.miners===1)toast('Your first miner is digging in the Mine.',COIN);
+  mark(...ALL);
+}
+function rebirth(){
+  const g=emberGain();if(S.earned<REB||g<1)return;
+  const keep={embers:S.embers+g,rebirths:S.rebirths+1,sound:S.sound};
+  S=Object.assign(fresh(),keep);
+  sfx.rebirth();toast(`Reborn with ${S.embers} embers. Everything earns more now!`,FLAME);
+  mark(...ALL,'upsF');flush();show('forge');save();
 }
 function catchUp(sec){
   S.last=Date.now();
   sec=Math.min(sec,8*3600);if(sec<2)return;
   const msgs=[];
-  if(S.lv.miners){const got=hit(S.lv.miners*sec);if(got)msgs.push(`dug ${got} ${O[S.vein].n.toLowerCase()} ore`)}
+  if(S.lv.miners){const got=hit(S.lv.miners*spd()*sec);if(got)msgs.push(`dug ${got} ore`)}
+  const b=smeltStep(sec*smeltRate());if(b)msgs.push(`smelted ${b} bars`);
   if(S.craft){S.craft.t+=sec*forgeRate();if(S.craft.t>=S.craft.total){finish();msgs.push('finished an order')}}
-  if(sec>30&&msgs.length)setTimeout(()=>toast('While you were away, your shop '+msgs.join(' and ')),400);
+  if(sec>30&&msgs.length)setTimeout(()=>toast('While you were away your shop '+msgs.join(', '),COIN),500);
 }
 
-// ----- rendering -----
-function renderHead(){
-  $('gold').textContent=fmt(S.gold);
-  $('rep').textContent=`★ ${S.rep} reputation`;
-  $('oreRow').innerHTML=ORES.slice(0,S.unlocked).map(o=>`<span class="chip">${gem(o,'')}${fmt(S.ore[o.id])}</span>`).join('');
+// ================= rendering =================
+function renderHud(){
+  let h=`<span class="res big" id="goldBox"><span id="coinIcon" style="display:inline-flex">${COIN}</span><b id="gold">${fmt(S.gold)}</b></span><span class="res">${STAR}${S.rep}</span>`;
+  if(S.embers)h+=`<span class="res">${FLAME}${S.embers}</span>`;
+  h+='<span class="sep"></span>'+ORES.slice(0,S.unlocked).map(o=>`<span class="res">${gem(o)}${fmt(S.ore[o.id])}<i>·</i>${ingot(o)}${fmt(S.bars[o.id])}</span>`).join('');
+  $('hud').innerHTML=h;
+  $('snd').innerHTML=S.sound?SND_ON:SND_OFF;
 }
+let oSig='';
 function renderOrders(){
   const el=$('orders');
-  if(!S.orders.length){el.innerHTML='<div class="empty">No customers yet. Someone will walk in soon.</div>';return}
+  const sig=cap()+'|'+(S.craft?S.craft.id:'')+'|'+S.orders.map(o=>{const it=I[o.item],b=S.bars[o.ore];return o.id+':'+Math.min(b,it.bars)+':'+(b>=it.bars?2:S.ore[o.ore]>=(it.bars-b)*2?1:0)}).join(',');
+  if(sig===oSig)return;oSig=sig;
+  $('oCount').textContent=`${S.orders.length} of ${cap()} waiting`;
+  if(!S.orders.length){el.innerHTML='<div class="empty">The shop is quiet. A customer will walk in soon.</div>';return}
   el.innerHTML=S.orders.map(o=>{
-    const it=I[o.item],or=O[o.ore],have=S.ore[or.id],busy=S.craft&&S.craft.id===o.id,enough=have>=it.bars;
+    const it=I[o.item],or=O[o.ore],bars=S.bars[or.id],busy=S.craft&&S.craft.id===o.id,need=it.bars,oreNeed=(need-bars)*2;
     const btn=busy?'<button class="btn" disabled>Forging</button>'
-      :enough?`<button class="btn" data-act="craft" data-id="${o.id}" ${S.craft?'disabled':''}>Forge</button>`
-      :`<button class="btn alt" data-act="goMine" data-ore="${or.id}">Mine ore</button>`;
-    return `<div class="card${busy?' busy':''}">${face(o)}<div>
-      <div class="sm"><b>${o.name}</b> <span class="mut">the ${o.job}</span></div>
+      :bars>=need?`<button class="btn" data-act="craft" data-id="${o.id}" ${S.craft?'disabled':''}>Forge</button>`
+      :S.ore[or.id]>=oreNeed?`<button class="btn alt" data-act="goSmelt" data-ore="${or.id}">Smelt</button>`
+      :`<button class="btn alt" data-act="goMine" data-ore="${or.id}">Mine</button>`;
+    return `<div class="ticket${busy?' busy':''}${o.special?' special':''}">${o.special?'<span class="seal">★</span>':''}${face(o)}<div>
+      <div class="who"><b>${o.name}</b> <span>${o.special?TITLES[o.job]:'the '+o.job}</span>${o.special?'<span class="tag">×'+(SPECIALS.find(s=>s.job===o.job)||{mult:3}).mult+' pay</span>':''}</div>
       <div class="want">${itemSVG(o.item,or.c)}${or.n} ${it.n}</div>
-      <div class="sm mut">${gem(or)} ${Math.min(have,it.bars)}/${it.bars} ore · <span class="gc">${fmt(o.reward)} gold</span></div>
-    </div>${btn}<div class="pat"><i id="p${o.id}"></i></div></div>`}).join('');
+      <div class="mats">${ingot(or)} ${busy?'On the anvil':Math.min(bars,need)+'/'+need+' bars'} <span class="pay">${COIN}${fmt(o.reward)}</span></div>
+    </div>${btn}<div class="pat"><span>⏳</span><div><i id="p${o.id}"></i></div></div></div>`}).join('');
   updateBars();
 }
 function renderForge(){
   const c=S.craft,o=c&&S.orders.find(x=>x.id===c.id);
-  if(o){$('onAnvil').innerHTML=itemSVG(o.item,O[o.ore].c);
-    $('fLabel').innerHTML=`Forging a ${O[o.ore].n} ${I[o.item].n}<small>for ${o.name} · ${fmt(o.reward)} gold</small>`;
-    $('fHint').textContent='Tap to hammer faster'}
-  else{$('onAnvil').innerHTML='';$('fLabel').innerHTML='The anvil is cold<small>Pick an order to start forging</small>';$('fHint').textContent=''}
+  if(o){$('work').innerHTML=itemSVG(o.item,O[o.ore].c);
+    $('fLabel').innerHTML=`${O[o.ore].n} ${I[o.item].n}<small>for ${o.name} · ${fmt(o.reward)} gold</small>`;
+    $('fHint').textContent='Tap to strike!'}
+  else{$('work').innerHTML='';$('fLabel').innerHTML='The anvil is ready<small>Pick an order below to start</small>';$('fHint').textContent=''}
+  $('dotF').hidden=true;
+}
+function renderBook(){
+  $('book').innerHTML=ITEMS.map(it=>{const on=S.rep>=it.rep;
+    return `<div class="tile${on?'':' locked'}">${itemSVG(it.id,on?'#b8c2cc':'#888')}<b>${it.n}</b><span>${on?it.bars+(it.bars>1?' bars':' bar'):'★ '+it.rep}</span></div>`}).join('');
+}
+function renderSmelt(){
+  const sm=S.smelt,o=O[sm.ore],d=dark(o.c),on=S.ore[sm.ore]>=2;
+  $('smPick').innerHTML=ORES.map((x,i)=>i<S.unlocked?`<button class="opt" data-act="smOre" data-ore="${x.id}" aria-pressed="${sm.ore===x.id}">${gem(x)}${x.n} <small>${fmt(S.ore[x.id])} ore</small></button>`:`<button class="opt" disabled>${gem(x)}Locked</button>`).join('');
+  $('smf').innerHTML=`<svg viewBox="0 0 240 230" aria-hidden="true" class="${on?'':'idle'}">
+    <rect x="26" y="0" width="26" height="70" fill="#3c2a20"/><rect x="26" y="0" width="26" height="70" fill="url(#gShade)"/>
+    <rect x="10" y="62" width="150" height="168" rx="12" fill="#6a4434" stroke="#1d1410" stroke-width="4"/>
+    <path d="M10 92H160M10 122H160M10 152H160M10 182H160M10 212H160M45 62V92M95 62V92M140 62V92M70 92V122M120 92V122M30 122V152M140 122V152M30 152V182M140 152V182M30 182V212M140 182V212M70 212V230M100 212V230" stroke="#3a241b" stroke-width="3"/>
+    <path d="M45 230V178Q45 146 85 146Q125 146 125 178V230Z" fill="#160804" stroke="#2a1a10" stroke-width="5"/>
+    <ellipse cx="85" cy="224" rx="36" ry="8" fill="#ff7a1a" opacity="${on?.7:.25}"/>
+    ${on?`<path class="fl" d="M52 230Q55 190 70 176Q68 198 85 162Q94 196 104 182Q118 206 118 230Z" fill="url(#gFire)"/><path class="fl b" d="M62 230Q66 204 76 194Q78 210 90 188Q98 210 108 230Z" fill="#ffd27a"/><path class="fl c" d="M70 230Q74 216 82 210Q85 220 94 214Q98 224 98 230Z" fill="#fff3c0"/>`:'<path d="M58 228Q85 214 112 228Z" fill="#3a1a0c"/>'}
+    <path d="M44 28H126L117 66H53Z" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="2.5"/>
+    <ellipse cx="85" cy="29" rx="41" ry="7.5" fill="${S.ore[sm.ore]>0||S.bars[sm.ore]>0?o.c:'#3a3f45'}" stroke="${d}" stroke-width="1.5"/>
+    ${on?`<ellipse class="pulse" cx="85" cy="29" rx="41" ry="7.5" fill="#ff9a3a" opacity=".55"/><ellipse cx="85" cy="20" rx="46" ry="16" fill="url(#gEmber)" opacity=".5"/>`:''}
+    <path d="M124 29L152 37L150 44L120 40Z" fill="#3d434a" stroke="#0c0e10" stroke-width="1.5"/>
+    ${on?`<path class="stream" d="M151 44Q155 120 157 204" stroke="${o.c}" stroke-width="6" fill="none" stroke-linecap="round"/><path class="stream" d="M151 44Q155 120 157 204" stroke="#ff9a3a" stroke-width="6" fill="none" opacity=".45" stroke-linecap="round"/>`:''}
+    <path d="M130 204H186L181 222H135Z" fill="#2a2d31" stroke="#0c0e10" stroke-width="2"/>
+    <path d="M137 207H179L177 214H139Z" fill="${on?o.c:'#1a1c1f'}"/>${on?'<path d="M137 207H179L177 214H139Z" fill="#ff8a2a" opacity=".5"/>':''}
+  </svg>`;
+  const n=Math.min(10,S.bars[sm.ore]),rows=[4,3,2,1];let left=n,html='';
+  for(const r of rows){const k=Math.min(r,left);if(k<=0)break;html+=`<div>${Array.from({length:k},()=>ingot(o)).join('')}</div>`;left-=k}
+  $('stack').innerHTML=html;
+  $('sLabel').innerHTML=on?`Smelting ${o.n.toLowerCase()}<small>2 ore → 1 bar · ${(smeltTime(o)/smeltRate()).toFixed(1)}s each</small>`:`Furnace waiting<small>Needs 2 ${o.n.toLowerCase()} ore per bar</small>`;
+  $('sHint').textContent=on?'Tap to stoke!':'';
+  $('smelter').classList.toggle('boost',false);
+  $('sStats').innerHTML=[[fmt(S.ore[sm.ore]),o.n.toLowerCase()+' ore'],[fmt(S.bars[sm.ore]),o.n.toLowerCase()+' bars'],[(smeltRate()*100).toFixed(0)+'%','furnace speed'],[(60/(smeltTime(o)/smeltRate())).toFixed(1),'bars per minute']]
+    .map(([v,l])=>`<div class="stat"><b>${v}</b><span class="mut sm">${l}</span></div>`).join('');
 }
 function renderVeins(){
-  $('veins').innerHTML=ORES.map((o,i)=>`<button class="vein" data-act="vein" data-ore="${o.id}" aria-pressed="${S.vein===o.id}" ${i>=S.unlocked?'disabled':''}>${gem(o,'')}${i>=S.unlocked?'Locked':o.n}</button>`).join('');
-  const o=O[S.vein],d=dark(o.c),spots=[[70,100],[122,68],[142,114],[96,128],[56,64],[104,92]];
-  $('rock').innerHTML=`<svg viewBox="0 0 200 160"><polygon points="18,128 34,58 84,22 146,30 186,84 176,138 64,152" fill="#5b524b" stroke="#2e2824" stroke-width="4"/><polygon points="34,58 84,22 100,60 60,80" fill="#6c625a"/><polygon points="146,30 186,84 132,92 110,58" fill="#4b433d"/><polygon points="64,152 96,118 176,138" fill="#463f39"/>${spots.map(([x,y])=>`<polygon points="${x-9},${y} ${x},${y-8} ${x+10},${y-2} ${x+6},${y+8} ${x-6},${y+8}" fill="${o.c}" stroke="${d}" stroke-width="2"/>`).join('')}<path id="crack" d="M90 26L100 62L84 86L104 110L96 146M100 62L132 76M84 86L56 98" stroke="#15110e" stroke-width="3.5" fill="none" opacity="0"/></svg>`;
-  $('mLabel').innerHTML=`${o.n} vein<small>${o.hp} damage per ore</small>`;
-  updateBars();
+  $('veins').innerHTML=ORES.map((o,i)=>i<S.unlocked?`<button class="opt" data-act="vein" data-ore="${o.id}" aria-pressed="${S.vein===o.id}">${gem(o)}${o.n}</button>`:`<button class="opt" disabled>${gem(o)}Locked</button>`).join('');
+  const o=O[S.vein],d=dark(o.c),sp=[[70,100,''],[122,66,'b'],[144,112,''],[96,128,'c'],[54,62,'b'],[106,90,''],[160,80,'c']];
+  $('rock').innerHTML=`<svg viewBox="0 0 200 160" aria-hidden="true"><polygon points="16,128 32,56 84,20 148,28 188,84 178,140 64,154" fill="#5e554d" stroke="#25201c" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="32,56 84,20 102,60 58,82" fill="#7a7068"/><polygon points="148,28 188,84 134,94 112,58" fill="#4a423c"/><polygon points="64,154 98,118 178,140" fill="#3e3732"/><polygon points="84,20 148,28 112,58 102,60" fill="#6c625a"/><polygon points="16,128 58,82 98,118 64,154" fill="#524942"/>
+    ${sp.map(([x,y,k])=>`<polygon points="${x-10},${y} ${x-2},${y-11} ${x+11},${y-3} ${x+7},${y+9} ${x-6},${y+9}" fill="${o.c}" stroke="${d}" stroke-width="2"/><polygon points="${x-10},${y} ${x-2},${y-11} ${x},${y-1}" fill="#fff" opacity=".45"/><circle class="tw ${k}" cx="${x+2}" cy="${y-5}" r="2.2" fill="#fff"/>`).join('')}
+    <path id="crack" d="M90 22L100 60L82 86L104 112L94 150M100 60L134 76M82 86L52 100M104 112L136 122" stroke="#120f0c" stroke-width="3.5" fill="none" opacity="0" stroke-linejoin="round"/></svg>`;
+  $('mLabel').innerHTML=`${o.n} vein<small>${o.hp} strikes per ore at level 1</small>`;
+  renderMine();updateBars();
 }
-function renderMineStats(){
-  const st=[[S.lv.pick+1,'damage per tap'],[S.lv.miners,S.lv.miners===1?'miner digging':'miners digging'],
-    [fmt(S.ore[S.vein]),O[S.vein].n.toLowerCase()+' ore'],[S.lv.miners?(S.lv.miners/O[S.vein].hp*60).toFixed(1):'0','ore per minute from miners']];
+function renderMine(){
+  const o=O[S.vein],n=Math.min(9,Math.ceil(S.ore[S.vein]/3)),pos=[[30,30],[48,26],[66,30],[38,20],[58,18],[22,34],[76,34],[48,12],[30,22]];
+  $('cart').innerHTML=`<svg viewBox="0 0 100 72" aria-hidden="true">${pos.slice(0,n).map(([x,y])=>`<polygon points="${x-9},${y+8} ${x-3},${y-3} ${x+8},${y} ${x+9},${y+9}" fill="${o.c}" stroke="${dark(o.c)}" stroke-width="1.5"/><polygon points="${x-9},${y+8} ${x-3},${y-3} ${x},${y+4}" fill="#fff" opacity=".35"/>`).join('')}
+    <path d="M6 32H94L86 60H14Z" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="2"/><path d="M4 30H96V36H4Z" fill="#5c646d" stroke="#0c0e10" stroke-width="1.5"/><path d="M30 34V58M50 34V60M70 34V58" stroke="#1b1e22" stroke-width="2"/>
+    <circle cx="26" cy="64" r="7" fill="#2a2d31" stroke="#0c0e10" stroke-width="2"/><circle cx="74" cy="64" r="7" fill="#2a2d31" stroke="#0c0e10" stroke-width="2"/><circle cx="26" cy="64" r="2" fill="#8d969f"/><circle cx="74" cy="64" r="2" fill="#8d969f"/></svg>`;
+  const m=S.lv.miners,show=Math.min(3,m);
+  if($('miners').dataset.n!=m){$('miners').dataset.n=m;$('miners').innerHTML=Array.from({length:show},(_,i)=>`<svg viewBox="0 0 48 64" aria-hidden="true" style="animation-delay:${i*.2}s"><ellipse cx="24" cy="62" rx="14" ry="2.5" fill="#000" opacity=".5"/><path d="M12 62V40Q12 32 24 32Q36 32 36 40V62Z" fill="#6a4f3a"/><path d="M12 50H36V54H12Z" fill="#3a2614"/><circle cx="24" cy="24" r="9" fill="#d9a47a"/><path d="M14 22Q14 11 24 11Q34 11 34 22Z" fill="#e0b13a"/><circle cx="24" cy="16" r="2.5" fill="#fff6c8"/><g class="arm" style="animation-delay:${-i*.25}s"><path d="M30 38L42 30" stroke="#6a4f3a" stroke-width="5" stroke-linecap="round"/><path d="M38 16L44 46" stroke="#7a5530" stroke-width="3" stroke-linecap="round"/><path d="M30 18Q40 10 50 16" stroke="#8d969f" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>`).join('')+(m>3?`<b>×${m}</b>`:'');}
+  const st=[[S.lv.pick+1,'damage per tap'],[m,m===1?'miner digging':'miners digging'],[fmt(S.ore[S.vein]),o.n.toLowerCase()+' ore'],[m?(m*spd()/o.hp*60).toFixed(1):'0','ore per minute from miners']];
   $('mStats').innerHTML=st.map(([v,l])=>`<div class="stat"><b>${v}</b><span class="mut sm">${l}</span></div>`).join('');
 }
-function renderUps(){
+let uSig='';
+function renderUps(force){
+  const g=emberGain(),ready=S.earned>=REB;
+  const sig=[S.embers,S.rebirths,fmt(S.earned),g,S.unlocked,...UPS.map(u=>{const l=lvl(u),mx=u.max&&u.max(l);return l+(mx?'m':S.gold>=Math.round(u.c(l))?'y':'n')})].join(',');
+  if(sig===uSig&&!force)return;uSig=sig;
+  $('legacy').innerHTML=`<svg class="em" viewBox="0 0 24 24"><path d="M12 1Q20 9 18 16Q16 22 12 22Q8 22 6 16Q4 10 10 6Q10 11 13 12Q15 7 12 1Z" fill="url(#gFire)"/></svg>
+    <h3>Legacy</h3>
+    <p>Rebirth to start fresh and keep <b>embers</b>. Each ember gives +10% gold and +5% speed forever. You have <b>${S.embers}</b> ember${S.embers===1?'':'s'}${S.rebirths?` after ${S.rebirths} rebirth${S.rebirths>1?'s':''}`:''}.</p>
+    <div class="sm">Earned this run: <b>${fmt(S.earned)}</b> / ${fmt(REB)} gold</div>
+    <div class="lbar"><i style="width:${Math.min(100,S.earned/REB*100)}%"></i></div>
+    <button class="btn" id="reb" data-act="rebirth" ${ready?'':'disabled'}>${ready?`Rebirth for +${g} embers`:'Not ready yet'}</button>`;
+  let afford=0;
   $('ups').innerHTML=UPS.map(u=>{
-    const l=lvl(u),maxed=u.max&&u.max(l),c=maxed?0:Math.round(u.c(l));
-    const ic=u.id==='miners'?face({shirt:'#5a4a3a',skin:'#d9a47a',job:'miner'},'ic'):u.id==='deep'?gem(ORES[Math.min(S.unlocked,4)],'ic'):`<svg class="ic" viewBox="0 0 48 48">${u.ic}</svg>`;
-    return `<div class="card up">${ic}<div><b>${u.n}</b><span class="lv">Level ${l}</span><div class="sm mut">${u.d(l)}</div></div>
-      <button class="btn" data-act="buy" data-id="${u.id}" ${maxed||S.gold<c?'disabled':''}>${maxed?'Max':fmt(c)+' g'}</button></div>`}).join('');
+    const l=lvl(u),maxed=u.max&&u.max(l),c=maxed?0:Math.round(u.c(l));if(!maxed&&S.gold>=c)afford++;
+    return `<div class="up">${upIcon(u)}<div><b>${u.n}</b><span class="lv">Level ${l}</span><div class="d">${u.d(l)}</div></div>
+      <button class="btn" data-act="buy" data-id="${u.id}" ${maxed||S.gold<c?'disabled':''}>${maxed?'Max':COIN+fmt(c)}</button></div>`}).join('');
+  const dot=$('dotU');dot.hidden=!afford||S.tab==='ups';dot.textContent=afford;
 }
 function updateBars(){
   for(const o of S.orders){const e=$('p'+o.id);if(e){const f=o.pat/o.max;e.style.width=f*100+'%';e.classList.toggle('low',f<.3)}}
-  $('fBar').style.width=S.craft?Math.min(100,S.craft.t/S.craft.total*100)+'%':'0';
+  const c=S.craft;
+  $('fBar').style.width=c?Math.min(100,c.t/c.total*100)+'%':'0';
+  const w=$('work');
+  if(c&&w.firstChild){const h=Math.max(0,1-c.t/c.total);w.style.filter=`drop-shadow(0 0 ${4+14*h}px rgba(255,130,30,${.4+.6*h})) brightness(${1+.7*h}) sepia(${.6*h}) saturate(${1+2*h})`}else w.style.filter='';
+  const sm=S.smelt;$('sBar').style.width=(S.ore[sm.ore]>=2?Math.min(100,sm.t/smeltTime(O[sm.ore])*100):0)+'%';
   const o=O[S.vein];$('hpBar').style.width=(S.rockHp/o.hp*100)+'%';
   const cr=$('crack');if(cr)cr.setAttribute('opacity',(1-S.rockHp/o.hp).toFixed(2));
   $('nextC').textContent=S.orders.length>=cap()?'The counter is full. Finish an order to make room.':`Next customer in about ${Math.ceil(S.next)}s`;
 }
 function show(tab){
   S.tab=tab;
-  for(const t of['shop','mine','ups'])$('v-'+t).hidden=t!==tab;
+  $('v-forge').hidden=$('v-forge2').hidden=tab!=='forge';
+  for(const t of['smelt','mine','ups'])$('v-'+t).hidden=t!==tab;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab));
+  if(tab==='ups')$('dotU').hidden=true;
   scrollTo(0,0);
 }
 function flush(){
-  if(dirty.head)renderHead();
+  if(dirty.hud)renderHud();
   if(dirty.orders)renderOrders();
   if(dirty.forge)renderForge();
-  if(dirty.veins)renderVeins();
-  if(dirty.mineStats)renderMineStats();
-  if(dirty.ups)renderUps();
-  dirty={};
+  if(dirty.book)renderBook();
+  if(dirty.smelt&&S.tab==='smelt')renderSmelt(),dirty.smelt=0;
+  if(dirty.veins)renderVeins();else if(dirty.mine&&S.tab==='mine')renderMine(),dirty.mine=0;
+  if(dirty.ups)renderUps(dirty.upsF);
+  const keep={smelt:dirty.smelt,mine:dirty.mine};
+  dirty={};if(keep.smelt)dirty.smelt=1;if(keep.mine)dirty.mine=1;
 }
 
-// ----- loop -----
+// ================= loop =================
 let lastT=performance.now(),upsTimer=0;
 function tick(){
   const now=performance.now(),dt=Math.min(1,(now-lastT)/1000);lastT=now;
-  S.next-=dt;if(S.next<=0){spawn();S.next=iv(S.lv.sign)}
+  S.next-=dt;if(S.next<=0){const n=S.orders.length;spawn();S.next=iv(S.lv.sign);if(S.orders.length>n&&S.tab!=='forge'){$('dotF').hidden=false;$('dotF').textContent='!'}}
   for(const o of S.orders)if(!(S.craft&&S.craft.id===o.id)){o.pat-=dt;if(o.pat<=0){S.orders=S.orders.filter(x=>x!==o);toast(`${o.name} got tired of waiting and left`);mark('orders')}}
   if(S.craft){S.craft.t+=dt*forgeRate();if(S.craft.t>=S.craft.total)finish()}
-  if(S.lv.miners)hit(S.lv.miners*dt);
+  if(smeltStep(dt*smeltRate())&&S.tab==='smelt')sfx.bar();
+  if(S.lv.miners)hit(S.lv.miners*spd()*dt);
   if((upsTimer+=dt)>1){upsTimer=0;mark('ups')}
   S.last=Date.now();
   flush();updateBars();
 }
 function save(){S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
-// ----- events -----
+// ================= events =================
 const xy=(e,box)=>{const r=box.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-$('forge').addEventListener('pointerdown',e=>{
-  const box=$('forge');
-  if(hammer()){const a=$('anvil').getBoundingClientRect(),r=box.getBoundingClientRect();sparks(box,a.left-r.left+a.width*.45,a.top-r.top+a.height*.1,10);bump($('anvil'));updateBars()}
-  flush();
+$('forge').addEventListener('pointerdown',()=>{
+  if(!S.craft){toast(S.orders.length?'Pick an order below to start forging':'Wait for a customer to walk in');return}
+  S.craft.t+=tapPow(S.lv.hammer);sfx.clang();strike();
+  if(S.craft.t>=S.craft.total)finish();
+  flush();updateBars();
+});
+$('smelter').addEventListener('pointerdown',e=>{
+  const box=$('smelter'),[x,y]=xy(e,box);
+  if(S.ore[S.smelt.ore]<2){toast(`You need ${O[S.smelt.ore].n.toLowerCase()} ore. Head to the Mine!`);return}
+  S.smelt.t+=0.7*spd();sfx.whoosh();sparks(box,x,y,8);
+  box.classList.add('boost');clearTimeout(box._b);box._b=setTimeout(()=>box.classList.remove('boost'),350);
+  if(smeltStep(0))sfx.bar();
+  flush();updateBars();
 });
 $('mine').addEventListener('pointerdown',e=>{
   const box=$('mine'),[x,y]=xy(e,box);
-  sparks(box,x,y,6);bump($('rock'));
+  sfx.mine();chips(box,x,y,O[S.vein].c);bump($('rock'),.96);
   const got=hit(S.lv.pick+1);
-  if(got)pop(box,x,y-10,`+${got} ${O[S.vein].n}`);
+  if(got){sfx.ore();pop(box,x,y-14,`+${got} ${O[S.vein].n}`)}
   flush();updateBars();
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act],[data-tab]');if(!b||b.disabled)return;
-  if(b.dataset.tab)return show(b.dataset.tab);
+  if(b.dataset.tab){sfx.click();show(b.dataset.tab);mark(...ALL);flush();return}
   const a=b.dataset.act;
   if(a==='craft')startCraft(+b.dataset.id);
-  if(a==='goMine'){S.vein=b.dataset.ore;S.rockHp=Math.min(S.rockHp,O[S.vein].hp);mark('veins','mineStats');show('mine')}
-  if(a==='vein'&&S.vein!==b.dataset.ore){S.vein=b.dataset.ore;S.rockHp=O[S.vein].hp;mark('veins','mineStats')}
+  if(a==='goMine'){S.vein=b.dataset.ore;S.rockHp=Math.min(S.rockHp,O[S.vein].hp);show('mine');mark('veins')}
+  if(a==='goSmelt'){if(S.smelt.ore!==b.dataset.ore){S.smelt.ore=b.dataset.ore;S.smelt.t=0}show('smelt');mark('smelt')}
+  if(a==='vein'&&S.vein!==b.dataset.ore){S.vein=b.dataset.ore;S.rockHp=O[S.vein].hp;sfx.click();mark('veins')}
+  if(a==='smOre'&&S.smelt.ore!==b.dataset.ore){S.smelt.ore=b.dataset.ore;S.smelt.t=0;sfx.click();mark('smelt')}
   if(a==='buy')buy(b.dataset.id);
+  if(a==='rebirth'){if(b.dataset.armed){rebirth();return}b.dataset.armed=1;b.textContent='Tap again to rebirth';setTimeout(()=>mark('ups','upsF'),3000)}
   flush();save();
 });
+$('snd').addEventListener('click',()=>{S.sound=!S.sound;if(S.sound)sfx.click();renderHud();save()});
 let armed=0;
 $('reset').addEventListener('click',()=>{
   const b=$('reset');
-  if(!armed){armed=1;b.textContent='Tap again to erase all progress';setTimeout(()=>{armed=0;b.textContent='Start over'},3000);return}
-  armed=0;S=fresh();save();b.textContent='Start over';mark('head','orders','forge','veins','mineStats','ups');flush();show('shop');toast('A fresh start at the forge');
+  if(!armed){armed=1;b.textContent='Tap again to erase everything, embers too';setTimeout(()=>{armed=0;b.textContent='Start over completely'},3000);return}
+  armed=0;const snd=S.sound;S=fresh();S.sound=snd;save();b.textContent='Start over completely';mark(...ALL);flush();show('forge');toast('A fresh start at the forge');
 });
-function resume(){catchUp((Date.now()-S.last)/1000);lastT=performance.now();mark('head','orders','forge','veins','mineStats','ups');flush()}
+function resume(){catchUp((Date.now()-S.last)/1000);lastT=performance.now();mark(...ALL);flush()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else resume()});
 window.__save=()=>S&&save();window.__resume=()=>S&&resume();
 
@@ -421,10 +800,15 @@ function start(d){
   let s=d&&d.S;
   if(!s){try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
   const f=fresh();
-  S=Object.assign(f,s||{});S.lv=Object.assign(fresh().lv,S.lv||{});S.ore=Object.assign(fresh().ore,S.ore||{});
+  S=Object.assign(f,s||{});
+  for(const k of['lv','ore','bars','smelt'])S[k]=Object.assign(fresh()[k],S[k]||{});
   if(!O[S.vein])S.vein='copper';
+  if(!O[S.smelt.ore])S.smelt.ore='copper';
+  if(S.tab==='shop')S.tab='forge';
+  if(!(s&&s.v>=2)&&s){S.earned=S.earned||S.gold;S.v=2}
+  embersInit('embers',66,30);embersInit('embers2',20,30);
   catchUp((Date.now()-S.last)/1000);
-  mark('head','orders','forge','veins','mineStats','ups');flush();show(S.tab||'shop');
+  show(S.tab||'forge');mark(...ALL);flush();
   window.claude?.hot?.snapshot?.(()=>({S}));
   setInterval(tick,100);setInterval(save,5000);
 }
