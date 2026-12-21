@@ -271,6 +271,31 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 .stack{position:absolute;right:5%;bottom:8%;width:30%;max-width:160px;z-index:2;display:flex;flex-direction:column-reverse;align-items:center;gap:0}
 .stack div{display:flex;justify-content:center;margin-top:-6%}
 .stack svg{width:25%;filter:drop-shadow(0 3px 3px #0009)}
+.sil{flex:none;width:62px;height:62px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#7a4a24,#24160d 70%);border:3px solid #8a6a3a;box-shadow:0 3px 6px #0006}
+.sil svg{display:block;width:100%;height:100%;filter:brightness(0) drop-shadow(0 0 2px #ffb34a)}
+.nm .sil{width:72px;height:72px}
+.ticket .sil{border-color:#8a6a3a}
+.ticket.special .sil{border-color:#d4a53a}
+.statl{display:grid;gap:3px;margin-top:6px}
+.sr{display:grid;grid-template-columns:5.6em minmax(0,1fr) 2.2em;gap:6px;align-items:center;font-size:12.5px;font-weight:800}
+.sr .sb{height:7px;border-radius:4px;background:#0003;overflow:hidden}
+.sr .sb i{display:block;height:100%;border-radius:4px}
+.sr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pref{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:99px;background:#3a241433;color:#6a3a14;border:1px solid #6a3a1455}
+.dk .pref{background:#ff7a1a1f;color:#ffbf7a;border-color:#ff7a1a4d}
+.est{font-size:13px;color:#7a5a3a}
+.idx{display:grid;gap:10px}
+.alloy{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border-radius:16px;background:linear-gradient(#33261d,#221912);border:1px solid var(--line)}
+.alloy>svg{width:52px;height:34px;filter:drop-shadow(0 0 8px var(--c))}
+.alloy b{font-size:17px}
+.alloy .comp{display:flex;gap:3px;align-items:center;margin:2px 0}.alloy .comp svg{width:20px;height:20px}
+.alloy .stock{text-align:right;font-weight:800;line-height:1.2}.alloy .stock small{display:block;color:var(--mut);font-weight:600;font-size:12px}
+.prev{margin-top:14px;padding:12px;border-radius:14px;background:#0004;border:1px solid var(--line)}
+.prev .pn{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px}.prev .pn svg{width:40px;height:26px}
+.prev.unk{text-align:center;color:var(--mut)}
+.prev.unk b{display:block;font-size:30px;color:#ffb054}
+.note.acc::after{content:"ACCEPTED";position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-18deg);border:2px solid #3a7a2a;color:#3a7a2a;font-size:9px;padding:1px 4px;border-radius:3px;background:#fbf0d2cc}
+.btn.deny{background:linear-gradient(#7a2a1a,#5a1a10);color:#ffd9c8;box-shadow:inset 0 1px 0 #ff9a7a55,0 3px 0 #2a0a05,0 6px 12px #0006}
 .slots{display:grid;gap:10px}
 .slot{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:16px;background:linear-gradient(#33261d,#221912);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff10;color:var(--ink)}
 .slot>svg{width:52px;height:34px}
@@ -318,6 +343,8 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
   <h2>Furnace slots <small id="slotInfo"></small></h2>
   <div class="slots" id="slots"></div>
   <div class="stats" id="sStats"></div>
+  <h2>Alloy index <small id="idxInfo"></small></h2>
+  <div class="idx" id="idx"></div>
 </section>
 
 <style>
@@ -559,8 +586,8 @@ function makeMsg(o){
   return r<.3?rnd(GREET):r<.65?rnd(WHY[o.item]):rnd(GREET)+' '+rnd(WHY[o.item]);
 }
 
-const fresh=()=>({v:3,level:1,xp:0,oven:0,pickT:0,jobs:[null],lastOre:'copper',gold:0,rep:0,earned:0,embers:0,rebirths:0,sound:true,
-  ore:Object.fromEntries(ORES.map(o=>[o.id,0])),bars:Object.fromEntries(ORES.map(o=>[o.id,0])),
+const fresh=()=>({v:4,level:1,xp:0,oven:0,pickT:0,jobs:[null],lastKey:'copper||',barQ:{},index:{},found:{copper:1},repMax:0,gold:0,rep:0,earned:0,embers:0,rebirths:0,sound:true,
+  ore:Object.fromEntries(ORES.map(o=>[o.id,0])),bars:{},
   unlocked:1,rockHp:5,smelt:{ore:'copper',t:0},mat:{stone:0,coal:0},gems:{ruby:0,sapphire:0,emerald:0,diamond:0},finds:[],
   lv:{pick:0,miners:0,bellows:0,hammer:0,sign:0,stalls:0,furnace:0,charter:0,luck:0,swing:0},
   orders:[],craft:null,next:3,last:Date.now(),sold:0,uid:1,tab:'forge'});
@@ -578,11 +605,34 @@ const emberGain=()=>Math.floor(Math.sqrt(S.earned/500));
 const REB=2000;
 const DEEP=[60,400,2500,15000];
 const OVENS=[
-  {n:'Clay oven',cost:0,lv:1,slots:1,spd:1,eff:1,dbl:0,p:['#9a6440','#5e3a22','#7a4a2e']},
-  {n:'Brick furnace',cost:250,lv:4,slots:2,spd:1.25,eff:1,dbl:0,p:['#8a3a2a','#4a1c12','#5a2a1e']},
-  {n:'Iron furnace',cost:1500,lv:8,slots:2,spd:1.75,eff:2,dbl:.05,p:['#4a5058','#1b1e22','#2a2d31']},
-  {n:'Blast furnace',cost:8000,lv:13,slots:3,spd:2.5,eff:2,dbl:.12,p:['#2a2d31','#0c0e10','#1b1e22']},
-  {n:'Dwarven furnace',cost:40000,lv:20,slots:4,spd:3.5,eff:3,dbl:.25,p:['#5a5048','#2e2824','#3e3732']}];
+  {n:'Clay oven',cost:0,lv:1,slots:1,spd:1,q:0,dbl:0,p:['#9a6440','#5e3a22','#7a4a2e']},
+  {n:'Brick furnace',cost:250,lv:4,slots:2,spd:1.25,q:2,dbl:0,p:['#8a3a2a','#4a1c12','#5a2a1e']},
+  {n:'Iron furnace',cost:1500,lv:8,slots:2,spd:1.75,q:4,dbl:.05,p:['#4a5058','#1b1e22','#2a2d31']},
+  {n:'Blast furnace',cost:8000,lv:13,slots:3,spd:2.5,q:7,dbl:.12,p:['#2a2d31','#0c0e10','#1b1e22']},
+  {n:'Dwarven furnace',cost:40000,lv:20,slots:4,spd:3.5,q:12,dbl:.25,p:['#5a5048','#2e2824','#3e3732']}];
+// ---- alloys: base metal + additive + gem, each shifts the stats ----
+const MD={copper:{D:30,C:40,A:10,v:1,t:0},iron:{D:55,C:25,A:5,v:2.2,t:1},silver:{D:35,C:70,A:35,v:4,t:2},gold:{D:25,C:85,A:30,v:7,t:3},mithril:{D:80,C:70,A:60,v:12,t:4}};
+const ADD={coal:{D:20,C:-8,A:0,v:.15,t:0},stone:{D:8,C:-15,A:-5,v:-.1,t:0},copper:{D:-5,C:5,A:3,v:.2,t:0},iron:{D:15,C:-8,A:-3,v:.3,t:1},silver:{D:0,C:15,A:10,v:.5,t:2},gold:{D:-5,C:20,A:6,v:.8,t:3},mithril:{D:18,C:8,A:20,v:1.2,t:4}};
+const GFX={ruby:{D:0,C:10,A:15,v:1.5,t:3,pre:'Ember'},sapphire:{D:5,C:8,A:20,v:2,t:3,pre:'Azure'},emerald:{D:10,C:5,A:12,v:3,t:3,pre:'Verdant'},diamond:{D:15,C:25,A:5,v:6,t:4,pre:'Brilliant'}};
+const ANAME={'iron+coal':['Steel','#8d9aa6'],'gold+silver':['Electrum','#e9dc8a'],'silver+gold':['Electrum','#e9dc8a'],'gold+copper':['Rose gold','#e7a08a'],'copper+gold':['Rose gold','#e7a08a'],'silver+copper':['Sterling silver','#dfe6ee'],'copper+silver':['Sterling silver','#dfe6ee'],
+  'copper+iron':['Ironbound copper','#b07a55'],'iron+copper':['Copper-forged iron','#a88a78'],'mithril+coal':['Mithril steel','#7fc8c4'],'silver+mithril':['Truesilver','#c9f4ff'],'mithril+silver':['Truesilver','#c9f4ff'],'gold+mithril':['Sunmetal','#ffd27a'],'mithril+gold':['Sunmetal','#ffd27a'],
+  'copper+coal':['Hardened copper','#a8643a'],'iron+stone':['Pig iron','#7d7670'],'copper+stone':['Rough copper','#a0704a'],'iron+silver':['Moonsteel','#c4ccd6'],'iron+mithril':['Starforged iron','#8ab8c8'],'mithril+iron':['Starforged iron','#8ab8c8'],
+  'gold+coal':['Dark gold','#b8942a'],'silver+coal':['Blackened silver','#9aa0a8'],'gold+iron':['Gilded iron','#c8b070'],'silver+iron':['Ironsilver','#b8c0c8'],'gold+stone':['Fool\'s gold','#c8a850'],'silver+stone':['Dull silver','#a8acb0'],'mithril+stone':['Raw mithril','#6aa8a4'],'mithril+copper':['Coppered mithril','#8ab89a']};
+const STN={D:['Durability','#7bd65a'],C:['Clarity','#4aa8ff'],A:['Arcana','#c86bff']};
+const parseKey=k=>{const[b,a,g]=(k||'copper||').split('|');return{b:MD[b]?b:'copper',a:a||'',g:g||''}};
+const mkKey=(b,a,g)=>`${b}|${a||''}|${g||''}`;
+function matName(k){const{b,a,g}=parseKey(k);let n=a?(ANAME[b+'+'+a]||[`${O[b].n}-${(MATS[a]?MATS[a].n:O[a].n).toLowerCase()}`])[0]:O[b].n;return g?`${GFX[g].pre} ${n.charAt(0).toLowerCase()+n.slice(1)}`.replace(/^(\w+) (\w)/,(m,p,c)=>p+' '+c.toUpperCase()):n}
+function matColor(k){const{b,a}=parseKey(k);return a&&ANAME[b+'+'+a]?ANAME[b+'+'+a][1]:O[b].c}
+const cl=x=>Math.max(1,Math.min(99,Math.round(x)));
+function matStats(k,q=0){const{b,a,g}=parseKey(k),r={};for(const s of['D','C','A'])r[s]=cl(MD[b][s]+(a?ADD[a][s]:0)+(g?GFX[g][s]:0)+q);return r}
+function matVal(k){const{b,a,g}=parseKey(k);return MD[b].v*(1+(a?ADD[a].v:0))+(g?GFX[g].v:0)}
+function matTier(k){const{b,a,g}=parseKey(k);return Math.max(MD[b].t,a?ADD[a].t:0,g?GFX[g].t:0)}
+const repTier=()=>S.rep<5?0:S.rep<15?1:S.rep<30?2:S.rep<50?3:4;
+const repMult=()=>0.7+Math.min(S.rep,80)*0.01;
+const statPct=(st,pref)=>Math.max(.3,1+['D','C','A'].reduce((a,s)=>a+(s===pref?1:.5)*(st[s]-50)/100,0));
+const ingotK=(k,cls='')=>ingot({c:matColor(k)},cls);
+const statBars=(st,dk)=>`<div class="statl">${['D','C','A'].map(s=>`<div class="sr"><span>${STN[s][0]}</span><span class="sb"><i style="width:${st[s]}%;background:${STN[s][1]}"></i></span><span>${st[s]}</span></div>`).join('')}</div>`;
+const compIcons=k=>{const{b,a,g}=parseKey(k);return gem(O[b])+(a?matIcon(a):'')+(g?gemIcon(G[g]):'')};
 const PICKS=[
   {n:'Copper pickaxe',cost:0,lv:1,dmg:1,crit:0,luck:0,c:'#d8823f'},
   {n:'Iron pickaxe',cost:150,lv:3,dmg:2,crit:.05,luck:0,c:'#a9b3bd'},
@@ -595,7 +645,7 @@ const xpNeed=l=>Math.round(20*1.35**(l-1));
 const oven=()=>OVENS[S.oven]||OVENS[0];
 const pick=()=>PICKS[S.pickT]||PICKS[0];
 const tapDmg=()=>pick().dmg+S.lv.pick;
-const barTime=(o,coal)=>smeltTime(o)/(oven().spd*(1+0.3*S.lv.furnace)*spd()*(coal?2:1));
+const barTime=k=>{const{b,a,g}=parseKey(k);return smeltTime(O[b])*(1+(a?.2:0)+(g?.3:0))/(oven().spd*(1+0.3*S.lv.furnace)*spd())};
 const fmtT=t=>t<60?Math.ceil(t)+'s':Math.floor(t/60)+'m '+String(Math.ceil(t%60)).padStart(2,'0')+'s';
 
 // ================= art =================
@@ -802,21 +852,35 @@ function embersInit(id,left,width){
 }
 
 // ================= actions =================
+function orderMats(){
+  const keys=new Set([...ORES.filter(o=>S.found[o.id]).map(o=>o.id+'||'),...Object.keys(S.index)]);
+  const ok=[...keys].filter(k=>matTier(k)<=repTier());
+  return ok.length?ok.sort((x,y)=>matVal(x)-matVal(y)):['copper||'];
+}
 function spawn(){
   if(S.orders.length>=cap())return;
-  const avail=ITEMS.filter(i=>S.rep>=i.rep);
+  const avail=ITEMS.filter(i=>S.repMax>=i.rep),mats=orderMats();
   let o;
-  if(S.sold>=3&&Math.random()<0.06+0.03*S.lv.charter){
-    const sp=rnd(SPECIALS),want=sp.want.filter(id=>S.rep>=I[id].rep),item=want.length?rnd(want):rnd(avail).id,or=ORES[S.unlocked-1];
-    o={special:1,name:rnd(sp.names),job:sp.job,skin:rnd(SKIN.slice(0,5)),hair:sp.hair,shirt:sp.shirt,bg:sp.bg,beard:sp.beard,item,ore:or.id,max:150,repGain:5,
-      reward:Math.round(I[item].v*or.m*(1+S.rep*0.01)*gm()*sp.mult)};
+  if(S.sold>=3&&S.rep>=10&&Math.random()<0.06+0.03*S.lv.charter){
+    const sp=rnd(SPECIALS),want=sp.want.filter(id=>S.repMax>=I[id].rep),item=want.length?rnd(want):rnd(avail).id,mat=mats[mats.length-1];
+    o={special:1,name:rnd(sp.names),job:sp.job,skin:rnd(SKIN.slice(0,5)),hair:sp.hair,shirt:sp.shirt,bg:sp.bg,beard:sp.beard,item,mat,repGain:5,budget:sp.mult*(1.1+Math.random()*.4)};
   }else{
-    const tier=Math.min(S.unlocked-1,Math.floor(Math.random()**0.75*S.unlocked)),it=rnd(avail),or=ORES[tier];
-    o={name:rnd(NAMES),job:rnd(JOBS),skin:rnd(SKIN),hair:rnd(HAIR),shirt:rnd(SHIRT),beard:Math.random()<.3?1:0,item:it.id,ore:or.id,max:60+Math.random()*40,repGain:1,
-      reward:Math.round(it.v*or.m*(1+S.rep*0.01)*gm())};
+    const it=rnd(avail),mat=mats[Math.min(mats.length-1,Math.floor(Math.random()**1.4*mats.length))];
+    o={name:rnd(NAMES),job:rnd(JOBS),skin:rnd(SKIN),hair:rnd(HAIR),shirt:rnd(SHIRT),beard:Math.random()<.3?1:0,item:it.id,mat,repGain:1,budget:.75+Math.random()*.6};
   }
-  o.id=S.uid++;o.pat=o.max;o.seen=false;o.msg=makeMsg(o);o.r=(Math.random()-.5)*10;S.orders.push(o);mark('orders','counter');
+  o.pref=rnd(['D','C','A']);o.base=I[o.item].v*matVal(o.mat)*repMult()*gm()*o.budget;
+  o.est=Math.round(o.base*statPct(matStats(o.mat,S.barQ[o.mat]||0),o.pref));
+  o.id=S.uid++;o.seen=false;o.acc=false;o.msg=makeMsg(o);o.r=(Math.random()-.5)*10;S.orders.push(o);mark('orders','counter');
   setTimeout(playVisits,50);
+}
+function acceptOrder(id){const o=S.orders.find(x=>x.id===id);if(!o)return;o.acc=true;sfx.unlock();toast(`You accepted ${o.name}'s order`,STAR);mark('orders','counter')}
+function denyOrder(id){
+  const o=S.orders.find(x=>x.id===id);if(!o||S.craft&&S.craft.id===id)return;
+  const loss=o.special?5:2;S.rep=Math.max(0,S.rep-loss);
+  const el=$('n'+id);
+  if(el&&!RM)el.animate([{transform:`rotate(${o.r||0}deg) scale(1)`,opacity:1},{transform:'rotate(40deg) scale(.4) translateY(-40px)',opacity:0}],{duration:450,easing:'ease-in'});
+  setTimeout(()=>{S.orders=S.orders.filter(x=>x!==o);mark('orders','counter','hud');flush();save()},RM?0:430);
+  noise(.3,'bandpass',900,.15);toast(`You turned the order down. Reputation -${loss}`,STAR);
 }
 function gainXP(n){
   S.xp+=n;let up=0;
@@ -836,72 +900,90 @@ function buyTier(kind,i){
   mark(...ALL,'upsF');
 }
 function normJobs(){const n=oven().slots;S.jobs=(Array.isArray(S.jobs)?S.jobs:[]).slice(0,n);while(S.jobs.length<n)S.jobs.push(null)}
-function startJob(slot,ore,n,coal){
-  const ov=oven(),cu=coal?Math.ceil(n/ov.eff):0;
-  if(S.jobs[slot]||n<1||S.ore[ore]<n*2||S.mat.coal<cu)return;
-  S.ore[ore]-=n*2;S.mat.coal-=cu;S.lastOre=ore;
-  S.jobs[slot]={ore,n,done:0,t:0,coal:!!coal,bonus:0};
+const have=id=>MATS[id]?S.mat[id]:G[id]?S.gems[id]:S.ore[id];
+function use(id,n){if(MATS[id])S.mat[id]-=n;else if(G[id])S.gems[id]-=n;else S.ore[id]-=n}
+function startJob(slot,b,a,g,n){
+  if(S.jobs[slot]||n<1||n>maxFor(b,a,g))return;
+  use(b,n*2);if(a)use(a,n);if(g)use(g,Math.ceil(n/2));
+  const key=mkKey(b,a,g);S.lastKey=key;
+  S.jobs[slot]={key,n,done:0,t:0,bonus:0};
   sfx.whoosh();mark('hud','smelt','orders','mine');
 }
 function jobsStep(dt){
   let made=0;
   S.jobs.forEach((j,i)=>{
-    if(!j)return;const o=O[j.ore],per=barTime(o,j.coal);j.t+=dt;
-    while(j.t>=per&&j.done<j.n){j.t-=per;j.done++;S.bars[j.ore]++;made++;if(Math.random()<oven().dbl){S.bars[j.ore]++;j.bonus++}}
-    if(j.done>=j.n){S.jobs[i]=null;sfx.bar();toast(`${j.n+j.bonus} ${o.n.toLowerCase()} bars are ready${j.bonus?` (${j.bonus} bonus!)`:''}`,ingot(o));mark('smelt')}
+    if(!j)return;const per=barTime(j.key);j.t+=dt;
+    while(j.t>=per&&j.done<j.n){
+      j.t-=per;j.done++;made++;
+      const add=1+(Math.random()<oven().dbl?1:0);j.bonus+=add-1;
+      const had=S.bars[j.key]||0,q=oven().q;
+      S.barQ[j.key]=had?((S.barQ[j.key]||0)*had+q*add)/(had+add):q;S.bars[j.key]=had+add;
+      if(!S.index[j.key]){S.index[j.key]={made:0};setTimeout(()=>{sfx.fanfare();toast(`New discovery: ${matName(j.key)}!`,ingotK(j.key))},300);mark('idx')}
+      S.index[j.key].made+=add;
+    }
+    if(j.done>=j.n){S.jobs[i]=null;sfx.bar();toast(`${j.n+j.bonus} ${matName(j.key)} bar${j.n+j.bonus>1?'s are':' is'} ready${j.bonus?` (${j.bonus} bonus!)`:''}`,ingotK(j.key));mark('smelt')}
   });
-  if(made){gainXP(made);mark('hud','orders','smelt')}
+  if(made){gainXP(made);mark('hud','orders','smelt','idx')}
   return made;
 }
 let menu=null;
-const maxN=()=>{const a=Math.floor(S.ore[menu.ore]/2);return menu.coal?Math.min(a,S.mat.coal*oven().eff):a};
-function clampMenu(){if(menu.coal&&S.mat.coal<=0)menu.coal=false;menu.n=Math.max(1,Math.min(menu.n||1,maxN()))}
-function openMenu(slot,ore,n){
+function maxFor(b,a,g){let m=Math.floor(S.ore[b]/2);if(a)m=Math.min(m,a===b?Math.floor((S.ore[b])/3):have(a));if(g)m=Math.min(m,have(g)*2);return Math.max(0,m)}
+const maxN=()=>maxFor(menu.b,menu.a,menu.g);
+function clampMenu(){if(menu.a&&(menu.a===menu.b||have(menu.a)<1))menu.a='';if(menu.g&&have(menu.g)<1)menu.g='';menu.n=Math.max(1,Math.min(menu.n||1,maxN()))}
+function openMenu(slot,key,n){
   normJobs();
   if(slot==null||S.jobs[slot])slot=S.jobs.findIndex(j=>!j);
   if(slot<0){toast('All furnace slots are busy. A better oven gives you more slots!');return}
-  const avail=ORES.slice(0,S.unlocked).filter(o=>S.ore[o.id]>=2);
-  if(!(ore&&S.ore[ore]>=2))ore=avail.length?(avail.find(o=>o.id===S.lastOre)||avail[0]).id:null;
-  if(!ore){toast('You need at least 2 ore of one kind. Head to the Mine!');return}
-  menu={slot,ore,n:n||0,coal:S.mat.coal>0};
-  if(!n)menu.n=Math.floor(S.ore[ore]/2);
+  let{b,a,g}=parseKey(key||S.lastKey);
+  if(S.ore[b]<2){const av=ORES.slice(0,S.unlocked).find(o=>S.ore[o.id]>=2);if(!av){toast('You need at least 2 ore of one kind. Head to the Mine!');return}b=av.id}
+  menu={slot,b,a,g,n:n||0};
+  if(!n)menu.n=maxN();
   clampMenu();renderMenu();$('sheet').hidden=false;sfx.click();
 }
 function closeMenu(){menu=null;noteOpen=null;$('sheet').hidden=true}
 function renderMenu(){
   if(!menu)return;
-  const o=O[menu.ore],ov=oven(),t=menu.n*barTime(o,menu.coal),mx=maxN();
-  $('sheet').innerHTML=`<div class="panel" role="dialog" aria-label="Smelt ore">
-    <div class="ph"><h3>Smelt ore</h3><button class="iconbtn" data-act="mClose" aria-label="Close">✕</button></div>
-    <div class="sm mut">${ov.n} · slot ${menu.slot+1} of ${ov.slots} · 2 ore make 1 bar</div>
-    <div class="lbl">Choose ore</div>
-    <div class="pick">${ORES.slice(0,S.unlocked).map(x=>`<button class="opt" data-act="mOre" data-ore="${x.id}" aria-pressed="${menu.ore===x.id}" ${S.ore[x.id]<2?'disabled':''}>${gem(x)}${x.n} <small>${fmt(S.ore[x.id])}</small></button>`).join('')}</div>
+  const ov=oven(),key=mkKey(menu.b,menu.a,menu.g),mx=maxN(),t=menu.n*barTime(key),known=S.index[key];
+  const chip=(act,id,on,label,icon,cnt,need)=>`<button class="opt" data-act="${act}" data-id="${id}" aria-pressed="${on}" ${cnt<need?'disabled':''}>${icon}${label}${cnt!==''?` <small>${fmt(cnt)}</small>`:''}</button>`;
+  $('sheet').innerHTML=`<div class="panel" role="dialog" aria-label="Smelt">
+    <div class="ph"><h3>Smelt</h3><button class="iconbtn" data-act="mClose" aria-label="Close">✕</button></div>
+    <div class="sm mut">${ov.n} · slot ${menu.slot+1} of ${ov.slots}</div>
+    <div class="lbl">Base metal · 2 ore per bar</div>
+    <div class="pick">${ORES.slice(0,S.unlocked).map(x=>chip('mB',x.id,menu.b===x.id,x.n,gem(x),S.ore[x.id],2)).join('')}</div>
+    <div class="lbl">Mix in · 1 per bar</div>
+    <div class="pick">${chip('mA','',!menu.a,'Nothing','', '',0)}${['coal','stone',...ORES.slice(0,S.unlocked).map(o=>o.id)].filter(id=>id!==menu.b).map(id=>chip('mA',id,menu.a===id,MATS[id]?MATS[id].n:O[id].n,matIcon(id),have(id),1)).join('')}</div>
+    <div class="lbl">Gem · 1 per 2 bars</div>
+    <div class="pick">${chip('mG','',!menu.g,'None','','',0)}${GEMS.filter(x=>S.gems[x.id]>0||menu.g===x.id).map(x=>chip('mG',x.id,menu.g===x.id,x.n,gemIcon(x),S.gems[x.id],1)).join('')||'<span class="mut sm" style="align-self:center">No gems yet</span>'}</div>
     <div class="lbl">How many bars</div>
-    <div class="step"><button class="btn alt" data-act="mDec" aria-label="Fewer">−</button><b>${menu.n}</b><button class="btn alt" data-act="mInc" aria-label="More">+</button><button class="btn alt" data-act="mMax">Max ${mx}</button></div>
-    <button class="tog" data-act="mCoal" aria-pressed="${menu.coal}" ${S.mat.coal?'':'disabled'}>${COAL('')}<span><b>Use coal</b><small>${S.mat.coal?`Double speed · uses ${Math.ceil(menu.n/ov.eff)} of your ${fmt(S.mat.coal)} coal`:'No coal yet. You can find it in the mine'}</small></span><i></i></button>
-    <div class="sum">${gem(o)} ${menu.n*2} ${o.n.toLowerCase()} ore → ${ingot(o)} ${menu.n} bar${menu.n>1?'s':''} · about ${fmtT(t)}</div>
-    <button class="btn big" data-act="mStart">Start smelting</button>
+    <div class="step"><button class="btn alt" data-act="mDec" aria-label="Fewer">−</button><b>${mx?menu.n:0}</b><button class="btn alt" data-act="mInc" aria-label="More">+</button><button class="btn alt" data-act="mMax">Max ${mx}</button></div>
+    ${known?`<div class="prev"><div class="pn">${ingotK(key)}${matName(key)}</div>${statBars(matStats(key,ov.q))}<div class="sm mut" style="margin-top:6px">Value ×${matVal(key).toFixed(1)} · made ${known.made} so far</div></div>`
+      :`<div class="prev unk"><b>?</b>A combination you have never made. Smelt it to find out what it becomes!</div>`}
+    <div class="sum">${menu.n*2} ${O[menu.b].n.toLowerCase()} ore${menu.a?` + ${menu.n} ${(MATS[menu.a]?MATS[menu.a].n:O[menu.a].n).toLowerCase()}`:''}${menu.g?` + ${Math.ceil(menu.n/2)} ${G[menu.g].n.toLowerCase()}`:''} · about ${fmtT(t)}</div>
+    <button class="btn big" data-act="mStart" ${mx?'':'disabled'}>${mx?'Start smelting':'Not enough materials'}</button>
   </div>`;
 }
 function startCraft(id){
-  const o=S.orders.find(x=>x.id===id);if(!o||S.craft)return;
-  const it=I[o.item];if(S.bars[o.ore]<it.bars||gemTotal()<(it.gems||0))return;
-  S.bars[o.ore]-=it.bars;useGems(it.gems||0);
-  S.craft={id,t:0,total:it.t*(1+0.3*O[o.ore].i)};
-  sfx.whoosh();mark('orders','forge','hud');
+  const o=S.orders.find(x=>x.id===id);if(!o||S.craft||!o.acc)return;
+  const it=I[o.item];if((S.bars[o.mat]||0)<it.bars||gemTotal()<(it.gems||0))return;
+  S.bars[o.mat]-=it.bars;useGems(it.gems||0);
+  const st=matStats(o.mat,(S.barQ[o.mat]||0)+S.lv.hammer*.5);for(const k in st)st[k]=cl(st[k]+(Math.random()-.5)*12);
+  o.stats=st;
+  S.craft={id,t:0,total:it.t*(1+0.3*matTier(o.mat))};
+  sfx.whoosh();mark('orders','forge','hud','counter');
 }
 function finish(){
   const o=S.orders.find(x=>x.id===S.craft.id);S.craft=null;
   if(o){
-    const before=S.rep;
-    S.gold+=o.reward;S.earned+=o.reward;S.rep+=o.repGain||1;S.sold++;S.orders=S.orders.filter(x=>x!==o);
-    gainXP(5+O[o.ore].i*3+(o.special?10:0));
+    const before=S.repMax,st=o.stats||matStats(o.mat),pct=statPct(st,o.pref),pay=Math.max(1,Math.round(o.base*pct));
+    S.gold+=pay;S.earned+=pay;S.rep+=o.repGain||1;S.repMax=Math.max(S.repMax,S.rep);S.sold++;S.orders=S.orders.filter(x=>x!==o);
+    gainXP(5+matTier(o.mat)*3+(o.special?10:0));
     sfx.coin();coinFly($('work'),o.special?12:6);
-    toast(`${o.name} paid ${fmt(o.reward)} gold for the ${O[o.ore].n} ${I[o.item].n}`,COIN);
-    const nu=ITEMS.find(i=>i.rep>before&&i.rep<=S.rep);
-    if(nu)setTimeout(()=>{sfx.unlock();toast(`New recipe unlocked: ${nu.n}!`,STAR)},1800);
+    const d=Math.round((pct-1)*100);
+    toast(`${o.name} paid ${fmt(pay)} gold for the ${matName(o.mat)} ${I[o.item].n} (${d>=0?'+':''}${d}% for its ${STN[o.pref][0].toLowerCase()})`,COIN);
+    const nu=ITEMS.find(i=>i.rep>before&&i.rep<=S.repMax);
+    if(nu)setTimeout(()=>{sfx.unlock();toast(`New recipe unlocked: ${nu.n}!`,STAR)},2200);
   }
-  mark('orders','forge','hud','ups','book');
+  mark('orders','forge','hud','ups','book','counter');
 }
 const rockMax=()=>5+3*(S.unlocked-1);
 function lootTable(){
@@ -913,7 +995,7 @@ function roll(){
   for(const[id,w]of t)if((r-=w)<0){if(id!=='gem')return id;let g=Math.random()*100;for(const x of GEMS)if((g-=x.w)<0)return x.id;return 'ruby'}
   return 'stone';
 }
-function addDrop(id){if(MATS[id])S.mat[id]++;else if(G[id])S.gems[id]++;else S.ore[id]++;S.finds.unshift(id);if(S.finds.length>12)S.finds.length=12}
+function addDrop(id){if(O[id])S.found[id]=1;if(MATS[id])S.mat[id]++;else if(G[id])S.gems[id]++;else S.ore[id]++;S.finds.unshift(id);if(S.finds.length>12)S.finds.length=12}
 function hit(dmg){
   S.rockHp-=dmg;const got=[];
   while(S.rockHp<=0){const id=roll();addDrop(id);got.push(id);S.rockHp+=rockMax()}
@@ -963,39 +1045,48 @@ function catchUp(sec){
 function renderHud(){
   let h=`<span class="res lvl"><b>Lv ${S.level}</b><span class="xpb"><i style="width:${Math.min(100,S.xp/xpNeed(S.level)*100)}%"></i></span></span><span class="res big" id="goldBox"><span id="coinIcon" style="display:inline-flex">${COIN}</span><b id="gold">${fmt(S.gold)}</b></span><span class="res">${STAR}${S.rep}</span>`;
   if(S.embers)h+=`<span class="res">${FLAME}${S.embers}</span>`;
-  h+='<span class="sep"></span>'+ORES.slice(0,S.unlocked).map(o=>`<span class="res">${gem(o)}${fmt(S.ore[o.id])}<i>·</i>${ingot(o)}${fmt(S.bars[o.id])}</span>`).join('')+`<span class="res">${COAL('')}${fmt(S.mat.coal)}</span><span class="res">${gemIcon(G.ruby)}${gemTotal()}</span>`;
+  const tb=Object.values(S.bars).reduce((a,n)=>a+n,0);
+  h+='<span class="sep"></span>'+ORES.slice(0,S.unlocked).map(o=>`<span class="res">${gem(o)}${fmt(S.ore[o.id])}</span>`).join('')+`<span class="res">${ingot(ORES[1])}${fmt(tb)}</span><span class="res">${COAL('')}${fmt(S.mat.coal)}</span><span class="res">${gemIcon(G.ruby)}${gemTotal()}</span>`;
   $('hud').innerHTML=h;
   $('snd').innerHTML=S.sound?SND_ON:SND_OFF;
 }
 let oSig='';
 function renderOrders(){
   const el=$('orders');
-  const seen=S.orders.filter(o=>o.seen);
-  const sig=cap()+'|'+(S.craft?S.craft.id:'')+'|'+seen.map(o=>{const it=I[o.item],b=S.bars[o.ore];return o.id+':'+Math.min(b,it.bars)+':'+(b>=it.bars?2:S.ore[o.ore]>=(it.bars-b)*2?1:0)+':'+Math.min(gemTotal(),it.gems||0)}).join(',');
+  const seen=S.orders.filter(o=>o.seen&&o.acc);
+  const sig=cap()+'|'+(S.craft?S.craft.id:'')+'|'+seen.map(o=>{const it=I[o.item],b=S.bars[o.mat]||0;return o.id+':'+Math.min(b,it.bars)+':'+Math.min(gemTotal(),it.gems||0)+':'+orderAct(o)}).join(',');
   if(sig===oSig)return;oSig=sig;
-  $('oCount').textContent=`${seen.length} of ${cap()} notes`;
-  if(!seen.length){el.innerHTML='<div class="empty">No orders yet. New notes arrive at the Counter.</div>';return}
+  $('oCount').textContent=`${seen.length} accepted`;
+  if(!seen.length){el.innerHTML='<div class="empty">No accepted orders. Read and accept notes at the Counter.</div>';return}
   el.innerHTML=seen.map(o=>{
-    const it=I[o.item],or=O[o.ore],bars=S.bars[or.id],busy=S.craft&&S.craft.id===o.id,need=it.bars,oreNeed=(need-bars)*2,gn=it.gems||0,gt=gemTotal();
-    const btn=busy?'<button class="btn" disabled>Forging</button>'
-      :bars>=need&&gt<gn?`<button class="btn alt" data-act="goMine">Gems</button>`
-      :bars>=need?`<button class="btn" data-act="craft" data-id="${o.id}" ${S.craft?'disabled':''}>Forge</button>`
-      :S.ore[or.id]>=oreNeed?`<button class="btn alt" data-act="goSmelt" data-ore="${or.id}" data-n="${need-bars}">Smelt</button>`
-      :`<button class="btn alt" data-act="goMine" data-ore="${or.id}">Mine</button>`;
-    return `<div class="ticket${busy?' busy':''}${o.special?' special':''}">${o.special?'<span class="seal">★</span>':''}${face(o)}<div>
-      <div class="who"><b>${o.name}</b> <span>${o.special?TITLES[o.job]:'the '+o.job}</span>${o.special?'<span class="tag">×'+(SPECIALS.find(s=>s.job===o.job)||{mult:3}).mult+' pay</span>':''}</div>
-      <div class="want">${itemSVG(o.item,or.c)}${or.n} ${it.n}</div>
-      <div class="mats">${ingot(or)} ${busy?'On the anvil':Math.min(bars,need)+'/'+need+' bars'}${gn&&!busy?` ${gemIcon(G.ruby)} ${Math.min(gt,gn)}/${gn} gems`:''} <span class="pay">${COIN}${fmt(o.reward)}</span></div>
-    </div>${btn}</div>`}).join('');
+    const it=I[o.item],bars=S.bars[o.mat]||0,busy=S.craft&&S.craft.id===o.id,need=it.bars,gn=it.gems||0,gt=gemTotal();
+    return `<div class="ticket${busy?' busy':''}${o.special?' special':''}">${o.special?'<span class="seal">★</span>':''}<div class="sil">${face(o,'',true)}</div><div>
+      <div class="who"><b>${o.name}</b> <span>${o.special?TITLES[o.job]:'the '+o.job}</span></div>
+      <div class="want">${itemSVG(o.item,matColor(o.mat))}${matName(o.mat)} ${it.n}</div>
+      <div class="mats">${ingotK(o.mat)} ${busy?'On the anvil':Math.min(bars,need)+'/'+need+' bars'}${gn&&!busy?` ${gemIcon(G.ruby)} ${Math.min(gt,gn)}/${gn} gems`:''} <span class="pay">${COIN}~${fmt(o.est)}</span> <span class="pref">cares about ${STN[o.pref][0].toLowerCase()}</span></div>
+    </div>${actBtn(o)}</div>`}).join('');
   updateBars();
+}
+function orderAct(o){
+  const it=I[o.item],bars=S.bars[o.mat]||0,need=it.bars,{b,a,g}=parseKey(o.mat),n=need-bars;
+  if(S.craft&&S.craft.id===o.id)return 'busy';
+  if(bars>=need)return gemTotal()<(it.gems||0)?'mine':'forge';
+  return S.ore[b]>=n*2&&(!a||have(a)>=n)&&(!g||have(g)>=Math.ceil(n/2))?'smelt':'mine';
+}
+function actBtn(o,big){
+  const k=orderAct(o),it=I[o.item],n=it.bars-(S.bars[o.mat]||0);
+  return k==='busy'?'<button class="btn" disabled>Forging</button>'
+    :k==='forge'?`<button class="btn" data-act="${big?'craftGo':'craft'}" data-id="${o.id}" ${S.craft?'disabled':''}>${S.craft?'Anvil busy':'Forge'}</button>`
+    :k==='smelt'?`<button class="btn alt" data-act="goSmelt" data-key="${o.mat}" data-n="${n}">Smelt</button>`
+    :`<button class="btn alt" data-act="goMine">Mine</button>`;
 }
 function renderForge(){
   const c=S.craft,o=c&&S.orders.find(x=>x.id===c.id),hl=S.lv.hammer,bl=S.lv.bellows;
   $('hmHead').setAttribute('fill',hl>=6?'#f2c230':hl>=3?'#5c6b78':'url(#gSteel)');
   const bv=$('bellowsV');bv.hidden=!bl;bv.style.transform=`scale(${Math.min(1.5,.8+.08*bl)})`;
   $('forge').classList.toggle('working',!!c);
-  if(o){$('work').innerHTML=itemSVG(o.item,O[o.ore].c);
-    $('fLabel').innerHTML=`${O[o.ore].n} ${I[o.item].n}<small>for ${o.name} · ${fmt(o.reward)} gold</small>`;
+  if(o){$('work').innerHTML=itemSVG(o.item,matColor(o.mat));
+    $('fLabel').innerHTML=`${matName(o.mat)} ${I[o.item].n}<small>for ${o.name} · about ${fmt(o.est)} gold</small>`;
     $('fHint').textContent='Tap to strike!'}
   else{$('work').innerHTML='';$('fLabel').innerHTML='The anvil is ready<small>Pick an order below to start</small>';$('fHint').textContent=''}
 }
@@ -1014,7 +1105,7 @@ function renderCounter(){
   $('notes').innerHTML=Array.from({length:n},(_,i)=>{const o=S.orders[i];
     if(!o)return '<div class="note slot" style="--r:0deg"></div>';
     const busy=S.craft&&S.craft.id===o.id;
-    return `<button class="note${o.special?' royal':''}${o.seen?'':' pending'}${busy?' busy':''}" id="n${o.id}" data-act="note" data-id="${o.id}" style="--r:${(o.r||0).toFixed(1)}deg" aria-label="Order note from ${o.name}">${itemSVG(o.item,O[o.ore].c)}${O[o.ore].n} ${I[o.item].n}<small>${COIN}${fmt(o.reward)}</small></button>`}).join('');
+    return `<button class="note${o.special?' royal':''}${o.seen?'':' pending'}${busy?' busy':o.acc?' acc':''}" id="n${o.id}" data-act="note" data-id="${o.id}" style="--r:${(o.r||0).toFixed(1)}deg" aria-label="Order note from ${o.name}">${itemSVG(o.item,matColor(o.mat))}${matName(o.mat)} ${I[o.item].n}<small>${COIN}~${fmt(o.est)}</small></button>`}).join('');
 }
 let visiting=false;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1026,7 +1117,8 @@ async function playVisits(){
   const v=$('visitor'),bub=$('bubble');
   v.getAnimations().forEach(a=>a.cancel());v.innerHTML=face(o,'',true);
   sfx.bell();
-  await v.animate([{opacity:0,filter:'brightness(0)',transform:'translateX(-50%) translateY(30px) scale(.9)'},{opacity:1,filter:'brightness(.15)',transform:'translateX(-50%) translateY(10px) scale(.95)',offset:.45},{opacity:1,filter:'brightness(1)',transform:'translateX(-50%) translateY(0) scale(1)'}],{duration:1100,easing:'ease-out',fill:'forwards'}).finished;
+  const SIL='brightness(0) drop-shadow(0 0 3px #ffb34a) drop-shadow(0 0 10px #ff7a1a66)';
+  await v.animate([{opacity:0,filter:'brightness(0)',transform:'translateX(-50%) translateY(30px) scale(.9)'},{opacity:1,filter:SIL,transform:'translateX(-50%) translateY(0) scale(1)'}],{duration:1100,easing:'ease-out',fill:'forwards'}).finished;
   bub.innerHTML=`<b>${o.name}${o.special?', '+TITLES[o.job]:''}</b><span id="btext"></span>`;bub.classList.add('on');
   const tx=$('btext'),msg=o.msg||'Hello!';
   for(let i=1;i<=msg.length;i++){tx.textContent=msg.slice(0,i);if(i%3===0)osc(260+Math.random()*120,.04,'triangle',.025);await wait(msg[i-1]===' '?22:32)}
@@ -1035,7 +1127,7 @@ async function playVisits(){
   const box=$('counter'),slot=$('n'+o.id);
   if(slot){
     const bb=box.getBoundingClientRect(),vr=v.getBoundingClientRect(),sr=slot.getBoundingClientRect();
-    const f=document.createElement('div');f.className='flynote';f.innerHTML=itemSVG(o.item,O[o.ore].c);
+    const f=document.createElement('div');f.className='flynote';f.innerHTML=itemSVG(o.item,matColor(o.mat));
     const sx=vr.left-bb.left+vr.width/2-32,sy=vr.top-bb.top+vr.height*.62;f.style.left=sx+'px';f.style.top=sy+'px';box.appendChild(f);
     noise(.35,'bandpass',1800,.12,0,600);
     await f.animate([{transform:'translate(0,0) rotate(0) scale(.6)',opacity:0},{transform:'translate(0,10px) rotate(-6deg) scale(.9)',opacity:1,offset:.2},{transform:`translate(${sr.left-bb.left-sx+(sr.width-64)/2}px,${sr.top-bb.top-sy+(sr.height-84)/2}px) rotate(${o.r||0}deg) scale(${sr.width/64})`}],{duration:800,easing:'cubic-bezier(.3,.7,.3,1)'}).finished;
@@ -1044,7 +1136,7 @@ async function playVisits(){
   o.seen=true;renderCounter();mark('orders');flush();save();
   await wait(500);
   bub.classList.remove('on');
-  await v.animate([{opacity:1,filter:'brightness(1)',transform:'translateX(-50%) translateY(0) scale(1)'},{opacity:0,filter:'brightness(0)',transform:'translateX(-50%) translateY(20px) scale(.92)'}],{duration:900,easing:'ease-in',fill:'forwards'}).finished;
+  await v.animate([{opacity:1,filter:SIL,transform:'translateX(-50%) translateY(0) scale(1)'},{opacity:0,filter:'brightness(0)',transform:'translateX(-50%) translateY(20px) scale(.92)'}],{duration:900,easing:'ease-in',fill:'forwards'}).finished;
   v.innerHTML='';visiting=false;renderCounter();
   setTimeout(playVisits,500);
 }
@@ -1052,29 +1144,35 @@ let noteOpen=null;
 function openNote(id){
   const o=S.orders.find(x=>x.id===id);if(!o)return;
   noteOpen=id;menu=null;
-  const it=I[o.item],or=O[o.ore],bars=S.bars[or.id],need=it.bars,gn=it.gems||0,gt=gemTotal(),busy=S.craft&&S.craft.id===o.id;
-  const act=busy?'<button class="btn" disabled>On the anvil</button>'
-    :bars>=need&&gt>=gn?`<button class="btn" data-act="craftGo" data-id="${o.id}" ${S.craft?'disabled':''}>${S.craft?'Anvil busy':'Forge it'}</button>`
-    :bars<need&&S.ore[or.id]>=(need-bars)*2?`<button class="btn alt" data-act="goSmelt" data-ore="${or.id}" data-n="${need-bars}">Smelt bars</button>`
-    :`<button class="btn alt" data-act="goMine">Go mining</button>`;
-  $('sheet').innerHTML=`<div class="panel" role="dialog" aria-label="Order note">
+  const it=I[o.item],bars=S.bars[o.mat]||0,need=it.bars,gn=it.gems||0,gt=gemTotal(),busy=S.craft&&S.craft.id===o.id,known=S.index[o.mat]||S.bars[o.mat];
+  const acts=!o.acc?`<button class="btn" data-act="accept" data-id="${o.id}">Accept</button><button class="btn deny" data-act="deny" data-id="${o.id}">Turn down · ★-${o.special?5:2}</button>`
+    :`${actBtn(o,1)}<button class="btn alt" data-act="mClose">Keep the note</button>`;
+  $('sheet').innerHTML=`<div class="panel dk" role="dialog" aria-label="Order note">
     <div class="ph"><h3>A note${o.special?' with a royal seal':''}</h3><button class="iconbtn" data-act="mClose" aria-label="Close">✕</button></div>
-    <div class="nm">${face(o)}<div><b style="font-size:19px">${o.name}</b><div class="mut">${o.special?TITLES[o.job]:'the '+o.job}</div></div></div>
+    <div class="nm"><div class="sil">${face(o,'',true)}</div><div><b style="font-size:19px">${o.name}</b><div class="mut">${o.special?TITLES[o.job]:'the '+o.job}</div></div></div>
     <p class="quote">“${o.msg||'Hello!'}”</p>
-    <div class="ntick"><div class="want">${itemSVG(o.item,or.c)}${or.n} ${it.n}</div>
-      <div class="mats">${ingot(or)} ${Math.min(bars,need)}/${need} bars${gn?` ${gemIcon(G.ruby)} ${Math.min(gt,gn)}/${gn} gems`:''} <span class="pay">${COIN}${fmt(o.reward)}</span></div></div>
-    <div class="nact">${act}<button class="btn alt" data-act="mClose">Keep the note</button></div>
+    <div class="ntick"><div class="want">${itemSVG(o.item,matColor(o.mat))}${matName(o.mat)} ${it.n}</div>
+      <div class="mats">${ingotK(o.mat)} ${busy?'On the anvil':Math.min(bars,need)+'/'+need+' bars'}${gn?` ${gemIcon(G.ruby)} ${Math.min(gt,gn)}/${gn} gems`:''} <span class="pay">${COIN}about ${fmt(o.est)}</span></div>
+      <div class="est" style="margin-top:6px">Cares most about <b>${STN[o.pref][0].toLowerCase()}</b>. The final price depends on the stats of the finished item.</div>
+      ${statBars(matStats(o.mat,S.barQ[o.mat]||0))}</div>
+    <div class="nact">${acts}</div>
   </div>`;
   $('sheet').hidden=false;sfx.click();noise(.2,'bandpass',2000,.08);
 }
+function renderIndex(){
+  const keys=Object.keys(S.index).sort((x,y)=>matTier(x)-matTier(y)||matVal(x)-matVal(y));
+  $('idxInfo').textContent=`${keys.length} discovered`;
+  $('idx').innerHTML=keys.length?keys.map(k=>{const st=matStats(k,S.barQ[k]||0);return `<div class="alloy" style="--c:${matColor(k)}">${ingotK(k)}<div><b>${matName(k)}</b><div class="comp">${compIcons(k)}<span class="mut sm">value ×${matVal(k).toFixed(1)}</span></div>${statBars(st)}</div><div class="stock">${fmt(S.bars[k]||0)}<small>in stock</small><small>${S.index[k].made} made</small></div></div>`}).join('')
+    :'<div class="empty">Smelt something to start your index. Every new combination you make shows up here.</div>';
+}
 function renderBook(){
-  $('book').innerHTML=ITEMS.map(it=>{const on=S.rep>=it.rep;
+  $('book').innerHTML=ITEMS.map(it=>{const on=S.repMax>=it.rep;
     return `<div class="tile${on?'':' locked'}">${itemSVG(it.id,on?'#b8c2cc':'#888')}<b>${it.n}</b><span>${on?it.bars+(it.bars>1?' bars':' bar')+(it.gems?` + ${it.gems} gem${it.gems>1?'s':''}`:''):'★ '+it.rep}</span></div>`}).join('');
 }
 let sSig='';
 function renderSmelt(){
   normJobs();
-  const ov=oven(),p=ov.p,act=S.jobs.find(j=>j),o=O[act?act.ore:S.lastOre]||O.copper,on=!!act,d=dark(o.c),busy=S.jobs.filter(Boolean).length;
+  const ov=oven(),p=ov.p,act=S.jobs.find(j=>j),key=act?act.key:S.lastKey,o={c:matColor(key),id:key},on=!!act,d=dark(o.c),busy=S.jobs.filter(Boolean).length;
   const extra=S.oven>=2?'<g fill="#8d969f">'+[[22,76],[148,76],[22,200],[148,200]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')+'</g>':'';
   const runes=S.oven>=4?'<path d="M24 100l6-8 6 8M136 100l6-8 6 8M80 80h10M24 150h12M134 150h12" stroke="#f2c230" stroke-width="2.5" fill="none" opacity=".85"/>':'';
   const bands=S.oven===3?'<path d="M10 110H160M10 170H160" stroke="#ff7a1a" stroke-width="3" opacity=".7"/>':'';
@@ -1094,20 +1192,21 @@ function renderSmelt(){
     <path d="M130 204H186L181 222H135Z" fill="#2a2d31" stroke="#0c0e10" stroke-width="2"/>
     <path d="M137 207H179L177 214H139Z" fill="${on?o.c:'#1a1c1f'}"/>${on?'<path d="M137 207H179L177 214H139Z" fill="#ff8a2a" opacity=".5"/>':''}
   </svg>`;
-  const n=Math.min(10,S.bars[o.id]),rows=[4,3,2,1];let left=n,html='';
+  const n=Math.min(10,S.bars[key]||0),rows=[4,3,2,1];let left=n,html='';
   for(const r of rows){const k=Math.min(r,left);if(k<=0)break;html+=`<div>${Array.from({length:k},()=>ingot(o)).join('')}</div>`;left-=k}
   $('stack').innerHTML=html;
   $('sLabel').innerHTML=`${ov.n}<small>${busy} of ${ov.slots} slot${ov.slots>1?'s':''} busy · ×${ov.spd} speed</small>`;
   $('sHint').textContent=on?'Tap to stoke!':'Tap to smelt';
   $('slotInfo').textContent=`${busy} of ${ov.slots} in use`;
-  const sig=S.oven+'|'+S.jobs.map(j=>j?j.ore+j.n+j.coal:'-').join(',');
+  const sig=S.oven+'|'+S.jobs.map(j=>j?j.key+j.n:'-').join(',');
   if(sig!==sSig){sSig=sig;
     const next=OVENS[S.oven+1];
-    $('slots').innerHTML=S.jobs.map((j,i)=>j?`<div class="slot on">${ingot(O[j.ore])}<div><b>${j.n} ${O[j.ore].n.toLowerCase()} bar${j.n>1?'s':''}</b><small id="jt${i}"></small><div class="sbar"><i id="jb${i}"></i></div></div>${j.coal?`<span class="coalTag">${COAL('')}×2</span>`:''}</div>`
-      :`<button class="slot empty" data-act="openSmelt" data-slot="${i}"><span class="plus">+</span><div><b>Empty slot ${i+1}</b><small>Tap to choose ore and amount</small></div></button>`).join('')
+    $('slots').innerHTML=S.jobs.map((j,i)=>j?`<div class="slot on">${ingotK(j.key)}<div><b>${j.n} ${S.index[j.key]?matName(j.key):'unknown'} bar${j.n>1?'s':''}</b><small id="jt${i}"></small><div class="sbar"><i id="jb${i}"></i></div></div></div>`
+      :`<button class="slot empty" data-act="openSmelt" data-slot="${i}"><span class="plus">+</span><div><b>Empty slot ${i+1}</b><small>Mix metals, additives and gems</small></div></button>`).join('')
       +(next&&next.slots>ov.slots?`<div class="slot locked"><span class="plus">🔒</span><div><b>Slot ${ov.slots+1}</b><small>Comes with the ${next.n} (Upgrades)</small></div></div>`:'');
   }
-  $('sStats').innerHTML=[[`×${ov.spd}`,'oven speed'],[fmt(S.mat.coal),'coal (×2 speed)'],[ov.eff>1?`1 per ${ov.eff}`:'1 per bar','coal use'],[Math.round(ov.dbl*100)+'%','chance of a bonus bar']]
+  renderIndex();
+  $('sStats').innerHTML=[[`×${ov.spd}`,'oven speed'],[`+${ov.q}`,'to all stats'],[Math.round(ov.dbl*100)+'%','chance of a bonus bar'],[Object.keys(S.index).length,'alloys discovered']]
     .map(([v,l])=>`<div class="stat"><b>${v}</b><span class="mut sm">${l}</span></div>`).join('');
 }
 function renderVeins(){
@@ -1163,7 +1262,7 @@ function renderUps(force){
     const icon=kind==='pick'?`<svg viewBox="0 0 120 120"><rect x="42" y="54" width="72" height="12" rx="5" fill="url(#gWoodH)" stroke="#24140a" stroke-width="1.5"/><path d="M64 4Q4 60 64 116Q36 60 64 4Z" fill="${t.c}" stroke="#0c0e10" stroke-width="2.2"/><path d="M64 4Q4 60 64 116Q36 60 64 4Z" fill="url(#gSheen)"/><rect x="29" y="47" width="24" height="26" rx="4" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="2"/></svg>`
       :`<svg viewBox="0 0 48 48"><rect x="10" y="2" width="8" height="16" fill="${t.p[2]}"/><path d="M5 46V20Q5 10 24 10Q43 10 43 20V46Z" fill="${t.p[0]}" stroke="#1d1410" stroke-width="1.5"/><path d="M5 26H43M5 36H43M16 18V26M32 18V26M24 26V36" stroke="${t.p[1]}" stroke-width="1.5"/><path d="M14 46V36Q14 28 24 28Q34 28 34 36V46Z" fill="#1a0a05"/><path d="M17 46Q19 36 24 32Q29 38 31 46Z" fill="url(#gFire)"/>${Array.from({length:t.slots},(_,k)=>`<circle cx="${24-(t.slots-1)*4+k*8}" cy="6" r="2.6" fill="#ffb054"/>`).join('')}</svg>`;
     const perks=kind==='pick'?[`${t.dmg} damage`,t.crit?`${t.crit*100}% critical hits`:'',t.luck?`+${Math.round(t.luck*100)}% rare finds`:'']
-      :[`${t.slots} ore${t.slots>1?'s':''} at once`,`×${t.spd} speed`,t.eff>1?`1 coal per ${t.eff} bars`:'',t.dbl?`${Math.round(t.dbl*100)}% bonus bars`:''];
+      :[`${t.slots} batch${t.slots>1?'es':''} at once`,`×${t.spd} speed`,t.q?`+${t.q} to all stats`:'',t.dbl?`${Math.round(t.dbl*100)}% bonus bars`:''];
     const btn=isCur?`<button class="btn alt" disabled>${kind==='pick'?'Equipped':'In use'}</button>`:owned?`<button class="btn alt" disabled>Owned</button>`
       :gated?`<button class="btn alt" disabled>Smith level ${t.lv}</button>`:next?`<button class="btn" data-act="buyTier" data-kind="${kind}" data-i="${i}" ${S.gold<t.cost?'disabled':''}>${COIN}${fmt(t.cost)}</button>`:`<button class="btn alt" disabled>Buy the one before</button>`;
     return `<div class="tier${isCur?' cur':''}${gated&&!owned?' gate':''}"><div class="ti">${icon}</div><b>${t.n}</b><div class="perks">${perks.filter(Boolean).map(x=>`<span class="perk">${x}</span>`).join('')}</div>${btn}</div>`;
@@ -1189,7 +1288,7 @@ function updateBars(){
   $('fBar').style.width=c?Math.min(100,c.t/c.total*100)+'%':'0';
   const w=$('work');
   if(c&&w.firstChild){const h=Math.max(0,1-c.t/c.total);w.style.filter=`drop-shadow(0 0 ${4+14*h}px rgba(255,130,30,${.4+.6*h})) brightness(${1+.7*h}) sepia(${.6*h}) saturate(${1+2*h})`}else w.style.filter='';
-  S.jobs.forEach((j,i)=>{if(!j)return;const b=$('jb'+i),tx=$('jt'+i);if(!b)return;const per=barTime(O[j.ore],j.coal);b.style.width=Math.min(100,(j.done+j.t/per)/j.n*100)+'%';tx.textContent=`${j.done} of ${j.n} done · ${fmtT(Math.max(0,(j.n-j.done)*per-j.t))} left${j.bonus?` · +${j.bonus} bonus`:''}`});
+  S.jobs.forEach((j,i)=>{if(!j)return;const b=$('jb'+i),tx=$('jt'+i);if(!b)return;const per=barTime(j.key);b.style.width=Math.min(100,(j.done+j.t/per)/j.n*100)+'%';tx.textContent=`${j.done} of ${j.n} done · ${fmtT(Math.max(0,(j.n-j.done)*per-j.t))} left${j.bonus?` · +${j.bonus} bonus`:''}`});
   const fr=1-S.rockHp/rockMax();$('hpBar').style.width=(100-fr*100)+'%';
   [.15,.45,.7].forEach((th,i)=>{const c=$('crack'+(i+1));if(c)c.setAttribute('opacity',fr>th?1:0)});
   $('nextC').textContent='';
@@ -1271,24 +1370,27 @@ document.addEventListener('click',e=>{
   const a=b.dataset.act;
   if(a==='craft')startCraft(+b.dataset.id);
   if(a==='note')openNote(+b.dataset.id);
+  if(a==='accept'){acceptOrder(+b.dataset.id);openNote(+b.dataset.id)}
+  if(a==='deny'){closeMenu();denyOrder(+b.dataset.id)}
   if(a==='craftGo'){closeMenu();startCraft(+b.dataset.id);show('forge');mark(...ALL)}
   if(a==='goMine'){show('mine');mark('veins')}
   if(a==='tab'){show(b.dataset.go);mark(...ALL)}
   if(a==='sellStone'&&S.mat.stone){const g=Math.round(S.mat.stone*gm());S.gold+=g;S.earned+=g;S.mat.stone=0;sfx.coin();coinFly(b,4);mark('hud','mine','ups')}
   if(a==='sellGem'&&S.gems[b.dataset.id]){const x=G[b.dataset.id],g=Math.round(x.sell*gm());S.gems[x.id]--;S.gold+=g;S.earned+=g;sfx.coin();coinFly(b,5);mark('hud','mine','ups','orders')}
-  if(a==='goSmelt'){if(noteOpen)closeMenu();show('smelt');mark(...ALL);flush();openMenu(null,b.dataset.ore,+b.dataset.n)}
+  if(a==='goSmelt'){if(noteOpen)closeMenu();show('smelt');mark(...ALL);flush();openMenu(null,b.dataset.key,+b.dataset.n)}
   if(a==='openSmelt')openMenu(+b.dataset.slot);
   if(a==='buyTier')buyTier(b.dataset.kind,+b.dataset.i);
   if(a==='mClose'&&noteOpen)closeMenu();
   if(a==='goMine'&&noteOpen)closeMenu();
   if(menu){
-    if(a==='mOre'){menu.ore=b.dataset.ore;clampMenu();renderMenu()}
+    if(a==='mB'){menu.b=b.dataset.id;clampMenu();renderMenu()}
+    if(a==='mA'){menu.a=b.dataset.id;clampMenu();renderMenu()}
+    if(a==='mG'){menu.g=b.dataset.id;clampMenu();renderMenu()}
     if(a==='mDec'){menu.n--;clampMenu();renderMenu()}
     if(a==='mInc'){menu.n++;clampMenu();renderMenu()}
     if(a==='mMax'){menu.n=maxN();clampMenu();renderMenu()}
-    if(a==='mCoal'&&S.mat.coal){menu.coal=!menu.coal;clampMenu();renderMenu()}
     if(a==='mClose')closeMenu();
-    if(a==='mStart'){startJob(menu.slot,menu.ore,menu.n,menu.coal);closeMenu()}
+    if(a==='mStart'){startJob(menu.slot,menu.b,menu.a,menu.g,menu.n);closeMenu()}
   }
   if(a==='buy')buy(b.dataset.id);
   if(a==='rebirth'){if(b.dataset.armed){rebirth();return}b.dataset.armed=1;b.textContent='Tap again to rebirth';setTimeout(()=>mark('ups','upsF'),3000)}
@@ -1312,7 +1414,18 @@ function start(d){
   S=Object.assign(f,s||{});
   for(const k of['lv','ore','bars','smelt','mat','gems'])S[k]=Object.assign(fresh()[k],S[k]||{});
   if(s&&!(s.v>=3)){S.level=1+Math.min(12,Math.floor((s.sold||0)/4));S.xp=0;S.v=3}
-  if(!O[S.lastOre])S.lastOre='copper';
+  if(!(s&&s.v>=4)&&s){
+    const nb={};for(const[k,v]of Object.entries(s.bars||{}))if(typeof v==='number'&&v>0)nb[k.includes('|')?k:k+'||']=v;
+    S.bars=nb;S.barQ={};S.index={};for(const k in nb)S.index[k]={made:nb[k]};
+    S.found={};ORES.slice(0,S.unlocked).forEach(o=>S.found[o.id]=1);
+    S.lastKey=(s.lastOre||'copper')+'||';S.repMax=S.rep;
+    for(const o of S.orders){o.mat=o.mat||(o.ore||'copper')+'||';o.acc=true;o.budget=1;o.pref=o.pref||'C';o.base=o.reward||10;o.est=o.reward||10}
+    S.jobs=(S.jobs||[]).map(j=>j&&{key:j.key||(j.ore||'copper')+'||',n:j.n,done:j.done,t:j.t,bonus:j.bonus||0});
+    S.v=4;
+  }
+  for(const k of['barQ','index','found'])S[k]=S[k]||{};
+  if(!S.lastKey)S.lastKey='copper||';
+  S.repMax=Math.max(S.repMax||0,S.rep);
   normJobs();
   if(!Array.isArray(S.finds))S.finds=[];
   if(!(S.rockHp>0)||S.rockHp>rockMax())S.rockHp=rockMax();
