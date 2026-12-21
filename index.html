@@ -372,6 +372,7 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 .opt[aria-pressed=true]{border-color:var(--ember);background:linear-gradient(#5a2e14,#3a1d0c);box-shadow:0 0 14px #ff7a1a55}
 .opt:disabled{opacity:.45;cursor:default}
 .opt svg{width:22px;height:22px}
+.opt{transition:background .2s,border-color .2s,box-shadow .2s,opacity .2s}
 .smelt-bg{background:radial-gradient(ellipse 50% 55% at 32% 70%,#ff7a1a55,transparent 70%),repeating-linear-gradient(0deg,transparent 0 24px,#00000066 24px 27px),repeating-linear-gradient(90deg,transparent 0 50px,#00000044 50px 53px),linear-gradient(#41302a,#2e221c 60%,#241a15)}
 .smf{position:absolute;left:4%;bottom:6%;width:min(62%,300px);z-index:2}
 .smf svg{display:block;width:100%}
@@ -1059,6 +1060,14 @@ function jobsStep(dt){
   return made;
 }
 let menu=null;
+function setSheet(html){
+  const sh=$('sheet'),old=sh.querySelector('.panel');
+  if(!old||sh.hidden){sh.innerHTML=html;return}
+  const t=document.createElement('div');t.innerHTML=html;const nw=t.firstElementChild;
+  const scr=[...old.querySelectorAll('.pick,.chs')].map(e=>e.scrollLeft),top=old.scrollTop;
+  old.className=nw.className;old.setAttribute('aria-label',nw.getAttribute('aria-label')||'');old.replaceChildren(...nw.childNodes);
+  old.querySelectorAll('.pick,.chs').forEach((e,i)=>{if(scr[i])e.scrollLeft=scr[i]});old.scrollTop=top;
+}
 function maxFor(b,a,g){let m=Math.floor(S.ore[b]/2);if(a)m=Math.min(m,a===b?Math.floor((S.ore[b])/3):have(a));if(g)m=Math.min(m,have(g)*2);return Math.max(0,m)}
 const maxN=()=>maxFor(menu.b,menu.a,menu.g);
 function clampMenu(){if(menu.a&&(menu.a===menu.b||have(menu.a)<1))menu.a='';if(menu.g&&have(menu.g)<1)menu.g='';menu.n=Math.max(1,Math.min(menu.n||1,maxN()))}
@@ -1077,7 +1086,7 @@ function renderMenu(){
   if(!menu)return;
   const ov=oven(),key=mkKey(menu.b,menu.a,menu.g),mx=maxN(),t=menu.n*barTime(key),known=S.index[key];
   const chip=(act,id,on,label,icon,cnt,need)=>`<button class="opt" data-act="${act}" data-id="${id}" aria-pressed="${on}" ${cnt<need?'disabled':''}>${icon}${label}${cnt!==''?` <small>${fmt(cnt)}</small>`:''}</button>`;
-  $('sheet').innerHTML=`<div class="panel" role="dialog" aria-label="Smelt">
+  setSheet(`<div class="panel" role="dialog" aria-label="Smelt">
     <div class="ph"><h3>Smelt</h3><button class="iconbtn" data-act="mClose" aria-label="Close">✕</button></div>
     <div class="sm mut">${ov.n} · slot ${menu.slot+1} of ${ov.slots}</div>
     <div class="lbl">Base metal · 2 ore per bar</div>
@@ -1092,7 +1101,7 @@ function renderMenu(){
       :`<div class="prev unk"><b>?</b>A combination you have never made. Smelt it to find out what it becomes!</div>`}
     <div class="sum">${menu.n*2} ${O[menu.b].n.toLowerCase()} ore${menu.a?` + ${menu.n} ${(MATS[menu.a]?MATS[menu.a].n:O[menu.a].n).toLowerCase()}`:''}${menu.g?` + ${Math.ceil(menu.n/2)} ${G[menu.g].n.toLowerCase()}`:''} · about ${fmtT(t)}</div>
     <button class="btn big" data-act="mStart" ${mx?'':'disabled'}>${mx?'Start smelting':'Not enough materials'}</button>
-  </div>`;
+  </div>`);
 }
 const marketMult=it=>S.market[it]||.85;
 function priceMarket(g){return Math.max(1,Math.round(I[g.item].v*matVal(g.mat)*statPct(g.stats,'')*(g.carve?1+CV[g.carve].v:1)*marketMult(g.item)*repMult()*gm()*.9))}
@@ -1353,7 +1362,7 @@ function openFree(){
 function fixFree(){const it=I[free.item],ok=Object.keys(S.bars).filter(k=>S.bars[k]>=it.bars);if(!ok.includes(free.mat))free.mat=ok[0]||''}
 function renderFree(){
   const it=I[free.item],mats=Object.keys(S.bars).filter(k=>S.bars[k]>0),ok=free.mat&&gemTotal()>=(it.gems||0);
-  $('sheet').innerHTML=`<div class="panel" role="dialog" aria-label="Make something">
+  setSheet(`<div class="panel" role="dialog" aria-label="Make something">
     <div class="ph"><h3>Make something</h3><button class="iconbtn" data-act="mClose" aria-label="Close">✕</button></div>
     <div class="sm mut">Anything you make can be sold at the market or kept for a matching order.</div>
     <div class="lbl">What</div>
@@ -1361,7 +1370,7 @@ function renderFree(){
     <div class="lbl">From which material</div>
     <div class="pick">${mats.map(k=>`<button class="opt" data-act="fMat" data-id="${k}" aria-pressed="${free.mat===k}" ${S.bars[k]<it.bars?'disabled':''}>${ingotK(k)}${matName(k)} <small>${S.bars[k]}</small></button>`).join('')||'<span class="mut sm">No bars yet. Smelt some first.</span>'}</div>
     ${free.mat?`<div class="prev"><div class="pn">${itemSVG(free.item,matColor(free.mat))}${matName(free.mat)} ${it.n}</div>${statBars(matStats(free.mat,(S.barQ[free.mat]||0)+hammer().q))}<div class="sm mut" style="margin-top:6px">Market now pays ${Math.round(marketMult(free.item)*100)}% for ${it.n.toLowerCase()}s</div></div>`:''}
-    <button class="btn big" data-act="fStart" style="margin-top:14px" ${ok?'':'disabled'}>${ok?'Start forging':it.gems&&gemTotal()<it.gems?'Needs gems':'Not enough bars'}</button></div>`;
+    <button class="btn big" data-act="fStart" style="margin-top:14px" ${ok?'':'disabled'}>${ok?'Start forging':it.gems&&gemTotal()<it.gems?'Needs gems':'Not enough bars'}</button></div>`);
 }
 
 // ================= rendering =================
@@ -1472,7 +1481,7 @@ function openNote(id){
   const it=I[o.item],bars=S.bars[o.mat]||0,need=it.bars,gn=it.gems||0,gt=gemTotal(),busy=S.proj&&S.proj.oid===o.id;
   const acts=!o.acc?`<button class="btn" data-act="accept" data-id="${o.id}">Accept</button><button class="btn deny" data-act="deny" data-id="${o.id}">Turn down · ★-${o.special?5:2}</button>`
     :`${actBtn(o)}<button class="btn alt" data-act="mClose">Keep the note</button>`;
-  $('sheet').innerHTML=`<div class="panel dk" role="dialog" aria-label="Order note">
+  setSheet(`<div class="panel dk" role="dialog" aria-label="Order note">
     <div class="ph"><h3>A note${o.special?' with a royal seal':''}</h3><button class="iconbtn" data-act="mClose" aria-label="Close">✕</button></div>
     <div class="nm"><div class="sil">${face(o,'',true)}</div><div><b style="font-size:19px">${o.name}</b><div class="mut">${o.special?TITLES[o.job]:'the '+o.job}</div></div></div>
     <p class="quote">“${o.msg||'Hello!'}”</p>
@@ -1481,7 +1490,7 @@ function openNote(id){
       <div class="est" style="margin-top:6px">Cares most about <b>${STN[o.pref][0].toLowerCase()}</b>${o.carve?` and wants a <b>${CV[o.carve].n.toLowerCase()} carving</b>`:''}. The final price depends on the finished item.</div>
       ${statBars(matStats(o.mat,S.barQ[o.mat]||0))}</div>
     <div class="nact">${acts}</div>
-  </div>`;
+  </div>`);
   $('sheet').hidden=false;sfx.click();noise(.2,'bandpass',2000,.08);
 }
 function renderIndex(){
