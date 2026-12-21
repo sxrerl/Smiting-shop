@@ -133,7 +133,7 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 .qitem svg{width:100%}
 .steam{position:absolute;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,#ffffffaa,#fff0 70%);pointer-events:none}
 .benchv{background:radial-gradient(ellipse at 50% 40%,#6a4426,#2e1c10 80%),repeating-linear-gradient(0deg,#0002 0 2px,transparent 2px 20px)}
-.bitem{position:absolute;left:50%;top:50%;width:min(56%,260px);transform:translate(-50%,-50%) rotate(-30deg)}
+.bitem{position:absolute;left:50%;top:50%;width:min(66%,300px);transform:translate(-50%,-50%) rotate(-30deg)}
 .bitem svg{width:100%;filter:drop-shadow(0 10px 10px #000a)}
 .tapdot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:radial-gradient(circle,#ffe7b0,#ff9a3a 45%,#ff7a1a00 70%);box-shadow:0 0 0 3px #ffd27a;z-index:3}
 .tapdot::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid #ffd27a;animation:shrink var(--w) linear forwards}
@@ -142,7 +142,7 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 .donev{background:radial-gradient(circle at 50% 45%,#5a3a1c,#140c07 70%)}
 .rays{position:absolute;left:50%;top:45%;width:160%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(#ffd27a22 0 10deg,transparent 10deg 20deg);animation:spin 18s linear infinite;border-radius:50%}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.ditem{position:absolute;left:50%;top:44%;width:min(46%,220px);transform:translate(-50%,-50%) rotate(-25deg);animation:popin .6s cubic-bezier(.2,1.4,.4,1)}
+.ditem{position:absolute;left:50%;top:44%;width:min(56%,270px);transform:translate(-50%,-50%) rotate(-25deg);animation:popin .6s cubic-bezier(.2,1.4,.4,1)}
 @keyframes popin{from{transform:translate(-50%,-50%) rotate(-25deg) scale(.3);opacity:0}}
 .ditem svg{width:100%;filter:drop-shadow(0 0 18px #ffd27a88)}
 .grade{position:absolute;right:8%;top:10%;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:400 40px "Pirata One",serif;color:#2a1205;background:radial-gradient(circle at 35% 30%,#fff1a8,var(--g));box-shadow:0 0 20px var(--g)}
@@ -199,7 +199,7 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 .wide{width:100%;margin:4px 0 6px}
 .goods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .good{position:relative;display:grid;gap:4px;padding:10px;border-radius:16px;background:linear-gradient(#33261d,#221912);border:1px solid var(--line)}
-.good>svg{width:56px;height:56px;justify-self:center;filter:drop-shadow(0 3px 4px #000a)}
+.good>svg{width:84px;height:84px;justify-self:center;filter:drop-shadow(0 3px 4px #000a)}
 .good b{font-size:15px;line-height:1.2}
 .good .gb{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:400 18px "Pirata One",serif;color:#2a1205;background:var(--g)}
 .good .btn{min-height:38px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:0 8px}
@@ -332,7 +332,7 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 .who b{font-size:17px}
 .who span{color:#7a5a3a}
 .want{display:flex;align-items:center;gap:6px;font-weight:800;font-size:18px;margin:3px 0 2px;color:#2a160a}
-.want svg{width:32px;height:32px;flex:none;filter:drop-shadow(0 2px 2px #0005)}
+.want svg{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px 2px #0005)}
 .mats{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:#6a4a2a;font-weight:600}
 .mats svg{width:20px;height:13px;vertical-align:-1px}
 .pay{display:inline-flex;align-items:center;gap:3px;color:#8a5a00;font-weight:800}
@@ -344,7 +344,7 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 .empty{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--mut)}
 .book{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
 .tile{flex:none;width:96px;scroll-snap-align:start;text-align:center;padding:10px 6px;border-radius:14px;background:linear-gradient(#33261d,#221912);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff10}
-.tile svg{width:52px;height:52px;filter:drop-shadow(0 3px 3px #000a)}
+.tile svg{width:64px;height:64px;filter:drop-shadow(0 3px 3px #000a)}
 .tile b{display:block;font-size:15px}
 .tile span{font-size:13px;color:var(--mut)}
 .tile.locked svg{filter:brightness(0) opacity(.45)}
@@ -732,7 +732,18 @@ const STN={D:['Durability','#7bd65a'],C:['Clarity','#4aa8ff'],A:['Arcana','#c86b
 const parseKey=k=>{const[b,a,g]=(k||'copper||').split('|');return{b:MD[b]?b:'copper',a:a||'',g:g||''}};
 const mkKey=(b,a,g)=>`${b}|${a||''}|${g||''}`;
 function matName(k){const{b,a,g}=parseKey(k);let n=a?(ANAME[b+'+'+a]||[`${O[b].n}-${(MATS[a]?MATS[a].n:O[a].n).toLowerCase()}`])[0]:O[b].n;return g?`${GFX[g].pre} ${n.charAt(0).toLowerCase()+n.slice(1)}`.replace(/^(\w+) (\w)/,(m,p,c)=>p+' '+c.toUpperCase()):n}
-function matColor(k){const{b,a}=parseKey(k);return a&&ANAME[b+'+'+a]?ANAME[b+'+'+a][1]:O[b].c}
+const hx=c=>{c=c.replace('#','');return[0,2,4].map(i=>parseInt(c.substr(i,2),16))};
+const toHex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const mixC=(a,b,t)=>{const x=hx(a),y=hx(b);return toHex(x.map((v,i)=>v+(y[i]-v)*t))};
+const lt=(c,t)=>mixC(c,'#ffffff',t),dk=(c,t)=>mixC(c,'#000000',t);
+const ADDC={coal:'#2a2a30',stone:'#8a8178'};
+function matColor(k){
+  const{b,a,g}=parseKey(k);
+  let c=a?(ANAME[b+'+'+a]?ANAME[b+'+'+a][1]:mixC(O[b].c,ADDC[a]||O[a].c,.4)):O[b].c;
+  if(g)c=mixC(c,GEMS.find(x=>x.id===g).c,.22);
+  return c;
+}
+const matGem=k=>{const{g}=parseKey(k);return g?GEMS.find(x=>x.id===g).c:''};
 const cl=x=>Math.max(1,Math.min(99,Math.round(x)));
 function matStats(k,q=0){const{b,a,g}=parseKey(k),r={};for(const s of['D','C','A'])r[s]=cl(MD[b][s]+(a?ADD[a][s]:0)+(g?GFX[g][s]:0)+q);return r}
 function matVal(k){const{b,a,g}=parseKey(k);return MD[b].v*(1+(a?ADD[a].v:0))+(g?GFX[g].v:0)}
@@ -788,7 +799,7 @@ const STAR='<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 
 const FLAME='<svg viewBox="0 0 24 24"><path d="M12 1Q20 9 18 16Q16 22 12 22Q8 22 6 16Q4 10 10 6Q10 11 13 12Q15 7 12 1Z" fill="url(#gFire)" stroke="#8a3405" stroke-width="1"/></svg>';
 const CH='M6 34L10 18L22 9L36 12L44 26L40 38L20 42Z';
 const chunk=(base,edge,extra,cls)=>`<svg class="${cls}" viewBox="0 0 48 48"><path d="${CH}" fill="${base}" stroke="${edge}" stroke-width="2" stroke-linejoin="round"/><path d="M10 18L22 9L24 22L12 26Z" fill="#fff" opacity=".2"/><path d="M24 22L44 26L40 38Z" fill="#000" opacity=".22"/><path d="M6 34L12 26L20 42Z" fill="#000" opacity=".14"/>${extra}</svg>`;
-const gem=(o,cls='')=>chunk('#7a7068','#2e2824',[[17,23],[30,17],[29,32]].map(([x,y])=>`<path d="M${x-6} ${y+3}L${x-2} ${y-6}L${x+6} ${y-3}L${x+4} ${y+5}Z" fill="${o.c}" stroke="${dark(o.c)}" stroke-width="1.2"/><path d="M${x-6} ${y+3}L${x-2} ${y-6}L${x} ${y}Z" fill="#fff" opacity=".55"/>`).join(''),cls);
+const gem=(o,cls='')=>chunk('#7a7068','#2e2824',[[16,24,1],[30,17,1.1],[29,32,1],[21,33,.7]].map(([x,y,k])=>`<path d="M${x-6*k} ${y+3*k}L${x-2*k} ${y-6*k}L${x+6*k} ${y-3*k}L${x+4*k} ${y+5*k}Z" fill="${o.c}" stroke="${dk(o.c,.5)}" stroke-width="1.1"/><path d="M${x-6*k} ${y+3*k}L${x-2*k} ${y-6*k}L${x} ${y}Z" fill="${lt(o.c,.7)}"/><path d="M${x} ${y}L${x+6*k} ${y-3*k}L${x+4*k} ${y+5*k}Z" fill="${dk(o.c,.3)}"/>`).join('')+`<path d="M31 12.5l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" fill="#fff"/>`,cls);
 const gemIcon=(g,cls='')=>`<svg class="${cls}" viewBox="0 0 48 48"><path d="M8 18L16 7H32L40 18L24 43Z" fill="${g.c}" stroke="${dark(g.c)}" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 18H40M16 7L20 18L24 7L28 18L32 7M20 18L24 43L28 18" fill="none" stroke="${dark(g.c)}" stroke-width="1" opacity=".8"/><path d="M16 7H24L20 18H8Z" fill="#fff" opacity=".5"/><path d="M28 18H40L24 43Z" fill="#000" opacity=".22"/><path d="M13 13L16 9" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`;
 const STONE=cls=>chunk('#8a8178','#3a342e','<circle cx="16" cy="30" r="1.6" fill="#5a524b"/><circle cx="30" cy="18" r="1.3" fill="#5a524b"/><circle cx="33" cy="31" r="1.8" fill="#a9a097"/>',cls);
 const COAL=cls=>chunk('#2a2a30','#08080a','<path d="M22 9L36 12L29 21Z" fill="#fff" opacity=".28"/><path d="M12 26L24 22L18 33Z" fill="#fff" opacity=".12"/><circle cx="33" cy="28" r="1.4" fill="#fff" opacity=".5"/>',cls);
@@ -798,29 +809,70 @@ const nameOf=id=>MATS[id]?MATS[id].n:G[id]?G[id].n:O[id].n+' ore';
 const colOf=id=>MATS[id]?MATS[id].c:G[id]?G[id].c:O[id].c;
 const gemTotal=()=>GEMS.reduce((a,g)=>a+S.gems[g.id],0);
 function useGems(n){for(const g of GEMS){while(n>0&&S.gems[g.id]>0){S.gems[g.id]--;n--}}}
-const ingot=(o,cls='')=>`<svg class="${cls}" viewBox="0 0 32 20"><path d="M7 3H25L30 15H2Z" fill="${o.c}"/><path d="M7 3H25L23 8H9Z" fill="#fff" opacity=".45"/><path d="M2 15H30V18.5H2Z" fill="${dark(o.c)}"/><path d="M7 3H25L30 15H2Z" fill="none" stroke="${dark(o.c)}" stroke-width="1.2"/></svg>`;
+let SU=0;
+const ingot=(o,cls='')=>{const c=o.c,u='g'+(++SU);return `<svg class="${cls}" viewBox="0 0 32 20"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lt(c,.65)}"/><stop offset="1" stop-color="${c}"/></linearGradient><linearGradient id="${u}f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${dk(c,.25)}"/><stop offset=".5" stop-color="${lt(c,.15)}"/><stop offset="1" stop-color="${dk(c,.3)}"/></linearGradient></defs><path d="M2 15.5L7 4H25L30 15.5Z" fill="${dk(c,.2)}"/><path d="M7 4H25L23 9H9Z" fill="url(#${u})"/><path d="M2 15.5L9 9H23L30 15.5Z" fill="url(#${u}f)"/><path d="M2 15.5H30V18.6H2Z" fill="${dk(c,.5)}"/><path d="M9 9L7 4M23 9L25 4" stroke="${dk(c,.45)}" stroke-width=".6"/><path d="M8.6 5.1H19" stroke="#fff" stroke-opacity=".8" stroke-width=".9" stroke-linecap="round"/><path d="M13.5 12.6H18.5M14.6 11.3H17.4L18 12.6M16 12.6V14" stroke="${dk(c,.4)}" stroke-width=".6" fill="none"/><path d="M2 15.5L7 4H25L30 15.5V18.6H2Z" fill="none" stroke="${dk(c,.6)}" stroke-width=".8" stroke-linejoin="round"/></svg>`};
 
-const SH={
-  dagger:[{k:'m',d:'M24 7L28 12.5V31H20V12.5Z'},{k:'m',d:'M14 31H34L32 35H16Z'},{k:'l',d:'M21.5 35h5v8h-5z'},{k:'m',c:[24,44.5,2.8]}],
-  sword:[{k:'m',d:'M24 1L28.5 7V30H19.5V7Z'},{k:'m',d:'M11 30H37L34 34.5H14Z'},{k:'l',d:'M21.5 34.5h5v8h-5z'},{k:'m',c:[24,45,3]}],
-  axe:[{k:'w',d:'M22 4h4v40h-4z'},{k:'m',d:'M26 7Q44 4 45 25Q36 19 26 23Z'},{k:'m',d:'M22 9L13 11V20L22 21Z'}],
-  helmet:[{k:'m',d:'M8 34Q8 8 24 8Q40 8 40 34V40H29V27H19V40H8Z'},{k:'r',d:'M24 8Q19 -1 31 1Q26 3 26.5 8Z'},{k:'m',d:'M19 27H29V30H19Z'}],
-  shield:[{k:'m',d:'M24 2L43 9Q43 33 24 46Q5 33 5 9Z'},{k:'l',d:'M22.5 6h3v36h-3zM9 17h30v3H9z'},{k:'m',c:[24,18.5,5]}],
-  bow:[{k:'ws',d:'M15 3Q38 24 15 45'},{k:'s',d:'M15 3V45'},{k:'l',d:'M23.5 19.5h5v9h-5z'},{k:'m',c:[15,3,2.8]},{k:'m',c:[15,45,2.8]}],
-  mace:[{k:'w',d:'M22 21h4v24h-4z'},{k:'m',d:'M24 0l3.5 7h-7zM24 28l3.5-7h-7zM10 14l7-3.5v7zM38 14l-7-3.5v7z'},{k:'m',c:[24,14,9]}],
-  armor:[{k:'m',d:'M14 5L20 8Q24 11 28 8L34 5L43 11L38 22L36 20V42Q24 47 12 42V20L10 22L5 11Z'},{k:'l',d:'M12 33h24v4H12z'},{k:'m',d:'M24 12V33'}],
-  ring:[{k:'m',d:'M24 16a14 14 0 1 0 .01 0ZM24 21a9 9 0 1 1 -.01 0Z'},{k:'m',d:'M18 17L20 9H28L30 17Z'},{k:'g',c:[24,9,5]}],
-  crown:[{k:'m',d:'M5 40L7 14L16 25L24 7L32 25L41 14L43 40Z'},{k:'m',d:'M5 35h38v7H5z'},{k:'g',c:[24,30,3.5]},{k:'g',c:[13,31,2.4]},{k:'g',c:[35,31,2.4]},{k:'m',c:[24,6,2.5]}]};
-function itemSVG(id,c){
-  const d=dark(c);
-  return '<svg viewBox="0 0 48 48">'+SH[id].map(p=>{
-    const fill={m:c,w:'#8a5a33',l:'#5a3a22',g:'#e0335e',r:'#c0392b',s:'none',ws:'none'}[p.k];
-    const stroke={m:d,s:'#efe3c8',ws:'#7a4a24',g:'#6a0f24'}[p.k]||'#2a1a10';
-    const sw=p.k==='s'?1.3:p.k==='ws'?4.5:1.3;
-    const geo=p.c?`<circle cx="${p.c[0]}" cy="${p.c[1]}" r="${p.c[2]}"`:`<path d="${p.d}"`;
-    let s=`${geo} fill="${fill}" stroke="${stroke}" stroke-width="${sw}" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"/>`;
-    if(p.k==='m'||p.k==='g'||p.k==='r')s+=`${geo} fill="url(#gSheen)" fill-rule="evenodd"/>`;
-    return s}).join('')+'</svg>';
+const FITC={plain:['#9a6a3c','#5a3a1e'],leather:['#6e3a22','#3a1a0c'],stone:['#8a8178','#4a443e'],silver:['#e6edf3','#8d969f'],gem:['#9a6a3c','#5a3a1e']};
+const CPATH={
+  vines:'M50 2C38 14 62 24 50 36C38 48 62 58 50 70C40 80 58 90 50 98M50 18C58 13 63 15 66 20C59 22 54 21 50 18M50 52C42 47 37 49 34 54C41 56 46 55 50 52M50 84C58 79 63 81 66 86C59 88 54 87 50 84',
+  runes:'M36 5H64M50 5V18M38 26L62 37M62 26L38 37M40 45H60L40 57H60M50 64L38 77H62ZM40 85L60 97M60 85L40 97',
+  crest:'M24 10H76V44Q76 74 50 92Q24 74 24 44ZM50 18V82M32 40H68M38 26H62',
+  dragon:'M50 98C24 86 76 74 50 62C26 52 74 42 50 32C38 26 40 12 54 6L66 10L58 16L68 20M52 52L74 38L67 55L80 52L62 63M48 40L28 28L34 44L20 44L40 53'};
+const CZ={dagger:[21.7,13,4.6,16],sword:[21.3,7,5.4,20],axe:[29,9,11,11],helmet:[12,11,24,12],shield:[12,9,24,28],bow:[32.3,8,2.6,10],mace:[19,8,10,8],armor:[17,12,14,19],ring:[14,38,20,5],crown:[9,36,30,5]};
+function carveSVG(id,cv){
+  const z=CZ[id],p=CPATH[cv];if(!z||!p)return '';
+  const[x,y,w,h]=z,wide=w>h*1.3,sx=(wide?h:w)/100,sy=(wide?w:h)/100,sw=.85/Math.min(sx,sy),tr=wide?`translate(${x} ${y+h}) rotate(-90) scale(${sx} ${sy})`:`translate(${x} ${y}) scale(${sx} ${sy})`;
+  return `<g transform="${tr}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${p}" stroke="#000" stroke-opacity=".6" stroke-width="${sw}"/><path d="${p}" stroke="#fff" stroke-opacity=".55" stroke-width="${sw*.5}" transform="translate(${sw*.45} ${sw*.45})"/><path d="${p}" stroke="#ffd27a" stroke-opacity=".35" stroke-width="${sw*.3}"/></g>`;
+}
+function itemSVG(id,c,o={}){
+  const u='i'+(++SU),L1=lt(c,.6),L2=lt(c,.25),D1=dk(c,.3),D2=dk(c,.55),E=dk(c,.65),fc=FITC[o.fit||'plain']||FITC.plain,gc=o.gem||'#e0335e',wc=mixC(c,'#8a5a33',.6);
+  const defs=`<defs><linearGradient id="${u}b" x1="0" x2="1"><stop offset="0" stop-color="${L2}"/><stop offset=".46" stop-color="${L1}"/><stop offset=".52" stop-color="${D1}"/><stop offset="1" stop-color="${D2}"/></linearGradient>
+    <linearGradient id="${u}v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L1}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${D2}"/></linearGradient>
+    <radialGradient id="${u}r" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${lt(c,.8)}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${D2}"/></radialGradient>
+    <linearGradient id="${u}h" x1="0" x2="1"><stop offset="0" stop-color="${fc[1]}"/><stop offset=".45" stop-color="${lt(fc[0],.15)}"/><stop offset="1" stop-color="${fc[1]}"/></linearGradient>
+    <linearGradient id="${u}w" x1="0" x2="1"><stop offset="0" stop-color="${dk(wc,.45)}"/><stop offset=".45" stop-color="${lt(wc,.15)}"/><stop offset="1" stop-color="${dk(wc,.5)}"/></linearGradient>
+    <radialGradient id="${u}g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${lt(gc,.75)}"/><stop offset=".5" stop-color="${gc}"/><stop offset="1" stop-color="${dk(gc,.55)}"/></radialGradient></defs>`;
+  const B=`url(#${u}b)`,V=`url(#${u}v)`,Rr=`url(#${u}r)`,H=`url(#${u}h)`,W=`url(#${u}w)`,Gm=`url(#${u}g)`;
+  const pom=o.fit==='gem'?Gm:o.fit==='silver'?'#e6edf3':o.fit==='stone'?'#8a8178':Rr;
+  const grip=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="${H}" stroke="#1a0e06" stroke-width=".6"/>`+Array.from({length:Math.floor(h/1.7)},(_,i)=>`<path d="M${x} ${(y+.8+i*1.7).toFixed(1)}l${w} 1.1" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>`).join('');
+  const shine=(cx,cy,rx,ry,r)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".28" transform="rotate(${r} ${cx} ${cy})"/>`;
+  const riv=pts=>pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".85" fill="${L1}" stroke="${E}" stroke-width=".3"/>`).join('');
+  const gemC=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${Gm}" stroke="${dk(gc,.5)}" stroke-width=".5"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.3}" fill="#fff" opacity=".8"/>`;
+  let b='';
+  if(id==='dagger')b=`<path d="M24 5.5L27.8 12V30.5H20.2V12Z" fill="${B}" stroke="${E}" stroke-width=".8" stroke-linejoin="round"/><path d="M24 7V29" stroke="${L1}" stroke-width=".7"/><path d="M20.7 13.5L22.2 29.5M27.3 13.5L25.8 29.5" stroke="#fff" stroke-opacity=".3" stroke-width=".5"/>
+    <path d="M14.5 30.5Q24 28 33.5 30.5L33 33.8Q24 32 15 33.8Z" fill="${V}" stroke="${E}" stroke-width=".7"/><circle cx="14.6" cy="32.1" r="1.7" fill="${Rr}" stroke="${E}" stroke-width=".5"/><circle cx="33.4" cy="32.1" r="1.7" fill="${Rr}" stroke="${E}" stroke-width=".5"/>
+    ${grip(21.7,33.6,4.6,8)}<circle cx="24" cy="44" r="2.8" fill="${pom}" stroke="${E}" stroke-width=".6"/><circle cx="23.1" cy="43.1" r=".9" fill="#fff" opacity=".7"/>`;
+  if(id==='sword')b=`<path d="M24 1L28.3 6.6L27.7 29.5H20.3L19.7 6.6Z" fill="${B}" stroke="${E}" stroke-width=".8" stroke-linejoin="round"/><path d="M24 5V25" stroke="${D1}" stroke-width="1.3" stroke-linecap="round"/><path d="M24.6 5V25" stroke="${L1}" stroke-width=".5"/><path d="M20.1 7L20.8 28.5M27.9 7L27.2 28.5" stroke="#fff" stroke-opacity=".3" stroke-width=".5"/>
+    <path d="M8.5 30Q16 27 24 28.8Q32 27 39.5 30L38.6 33.2Q31 31.4 24 32.6Q17 31.4 9.4 33.2Z" fill="${V}" stroke="${E}" stroke-width=".7"/><circle cx="9" cy="31.6" r="1.6" fill="${Rr}" stroke="${E}" stroke-width=".4"/><circle cx="39" cy="31.6" r="1.6" fill="${Rr}" stroke="${E}" stroke-width=".4"/>${o.fit==='gem'?gemC(24,30.7,1.6):`<circle cx="24" cy="30.7" r="1.5" fill="${Rr}" stroke="${E}" stroke-width=".4"/>`}
+    ${grip(21.6,32.6,4.8,9.2)}<path d="M21.2 41.8h5.6l-.8 1.6h-4z" fill="${V}"/><circle cx="24" cy="45.2" r="2.8" fill="${pom}" stroke="${E}" stroke-width=".6"/><circle cx="23" cy="44.2" r=".9" fill="#fff" opacity=".7"/>`;
+  if(id==='axe')b=`<rect x="22.3" y="3.5" width="3.8" height="42" rx="1.7" fill="${H}" stroke="#1a0e06" stroke-width=".6"/><path d="M23.4 6V32M24.9 10V40" stroke="#000" stroke-opacity=".25" stroke-width=".4"/>${grip(21.9,34,4.6,9)}<circle cx="24.2" cy="45.6" r="1.6" fill="${pom}" stroke="${E}" stroke-width=".5"/>
+    <path d="M26 7Q40 3.5 45.5 14Q47 22 41.5 29Q36 22.5 26 22.5Z" fill="${V}" stroke="${E}" stroke-width=".8" stroke-linejoin="round"/><path d="M44.8 13.5Q46.2 21.5 41.6 28" stroke="${L1}" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M27.5 9Q37 6.8 41.5 12.5" stroke="#fff" stroke-opacity=".4" stroke-width=".7" fill="none"/>
+    <path d="M22.3 9L13.5 11.5L15.5 19.5L22.3 18.3Z" fill="${V}" stroke="${E}" stroke-width=".7"/><rect x="21.4" y="7.4" width="5.6" height="16.2" rx="1" fill="${Rr}" stroke="${E}" stroke-width=".6"/>${riv([[24.2,10.5],[24.2,20.4]])}`;
+  if(id==='helmet')b=`<path d="M24 8.5Q17 1.5 22 -1.5Q29 -2 33.5 3Q28 3 26.5 8.5Z" fill="#b8301f" stroke="#6a120a" stroke-width=".5"/><path d="M24 7Q22 2 25 0M26 7Q26.5 2.5 30 1.2" stroke="#ff8a6a" stroke-width=".5" fill="none"/>
+    <path d="M7.5 34Q7.5 8.5 24 8Q40.5 8.5 40.5 34V40H29.5V28H18.5V40H7.5Z" fill="${V}" stroke="${E}" stroke-width=".9" stroke-linejoin="round"/>${shine(16.5,16,3.5,6.5,30)}
+    <path d="M24 8.5V26.5" stroke="${L1}" stroke-width="1.3"/><path d="M24.9 8.5V26.5" stroke="${D1}" stroke-width=".6"/><path d="M7.6 27Q24 23 40.4 27V30.5Q24 26.5 7.6 30.5Z" fill="${D1}" stroke="${E}" stroke-width=".5"/>${riv([[10.5,28.4],[15.5,27.4],[32.5,27.4],[37.5,28.4]])}
+    <path d="M22.6 28H25.4V37L24 38.6L22.6 37Z" fill="${V}" stroke="${E}" stroke-width=".6"/><path d="M9.5 32V39M38.5 32V39" stroke="${D1}" stroke-width=".6"/><path d="M7.5 40.2H18.5M29.5 40.2H40.5" stroke="${fc[0]}" stroke-width="1.8"/>${o.fit==='gem'?gemC(24,24.5,1.6):''}`;
+  if(id==='shield')b=`<path d="M24 2L43 8.5Q43 32.5 24 46Q5 32.5 5 8.5Z" fill="${Rr}" stroke="${E}" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M24 6L39.3 11.2Q39.3 30.5 24 41.5Q8.7 30.5 8.7 11.2Z" fill="${mixC(dk(c,.2),fc[0],.5)}" stroke="${L2}" stroke-width=".8"/>${shine(15,12,3,5,-35)}
+    <path d="M24 6V41.5M9 19H39" stroke="${D1}" stroke-width="2.3"/><path d="M24.7 6V41.5M9 19.7H39" stroke="${L1}" stroke-width=".5"/>
+    <circle cx="24" cy="19" r="5.2" fill="${o.fit==='gem'?Gm:Rr}" stroke="${E}" stroke-width=".7"/><circle cx="22.4" cy="17.4" r="1.4" fill="#fff" opacity=".7"/>${riv([[24,4.3],[33.5,7.6],[40.6,12],[40.2,21.5],[36.5,30.5],[30.5,38],[17.5,38],[11.5,30.5],[7.8,21.5],[7.4,12],[14.5,7.6]])}`;
+  if(id==='bow')b=`<path d="M13 3.5Q37 12 35.5 24Q37 36 13 44.5L12 42.5Q33 34 32 24Q33 14 12 5.5Z" fill="${W}" stroke="#2a180c" stroke-width=".6"/><path d="M14 5.2Q32 13 33.3 22M14 42.8Q32 35 33.3 26" stroke="#fff" stroke-opacity=".25" stroke-width=".5" fill="none"/>
+    <path d="M12.8 5V43" stroke="#efe3c8" stroke-width=".55"/><path d="M12.6 3.2L16.4 4.6L15.2 7.6L11.6 6.2Z M12.6 44.8L16.4 43.4L15.2 40.4L11.6 41.8Z" fill="${V}" stroke="${E}" stroke-width=".4"/>
+    ${grip(30.8,19.6,5,8.8)}<path d="M30.8 19.2h5M30.8 28.8h5" stroke="${c}" stroke-width="1.1"/><path d="M30.8 21.4L28.6 22.6L30.8 23.4" fill="${L1}"/>${o.fit==='gem'?gemC(33.3,24,1.4):''}`;
+  if(id==='mace')b=`<rect x="22.4" y="19" width="3.2" height="26" rx="1.4" fill="${H}" stroke="#1a0e06" stroke-width=".6"/>${grip(22,33,4,9)}<circle cx="24" cy="45.6" r="2" fill="${pom}" stroke="${E}" stroke-width=".5"/>
+    ${[0,45,90,135,180,225,270,315].map(a=>`<path transform="rotate(${a} 24 12)" d="M22.7 12L22.2 2.4Q24 .8 25.8 2.4L25.3 12Z" fill="${B}" stroke="${E}" stroke-width=".5"/>`).join('')}
+    <circle cx="24" cy="12" r="6" fill="${Rr}" stroke="${E}" stroke-width=".7"/><circle cx="22.2" cy="10.2" r="1.6" fill="#fff" opacity=".6"/><rect x="21.3" y="18.5" width="5.4" height="3" rx="1" fill="${V}" stroke="${E}" stroke-width=".5"/>${o.fit==='gem'?gemC(24,12,2):''}`;
+  if(id==='armor')b=`<path d="M14 5L20 8Q24 10.5 28 8L34 5L43 11L39 22L36.5 20.5V41Q24 46 11.5 41V20.5L9 22L5 11Z" fill="${V}" stroke="${E}" stroke-width=".9" stroke-linejoin="round"/>${shine(18,16,3,6,20)}
+    <path d="M24 10.5V33" stroke="${L1}" stroke-width="1"/><path d="M24.8 10.5V33" stroke="${D1}" stroke-width=".5"/><path d="M14 16.5Q19 20 24 17.5Q29 20 34 16.5" stroke="${D1}" stroke-width=".8" fill="none"/><path d="M13 27Q24 30 35 27M13 31Q24 34 35 31" stroke="${D1}" stroke-width=".7" fill="none"/>
+    <path d="M5 11L14 5L16.5 9.5L8.5 15.8Z" fill="${Rr}" stroke="${E}" stroke-width=".6"/><path d="M43 11L34 5L31.5 9.5L39.5 15.8Z" fill="${Rr}" stroke="${E}" stroke-width=".6"/><path d="M20 8.2Q24 11.8 28 8.2" stroke="${fc[0]}" stroke-width="1.6" fill="none"/>
+    <rect x="11.6" y="34.6" width="24.8" height="3.4" fill="${H}" stroke="#1a0e06" stroke-width=".4"/><rect x="22.2" y="34.1" width="3.6" height="4.4" rx=".6" fill="${o.fit==='gem'?Gm:Rr}" stroke="${E}" stroke-width=".4"/>${riv([[13.5,22],[34.5,22],[13.5,40],[34.5,40]])}`;
+  if(id==='ring')b=`<path d="M24 15a15 15 0 1 0 .01 0ZM24 20.5a9.5 9.5 0 1 1 -.01 0Z" fill="${Rr}" fill-rule="evenodd" stroke="${E}" stroke-width=".8"/><path d="M12.5 25Q15.5 17.5 23 16.3" stroke="#fff" stroke-opacity=".65" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M15 33Q17 38.5 24 39.4" stroke="#000" stroke-opacity=".3" stroke-width="1" fill="none"/>
+    <path d="M17.5 17.5L19.5 8.5H28.5L30.5 17.5Z" fill="${V}" stroke="${E}" stroke-width=".6"/><path d="M24 1.5L30 6.5L27.5 13H20.5L18 6.5Z" fill="${Gm}" stroke="${dk(gc,.5)}" stroke-width=".6"/><path d="M18 6.5H30M20.5 13L24 6.5L27.5 13M24 1.5V6.5" stroke="#fff" stroke-opacity=".45" stroke-width=".4" fill="none"/><path d="M20.6 4.4L22.3 3.1" stroke="#fff" stroke-width=".9" stroke-linecap="round"/>${riv([[19.3,9],[28.7,9]])}`;
+  if(id==='crown')b=`<path d="M8 37Q8 18 24 16Q40 18 40 37Z" fill="#7a1028"/><path d="M5 41L6.5 14L15 25L24 6L33 25L41.5 14L43 41Z" fill="${V}" stroke="${E}" stroke-width=".8" stroke-linejoin="round"/>${shine(13,24,2,5,-20)}
+    <path d="M5 35H43V43H5Z" fill="${Rr}" stroke="${E}" stroke-width=".7"/><path d="M5 36.3H43M5 41.7H43" stroke="${L1}" stroke-width=".5"/>
+    ${gemC(24,39,2.6)}<circle cx="14" cy="39" r="1.8" fill="#3a7bd5" stroke="#16325a" stroke-width=".4"/><circle cx="34" cy="39" r="1.8" fill="#2fbf71" stroke="#145a34" stroke-width=".4"/>
+    ${[[6.5,14],[24,6],[41.5,14],[15,25],[33,25]].map(([x,y],k)=>`<circle cx="${x}" cy="${y}" r="${k<3?1.9:1.2}" fill="#f4efe6" stroke="#8a8578" stroke-width=".4"/><circle cx="${x-.5}" cy="${y-.5}" r=".5" fill="#fff"/>`).join('')}`;
+  return `<svg viewBox="0 0 48 48">${defs}${b}${o.carve?carveSVG(id,o.carve):''}</svg>`;
 }
 const HATS={
   knight:'<path d="M18 33Q18 13 32 13Q46 13 46 33V36H18Z" fill="#9aa4ae" stroke="#3a3f45" stroke-width="1.2"/><path d="M18 33Q18 13 32 13Q46 13 46 33V36H18Z" fill="url(#gSheen)"/><path d="M21 29H43" stroke="#1d2024" stroke-width="3"/><path d="M32 14V33" stroke="#5c646d" stroke-width="1.5"/><path d="M32 13Q28 3 38 4" stroke="#c0392b" stroke-width="5" fill="none" stroke-linecap="round"/>',
@@ -1226,8 +1278,8 @@ function enterStage(i,resume){
   $('fHint').textContent='';
   const fv=$('fview');fv.hidden=false;
   if(st==='prep'){
-    fv.innerHTML=`<div class="fv benchv"><div class="bitem">${itemSVG(P.item,mc)}</div></div>`;
     P.fit=P.fit||'plain';P.carve=P.carve||'';
+    fv.innerHTML=`<div class="fv benchv"><div class="bitem">${itemSVG(P.item,mc,{fit:P.fit,carve:P.carve,gem:matGem(P.mat)})}</div></div>`;
     const fits=K.o.map(([id,n,cost,fx])=>`<button class="opt" data-act="pfit" data-id="${id}" aria-pressed="${P.fit===id}" ${canPay(cost)||P.fit===id?'':'disabled'}>${n} <small>${costTxt(cost)}${Object.keys(fx).length?' · '+Object.entries(fx).map(([k,v])=>`${v>0?'+':''}${v} ${STN[k][0].slice(0,3).toLowerCase()}`).join(' '):''}</small></button>`).join('');
     const cv=`<button class="opt" data-act="pcarve" data-id="" aria-pressed="${!P.carve}">None</button>`+CARVES.filter(c=>S.level>=c.lv).map(c=>`<button class="opt" data-act="pcarve" data-id="${c.id}" aria-pressed="${P.carve===c.id}">${c.n} <small>${P.req===c.id?'requested':'+'+Math.round(c.v*100)+'% value'}</small></button>`).join('');
     ctrl('Prepare',`Pick the ${K.label.toLowerCase()} and a carving, then start. Better hammers make carvings succeed more often.${P.req?` The customer wants <b>${CV[P.req].n.toLowerCase()}</b>.`:''}`,
@@ -1249,7 +1301,7 @@ function enterStage(i,resume){
   if(st==='shape'){
     if(!P.reg){P.reg=[0,0,0];P.heat=100;P.reh=0;P.over=0;P.hits=0}
     const L=REGS[kindOf(P.item)],pos=[[24,50],[50,50],[76,50]];
-    fv.innerHTML=`<div class="fv anvv"><div class="anvtop"></div><div class="bigitem" id="bi">${itemSVG(P.item,mc)}</div>
+    fv.innerHTML=`<div class="fv anvv"><div class="anvtop"></div><div class="bigitem" id="bi">${itemSVG(P.item,mc,{gem:matGem(P.mat)})}</div>
       ${pos.map(([x,y],k)=>`<button class="spot" id="sp${k}" data-act="hit" data-id="${k}" style="left:${x}%;top:${y}%"><b>${L[k]}<small id="spv${k}"></small></b></button>`).join('')}
       <svg class="bighammer" id="bh" viewBox="0 0 100 100" aria-hidden="true"><rect x="26" y="45" width="72" height="10" rx="4" fill="url(#gWood)" stroke="#2a180c" stroke-width="1.5"/><rect x="4" y="28" width="30" height="44" rx="5" fill="${hammer().c}" stroke="#0c0e10" stroke-width="2"/><rect x="4" y="28" width="30" height="44" rx="5" fill="url(#gSheen)"/></svg></div>`;
     ctrl('Hammer it into shape','Tap a spot on the piece to strike it. Bring every part close to 100%, but going past it overworks the metal. Each strike cools the metal, and when it is cold you have to reheat it.',
@@ -1272,16 +1324,16 @@ function enterStage(i,resume){
     ctrl('Finishing','Quenching, fitting the '+K.label.toLowerCase()+(fo.carve?' and carving the '+CV[fo.carve].n.toLowerCase():'')+'…','<div class="res-t" id="rt">Quenching…</div>');
     const q=$('qi');q.style.filter='drop-shadow(0 0 16px #ff8a2a) brightness(1.5) sepia(.6) saturate(2)';
     later(600,()=>{noise(.9,'highpass',2500,.2,0,800);if(!RM){q.animate([{transform:'translateX(-50%) rotate(90deg)'},{transform:'translateX(-50%) translateY(150%) rotate(90deg)'}],{duration:400,fill:'forwards'});for(let k=0;k<10;k++){const st=document.createElement('i');st.className='steam';st.style.left=(40+Math.random()*20)+'%';st.style.top='55%';fv.appendChild(st);st.animate([{transform:'translateY(0) scale(.5)',opacity:.9},{transform:`translate(${(Math.random()-.5)*80}px,-160px) scale(2.5)`,opacity:0}],{duration:1300,delay:k*60,easing:'ease-out'}).onfinish=()=>st.remove()}}});
-    later(1800,()=>{fv.innerHTML=`<div class="fv benchv"><div class="bitem">${itemSVG(P.item,mc)}</div><svg class="trail" id="tr" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>`;resT(`Fitting the ${K.label.toLowerCase()}…`);osc(900,.06,'square',.03);osc(900,.06,'square',.03,.2);osc(900,.06,'square',.03,.4)});
+    later(1800,()=>{fv.innerHTML=`<div class="fv benchv"><div class="bitem" id="fbi">${itemSVG(P.item,mc,{fit:P.fit,gem:matGem(P.mat)})}</div><svg class="trail" id="tr" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>`;resT(`Fitting the ${K.label.toLowerCase()}…`);osc(900,.06,'square',.03);osc(900,.06,'square',.03,.2);osc(900,.06,'square',.03,.4)});
     later(2600,()=>{
-      if(fo.carve){const c=CV[fo.carve];$('tr').innerHTML=`<polyline points="${c.pts.slice(0,fo.ok?c.pts.length:3).map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ffe7b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 2px #ff9a3a)"/>`;resT(fo.ok?'Carved!':'The carving slipped…',fo.ok?'#9be07a':'#ff8a7a')}});
+      if(fo.carve){const c=CV[fo.carve];if(fo.ok){const fb=$('fbi');if(fb){fb.innerHTML=itemSVG(P.item,mc,{fit:P.fit,carve:fo.carve,gem:matGem(P.mat)});if(!RM)fb.animate([{filter:'brightness(2) drop-shadow(0 0 12px #ffd27a)'},{filter:'none'}],{duration:900})}}$('tr').innerHTML=`<polyline points="${c.pts.slice(0,fo.ok?c.pts.length:3).map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ffe7b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 2px #ff9a3a)"/>`;resT(fo.ok?'Carved!':'The carving slipped…',fo.ok?'#9be07a':'#ff8a7a')}});
     later(fo.carve?3400:2700,next);
   }
   if(st==='done'){
     const base=statPct(P.base,''),now=statPct(P.st,''),r=now/base,gr=r>=1.2?['S','#ffd27a']:r>=1.08?['A','#9be07a']:r>=.97?['B','#4aa8ff']:r>=.86?['C','#d6c7b4']:['D','#ff8a7a'];
     P.grade=gr[0];
     const g={item:P.item,mat:P.mat,stats:P.st,carve:P.carve,grade:gr[0]},o=P.oid!=null&&S.orders.find(x=>x.id===P.oid);
-    fv.innerHTML=`<div class="fv donev"><div class="rays"></div><div class="ditem">${itemSVG(P.item,mc)}</div><div class="grade" style="--g:${gr[1]}">${gr[0]}</div><div class="dname">${name}</div></div>`;
+    fv.innerHTML=`<div class="fv donev"><div class="rays"></div><div class="ditem">${itemSVG(P.item,mc,{fit:P.fit,carve:P.carve,gem:matGem(P.mat)})}</div><div class="grade" style="--g:${gr[1]}">${gr[0]}</div><div class="dname">${name}</div></div>`;
     sfx.fanfare();if(!RM)setTimeout(()=>sparks($('forge'),$('forge').clientWidth/2,$('forge').clientHeight*.44,24),300);
     ctrl('Finished!',`Grade <b>${gr[0]}</b>${P.carve?` with a ${CV[P.carve].n.toLowerCase()} carving`:''}. ${P.log.join(', ')}.`,
       `<div class="opts" style="grid-template-columns:1fr">${o&&o.acc?`<button class="btn" data-act="deliverNow">Deliver to ${o.name} · ${COIN}${fmt(priceOrder(o,g))}</button>`:''}
@@ -1343,7 +1395,7 @@ function prepStart(){
 }
 function finishProj(how){
   const P=S.proj;if(!P||STAGES[P.stage][0]!=='done')return;
-  const g={id:S.gid++,item:P.item,mat:P.mat,stats:P.st,carve:P.carve,grade:P.grade||'B'};
+  const g={id:S.gid++,item:P.item,mat:P.mat,stats:P.st,carve:P.carve,fit:P.fit,grade:P.grade||'B'};
   gainXP(4+matTier(P.mat)*2);
   S.proj=null;stopFx();
   if(how==='deliver'&&P.oid!=null){S.goods.push(g);deliver(P.oid,g.id)}
@@ -1355,7 +1407,7 @@ function renderRack(){
   $('rackInfo').textContent=`${S.goods.length} of ${RACK}`;
   const GC={S:'#ffd27a',A:'#9be07a',B:'#4aa8ff',C:'#d6c7b4',D:'#ff8a7a'};
   $('rack').innerHTML=S.goods.length?S.goods.map(g=>{const o=S.orders.find(x=>x.acc&&matches(x,g));
-    return `<div class="good"><span class="gb" style="--g:${GC[g.grade]||'#d6c7b4'}">${g.grade}</span>${itemSVG(g.item,matColor(g.mat))}<b>${matName(g.mat)} ${I[g.item].n}</b>${g.carve?`<span class="carvetag">${CV[g.carve].n} carving</span>`:''}
+    return `<div class="good"><span class="gb" style="--g:${GC[g.grade]||'#d6c7b4'}">${g.grade}</span>${itemSVG(g.item,matColor(g.mat),{fit:g.fit,carve:g.carve,gem:matGem(g.mat)})}<b>${matName(g.mat)} ${I[g.item].n}</b>${g.carve?`<span class="carvetag">${CV[g.carve].n} carving</span>`:''}
       <span class="mk">D ${g.stats.D} · C ${g.stats.C} · A ${g.stats.A} · market ${Math.round(marketMult(g.item)*100)}%</span>
       ${o?`<button class="btn" data-act="deliver" data-id="${o.id}" data-g="${g.id}">Give to ${o.name} · ${COIN}${fmt(priceOrder(o,g))}</button>`:''}
       <button class="btn alt" data-act="sell" data-id="${g.id}">Sell · ${COIN}${fmt(priceMarket(g))}</button></div>`}).join('')
@@ -1375,7 +1427,7 @@ function renderFree(){
     <div class="pick">${ITEMS.filter(i=>S.repMax>=i.rep).map(i=>`<button class="opt" data-act="fItem" data-id="${i.id}" aria-pressed="${free.item===i.id}">${i.n} <small>${i.bars} bar${i.bars>1?'s':''}${i.gems?` +${i.gems} gem`:''}</small></button>`).join('')}</div>
     <div class="lbl">From which material</div>
     <div class="pick">${mats.map(k=>`<button class="opt" data-act="fMat" data-id="${k}" aria-pressed="${free.mat===k}" ${S.bars[k]<it.bars?'disabled':''}>${ingotK(k)}${matName(k)} <small>${S.bars[k]}</small></button>`).join('')||'<span class="mut sm">No bars yet. Smelt some first.</span>'}</div>
-    ${free.mat?`<div class="prev"><div class="pn">${itemSVG(free.item,matColor(free.mat))}${matName(free.mat)} ${it.n}</div>${statBars(matStats(free.mat,(S.barQ[free.mat]||0)+hammer().q))}<div class="sm mut" style="margin-top:6px">Market now pays ${Math.round(marketMult(free.item)*100)}% for ${it.n.toLowerCase()}s</div></div>`:''}
+    ${free.mat?`<div class="prev"><div class="pn">${itemSVG(free.item,matColor(free.mat),{gem:matGem(free.mat)})}${matName(free.mat)} ${it.n}</div>${statBars(matStats(free.mat,(S.barQ[free.mat]||0)+hammer().q))}<div class="sm mut" style="margin-top:6px">Market now pays ${Math.round(marketMult(free.item)*100)}% for ${it.n.toLowerCase()}s</div></div>`:''}
     <button class="btn big" data-act="fStart" style="margin-top:14px" ${ok?'':'disabled'}>${ok?'Start forging':it.gems&&gemTotal()<it.gems?'Needs gems':'Not enough bars'}</button></div>`);
 }
 
@@ -1400,7 +1452,7 @@ function renderOrders(){
     const it=I[o.item],bars=S.bars[o.mat]||0,busy=S.proj&&S.proj.oid===o.id,need=it.bars,gn=it.gems||0,gt=gemTotal();
     return `<div class="ticket${busy?' busy':''}${o.special?' special':''}">${o.special?'<span class="seal">★</span>':''}<div class="sil">${face(o,'',true)}</div><div>
       <div class="who"><b>${o.name}</b> <span>${o.special?TITLES[o.job]:'the '+o.job}</span></div>
-      <div class="want">${itemSVG(o.item,matColor(o.mat))}${matName(o.mat)} ${it.n}</div>
+      <div class="want">${itemSVG(o.item,matColor(o.mat),{carve:o.carve,gem:matGem(o.mat)})}${matName(o.mat)} ${it.n}</div>
       <div class="mats">${ingotK(o.mat)} ${busy?'On the anvil':Math.min(bars,need)+'/'+need+' bars'}${gn&&!busy?` ${gemIcon(G.ruby)} ${Math.min(gt,gn)}/${gn} gems`:''} <span class="pay">${COIN}~${fmt(o.est)}</span> <span class="pref">cares about ${STN[o.pref][0].toLowerCase()}</span>${o.carve?` <span class="pref">wants ${CV[o.carve].n.toLowerCase()} carving</span>`:''}</div>
     </div>${actBtn(o)}</div>`}).join('');
   updateBars();
@@ -1445,7 +1497,7 @@ function renderCounter(){
   $('notes').innerHTML=Array.from({length:n},(_,i)=>{const o=S.orders[i];
     if(!o)return '<div class="note slot" style="--r:0deg"></div>';
     const busy=S.proj&&S.proj.oid===o.id;
-    return `<button class="note${o.special?' royal':''}${o.seen?'':' pending'}${busy?' busy':o.acc?' acc':''}" id="n${o.id}" data-act="note" data-id="${o.id}" style="--r:${(o.r||0).toFixed(1)}deg" aria-label="Order note from ${o.name}">${itemSVG(o.item,matColor(o.mat))}${matName(o.mat)} ${I[o.item].n}<small>${COIN}~${fmt(o.est)}</small></button>`}).join('');
+    return `<button class="note${o.special?' royal':''}${o.seen?'':' pending'}${busy?' busy':o.acc?' acc':''}" id="n${o.id}" data-act="note" data-id="${o.id}" style="--r:${(o.r||0).toFixed(1)}deg" aria-label="Order note from ${o.name}">${itemSVG(o.item,matColor(o.mat),{carve:o.carve,gem:matGem(o.mat)})}${matName(o.mat)} ${I[o.item].n}<small>${COIN}~${fmt(o.est)}</small></button>`}).join('');
 }
 let visiting=false;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1467,7 +1519,7 @@ async function playVisits(){
   const box=$('counter'),slot=$('n'+o.id);
   if(slot){
     const bb=box.getBoundingClientRect(),vr=v.getBoundingClientRect(),sr=slot.getBoundingClientRect();
-    const f=document.createElement('div');f.className='flynote';f.innerHTML=itemSVG(o.item,matColor(o.mat));
+    const f=document.createElement('div');f.className='flynote';f.innerHTML=itemSVG(o.item,matColor(o.mat),{carve:o.carve,gem:matGem(o.mat)});
     const sx=vr.left-bb.left+vr.width/2-32,sy=vr.top-bb.top+vr.height*.62;f.style.left=sx+'px';f.style.top=sy+'px';box.appendChild(f);
     noise(.35,'bandpass',1800,.12,0,600);
     await f.animate([{transform:'translate(0,0) rotate(0) scale(.6)',opacity:0},{transform:'translate(0,10px) rotate(-6deg) scale(.9)',opacity:1,offset:.2},{transform:`translate(${sr.left-bb.left-sx+(sr.width-64)/2}px,${sr.top-bb.top-sy+(sr.height-84)/2}px) rotate(${o.r||0}deg) scale(${sr.width/64})`}],{duration:800,easing:'cubic-bezier(.3,.7,.3,1)'}).finished;
@@ -1491,7 +1543,7 @@ function openNote(id){
     <div class="ph"><h3>A note${o.special?' with a royal seal':''}</h3><button class="iconbtn" data-act="mClose" aria-label="Close">✕</button></div>
     <div class="nm"><div class="sil">${face(o,'',true)}</div><div><b style="font-size:19px">${o.name}</b><div class="mut">${o.special?TITLES[o.job]:'the '+o.job}</div></div></div>
     <p class="quote">“${o.msg||'Hello!'}”</p>
-    <div class="ntick"><div class="want">${itemSVG(o.item,matColor(o.mat))}${matName(o.mat)} ${it.n}</div>
+    <div class="ntick"><div class="want">${itemSVG(o.item,matColor(o.mat),{carve:o.carve,gem:matGem(o.mat)})}${matName(o.mat)} ${it.n}</div>
       <div class="mats">${ingotK(o.mat)} ${busy?'On the anvil':Math.min(bars,need)+'/'+need+' bars'}${gn?` ${gemIcon(G.ruby)} ${Math.min(gt,gn)}/${gn} gems`:''} <span class="pay">${COIN}about ${fmt(o.est)}</span></div>
       <div class="est" style="margin-top:6px">Cares most about <b>${STN[o.pref][0].toLowerCase()}</b>${o.carve?` and wants a <b>${CV[o.carve].n.toLowerCase()} carving</b>`:''}. The final price depends on the finished item.</div>
       ${statBars(matStats(o.mat,S.barQ[o.mat]||0))}</div>
