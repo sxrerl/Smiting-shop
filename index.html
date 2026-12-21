@@ -103,6 +103,91 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 .station>svg{display:block;width:100%}
 .work{position:absolute;left:44%;bottom:79%;width:34%;transform:translateX(-50%) rotate(-8deg);transition:filter .3s}
 .work svg{display:block;width:100%}
+.fview{position:absolute;inset:0;z-index:6;overflow:hidden}
+.scene.working{height:clamp(230px,36vh,330px)}
+.fview[hidden]{display:none}
+.fv{position:absolute;inset:0}
+.heatv{background:radial-gradient(ellipse 70% 60% at 50% 95%,#ff7a1a88,transparent 70%),radial-gradient(ellipse at 50% 40%,#3a1a0c,#120806 75%)}
+.heatv .fire{position:absolute;left:8%;right:22%;bottom:0;height:62%}
+.heatv .fire svg{width:100%;height:100%}
+.tongs{position:absolute;left:14%;right:30%;top:30%;display:flex;justify-content:center;gap:4px;transform:rotate(-4deg)}
+.tongs svg{width:22%;filter:drop-shadow(0 0 10px var(--g))}
+.tongs::before{content:"";position:absolute;left:-30%;top:46%;width:40%;height:8px;background:linear-gradient(#5c646d,#2a2d31);border-radius:4px}
+.therm{position:absolute;right:7%;top:12%;bottom:14%;width:34px;border-radius:17px;background:#000a;border:2px solid #6b5038;overflow:hidden}
+.therm .tz{position:absolute;left:0;right:0;background:#7bd65a55;border-top:2px solid #7bd65a;border-bottom:2px solid #7bd65a;box-shadow:0 0 14px #7bd65a88}
+.therm i{position:absolute;left:5px;right:5px;bottom:5px;border-radius:12px;background:linear-gradient(#ffe0a0,#ff7a1a,#b8201a)}
+.therm b{position:absolute;right:42px;font-size:12px;color:#ffd9a8;white-space:nowrap}
+.pourv{background:radial-gradient(ellipse at 50% 30%,#3a2618,#160e09 75%)}
+.cruc{position:absolute;left:18%;top:6%;width:34%;transform-origin:85% 30%;transition:transform .25s}
+.cruc svg{width:100%}
+.cruc.tilt{transform:rotate(38deg)}
+.pstream{position:absolute;left:46%;top:28%;width:8px;height:0;border-radius:4px;background:linear-gradient(var(--m),#ffb347);box-shadow:0 0 14px #ff8a2a;transition:height .15s}
+.mold{position:absolute;left:34%;right:34%;bottom:10%;height:42%;border-radius:8px 8px 14px 14px;background:linear-gradient(#3d434a,#1b1e22);border:4px solid #5c646d;overflow:hidden;box-shadow:inset 0 6px 14px #000}
+.mold i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#fff0b0,var(--m) 30%,#c2410c);box-shadow:0 0 18px #ff8a2a}
+.mold .line{position:absolute;left:-4px;right:-4px;height:3px;background:#7bd65a;box-shadow:0 0 8px #7bd65a}
+.mold .line::after{content:"fill line";position:absolute;right:-60px;top:-8px;font-size:12px;color:#9be07a;font-weight:800}
+.quenchv{background:radial-gradient(ellipse at 50% 30%,#2a2420,#0e0b09 75%)}
+.barrel{position:absolute;left:28%;right:28%;bottom:0;height:42%;border-radius:10px 10px 0 0;background:repeating-linear-gradient(90deg,#6a4426 0 16%,#4a2e18 16% 18%);border:4px solid #3d434a;border-bottom:0}
+.barrel::before{content:"";position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(#5fa8c8,#2a5a78);opacity:.9}
+.qitem{position:absolute;left:50%;top:8%;width:30%;transform:translateX(-50%) rotate(90deg)}
+.qitem svg{width:100%}
+.steam{position:absolute;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,#ffffffaa,#fff0 70%);pointer-events:none}
+.benchv{background:radial-gradient(ellipse at 50% 40%,#6a4426,#2e1c10 80%),repeating-linear-gradient(0deg,#0002 0 2px,transparent 2px 20px)}
+.bitem{position:absolute;left:50%;top:50%;width:min(56%,260px);transform:translate(-50%,-50%) rotate(-30deg)}
+.bitem svg{width:100%;filter:drop-shadow(0 10px 10px #000a)}
+.tapdot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:radial-gradient(circle,#ffe7b0,#ff9a3a 45%,#ff7a1a00 70%);box-shadow:0 0 0 3px #ffd27a;z-index:3}
+.tapdot::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid #ffd27a;animation:shrink var(--w) linear forwards}
+@keyframes shrink{to{transform:scale(.3);opacity:.2}}
+.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.donev{background:radial-gradient(circle at 50% 45%,#5a3a1c,#140c07 70%)}
+.rays{position:absolute;left:50%;top:45%;width:160%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(#ffd27a22 0 10deg,transparent 10deg 20deg);animation:spin 18s linear infinite;border-radius:50%}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.ditem{position:absolute;left:50%;top:44%;width:min(46%,220px);transform:translate(-50%,-50%) rotate(-25deg);animation:popin .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes popin{from{transform:translate(-50%,-50%) rotate(-25deg) scale(.3);opacity:0}}
+.ditem svg{width:100%;filter:drop-shadow(0 0 18px #ffd27a88)}
+.grade{position:absolute;right:8%;top:10%;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:400 40px "Pirata One",serif;color:#2a1205;background:radial-gradient(circle at 35% 30%,#fff1a8,var(--g));box-shadow:0 0 20px var(--g)}
+.dname{position:absolute;left:0;right:0;bottom:8%;text-align:center;font:400 28px "Pirata One",serif;color:#ffe2b0;text-shadow:0 2px 6px #000}
+.steps{display:flex;gap:4px;margin:14px 0 10px;overflow-x:auto;scrollbar-width:none}
+.steps span{flex:1 0 auto;padding:4px 8px;border-radius:99px;font-size:12px;font-weight:800;text-align:center;background:#2a1f18;color:#7a6858;border:1px solid var(--line)}
+.steps span.on{background:var(--ember);color:#2a1205;border-color:var(--ember)}
+.steps span.ok{color:#9be07a;border-color:#4a6a3a}
+.fhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.fhead h3{font-size:30px;color:#ffd9a8}
+.fhead button{background:none;border:0;color:var(--mut);font-size:14px;text-decoration:underline;min-height:44px}
+.inst{color:#e6cfb4;margin:2px 0 12px}
+.hold{width:100%;min-height:64px;font-size:19px;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold.on{transform:translateY(2px);filter:brightness(1.15)}
+.fprog{height:12px;border-radius:7px;background:#0008;overflow:hidden;margin:0 0 12px;border:1px solid #6b5038}
+.fprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7bd65a,#c8f08a)}
+.tbar{position:relative;height:46px;border-radius:12px;background:#0009;border:2px solid #6b5038;margin:0 0 12px;overflow:hidden}
+.tbar .tz{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#7bd65a33,#7bd65a88,#7bd65a33);border-left:2px solid #7bd65a;border-right:2px solid #7bd65a}
+.tbar .tz b{position:absolute;inset:0 25%;background:#c8f08a66}
+.tbar i{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:#fff;box-shadow:0 0 10px #fff,0 0 20px #ffd27a;border-radius:3px}
+.cbar{position:relative;height:30px;border-radius:10px;margin:0 0 12px;background:linear-gradient(90deg,#fff0b0,#ffb347,#ff7a1a,#c2410c,#7a1a0a,#3a2a24,#4a4f55)}
+.cbar .tz{position:absolute;top:-4px;bottom:-4px;border:3px solid #7bd65a;border-radius:8px;box-shadow:0 0 10px #7bd65a}
+.cbar i{position:absolute;top:-8px;bottom:-8px;width:6px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 8px #000}
+.res-t{min-height:28px;font-weight:800;font-size:18px;text-align:center;margin:0 0 8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.optc{display:grid;gap:2px;padding:10px;border-radius:14px;text-align:left;background:linear-gradient(#33261d,#221912);border:1px solid var(--line);color:var(--ink)}
+.optc b{font-size:15px}.optc small{color:var(--mut);font-size:12.5px}
+.optc .perks{margin-top:2px}
+.optc:disabled{opacity:.4}
+.optc.req{border-color:var(--gold);box-shadow:0 0 12px #f2c23055}
+.sr em{font-style:normal;font-size:11px;margin-left:4px}
+.sr em.up{color:#9be07a}.sr em.dn{color:#ff8a7a}
+#fctrl .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+#fctrl .btn svg{width:18px;height:18px}
+.log{font-size:13px;color:var(--mut);margin-top:10px;line-height:1.5}
+.wide{width:100%;margin:4px 0 6px}
+.goods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.good{position:relative;display:grid;gap:4px;padding:10px;border-radius:16px;background:linear-gradient(#33261d,#221912);border:1px solid var(--line)}
+.good>svg{width:56px;height:56px;justify-self:center;filter:drop-shadow(0 3px 4px #000a)}
+.good b{font-size:15px;line-height:1.2}
+.good .gb{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:400 18px "Pirata One",serif;color:#2a1205;background:var(--g)}
+.good .btn{min-height:38px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:0 8px}
+.good .btn svg{width:15px;height:15px}
+.good .mk{font-size:12px;color:var(--mut)}
+.carvetag{font-size:12px;font-weight:800;color:#c8a0ff}
 .bellowsV{position:absolute;right:31%;bottom:20%;width:15%;max-width:90px;z-index:2;transform-origin:100% 50%}
 .bellowsV[hidden]{display:none}
 .working .bpump{transform-box:fill-box;transform-origin:100% 50%;animation:pump .6s ease-in-out infinite alternate}
@@ -157,7 +242,7 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 </section>
 
 <section id="v-forge" hidden>
-  <div class="scene forge-bg" id="forge" role="button" aria-label="Anvil, tap to hammer">
+  <div class="scene forge-bg" id="forge" aria-label="The forge">
     <svg class="rack" viewBox="0 0 180 110" aria-hidden="true">
       <rect x="4" y="8" width="172" height="12" rx="3" fill="url(#gWood)"/><circle cx="14" cy="14" r="2.5" fill="#222"/><circle cx="166" cy="14" r="2.5" fill="#222"/>
       <g fill="#262a2e" stroke="#0c0d0f" stroke-width="1.5">
@@ -212,7 +297,7 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
         <rect x="2" y="26" width="6" height="48" rx="2" fill="#9aa4ae"/>
       </svg>
     </div>
-    <div class="pbar"><i id="fBar"></i></div>
+    <div class="fview" id="fview" hidden></div>
   </div>
 </section>
 
@@ -248,11 +333,17 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 .tile.locked b{color:var(--mut)}
 </style>
 <section id="v-forge2" hidden>
-  <h2>Orders <small id="oCount"></small></h2>
-  <div id="orders"></div>
-  <p class="mut sm" id="nextC"></p>
-  <h2>Recipe book <small>unlock with reputation</small></h2>
-  <div class="book" id="book"></div>
+  <div id="fctrl" hidden></div>
+  <div id="bench">
+    <h2>Orders <small id="oCount"></small></h2>
+    <div id="orders"></div>
+    <button class="btn alt wide" data-act="freeCraft">⚒ Make something for the market</button>
+    <p class="mut sm" id="nextC"></p>
+    <h2>Finished goods <small id="rackInfo"></small></h2>
+    <div class="goods" id="rack"></div>
+    <h2>Recipe book <small>unlock with reputation</small></h2>
+    <div class="book" id="book"></div>
+  </div>
 </section>
 
 <style>
@@ -567,7 +658,7 @@ const $=id=>document.getElementById(id);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 let S,dirty={};
 const mark=(...k)=>k.forEach(x=>dirty[x]=1);
-const ALL=['hud','orders','forge','book','smelt','veins','mine','ups','counter'];
+const ALL=['hud','orders','forge','book','smelt','veins','mine','ups','counter','rack'];
 const GREET=['Good day, smith!','Morning! Busy forge you have.','Hello there!','They say you are the best in town.','Ah, finally an open shop.','Greetings from the market square!','Evening, friend.','Is this the famous Smithly?'];
 const WHY={dagger:['I need something small for the road.','My letter opener is a disgrace.','Every traveller needs a good dagger.'],
   axe:['Winter is coming and the woodpile is empty.','The old oak behind my house has to go.','My father\'s axe finally broke.'],
@@ -586,11 +677,11 @@ function makeMsg(o){
   return r<.3?rnd(GREET):r<.65?rnd(WHY[o.item]):rnd(GREET)+' '+rnd(WHY[o.item]);
 }
 
-const fresh=()=>({v:4,level:1,xp:0,oven:0,pickT:0,jobs:[null],lastKey:'copper||',barQ:{},index:{},found:{copper:1},repMax:0,gold:0,rep:0,earned:0,embers:0,rebirths:0,sound:true,
+const fresh=()=>({v:5,hammerT:0,goods:[],gid:1,proj:null,market:{},level:1,xp:0,oven:0,pickT:0,jobs:[null],lastKey:'copper||',barQ:{},index:{},found:{copper:1},repMax:0,gold:0,rep:0,earned:0,embers:0,rebirths:0,sound:true,
   ore:Object.fromEntries(ORES.map(o=>[o.id,0])),bars:{},
   unlocked:1,rockHp:5,smelt:{ore:'copper',t:0},mat:{stone:0,coal:0},gems:{ruby:0,sapphire:0,emerald:0,diamond:0},finds:[],
   lv:{pick:0,miners:0,bellows:0,hammer:0,sign:0,stalls:0,furnace:0,charter:0,luck:0,swing:0},
-  orders:[],craft:null,next:3,last:Date.now(),sold:0,uid:1,tab:'forge'});
+  orders:[],next:3,last:Date.now(),sold:0,uid:1,tab:'forge'});
 
 // ================= rules =================
 const spd=()=>1+0.05*S.embers;
@@ -641,6 +732,27 @@ const PICKS=[
   {n:'Mithril pickaxe',cost:18000,lv:15,dmg:10,crit:.15,luck:.25,c:'#5fe0d8'},
   {n:'Dragonglass pickaxe',cost:80000,lv:22,dmg:16,crit:.2,luck:.5,c:'#a43ad5'}];
 const LAYER_LV=[1,2,5,9,14];
+const HAMMERS=[
+  {n:'Iron hammer',cost:0,lv:1,zone:0,q:0,crit:0,c:'#a9b3bd'},
+  {n:'Steel hammer',cost:300,lv:4,zone:.15,q:2,crit:.05,c:'#6f7d8a'},
+  {n:'Silver-faced hammer',cost:1800,lv:9,zone:.25,q:4,crit:.08,c:'#e6edf3'},
+  {n:'Gold-inlaid hammer',cost:7000,lv:14,zone:.35,q:6,crit:.12,c:'#f5c63a'},
+  {n:'Mithril hammer',cost:30000,lv:19,zone:.5,q:9,crit:.16,c:'#5fe0d8'},
+  {n:'Dragonbone hammer',cost:120000,lv:25,zone:.65,q:13,crit:.22,c:'#a43ad5'}];
+const hammer=()=>HAMMERS[S.hammerT||0]||HAMMERS[0];
+const CARVES=[
+  {id:'vines',n:'Vines',lv:1,a:.6,v:.05,pts:[[30,80],[36,66],[32,54],[42,44],[38,32],[48,22]]},
+  {id:'runes',n:'Runes',lv:3,a:1.2,v:.08,pts:[[34,30],[46,30],[40,44],[56,44],[50,58],[64,58],[58,74]]},
+  {id:'crest',n:'Crest',lv:6,a:.8,v:.1,pts:[[50,18],[34,32],[34,58],[50,78],[66,58],[66,32]]},
+  {id:'dragon',n:'Dragon',lv:10,a:1,v:.15,pts:[[26,72],[34,58],[46,54],[54,42],[64,38],[72,26],[62,30],[58,46]]}];
+const CV=Object.fromEntries(CARVES.map(c=>[c.id,c]));
+const kindOf=it=>['helmet','shield','armor'].includes(it)?'armor':['ring','crown'].includes(it)?'jewel':'weapon';
+const FITS={
+  weapon:{label:'Handle',o:[['plain','Oak handle',{},{}],['leather','Leather wrap',{gold:5},{D:2,C:1}],['stone','Stone pommel',{stone:1},{D:3,C:-1}],['silver','Silver inlay',{silver:1},{C:4,A:2}],['gem','Gem pommel',{gem:1},{A:7,C:4}]]},
+  armor:{label:'Lining',o:[['plain','Linen padding',{},{}],['leather','Leather straps',{gold:5},{D:2,C:1}],['stone','Stone rivets',{stone:1},{D:3,C:-1}],['silver','Silver trim',{silver:1},{C:4,A:2}],['gem','Gem stud',{gem:1},{A:7,C:4}]]},
+  jewel:{label:'Setting',o:[['plain','Plain band',{},{}],['leather','Polished finish',{gold:5},{C:3}],['stone','Stone backing',{stone:1},{D:3,C:-1}],['silver','Silver filigree',{silver:1},{C:4,A:2}],['gem','Extra gem',{gem:1},{A:7,C:4}]]}};
+const STAGES=[['heat','Heat'],['pour','Pour'],['hammer','Hammer'],['quench','Quench'],['fit','Assemble'],['carve','Carve'],['done','Done']];
+const RACK=12;
 const xpNeed=l=>Math.round(20*1.35**(l-1));
 const oven=()=>OVENS[S.oven]||OVENS[0];
 const pick=()=>PICKS[S.pickT]||PICKS[0];
@@ -728,8 +840,8 @@ const UPS=[
   {id:'swing',g:'mine',n:'Quick hands',d:l=>`Swing every ${250-25*l}ms → ${225-25*l}ms`,c:l=>60*2.1**l,max:l=>l>=4},
   {id:'luck',g:'mine',n:"Prospector's lantern",d:l=>`Rare finds ${100+25*l}% → ${125+25*l}% as likely`,c:l=>80*1.9**l,max:l=>l>=8},
   {id:'deep',g:'mine',n:'Dig deeper',gate:()=>S.unlocked<5?LAYER_LV[S.unlocked]:0,d:()=>S.unlocked<5?`${ORES[S.unlocked].n} ore starts dropping (tougher rock)`:'Deepest layer reached',c:()=>DEEP[S.unlocked-1],max:()=>S.unlocked>=5},
-  {id:'bellows',g:'forge',n:'Bigger bellows',d:l=>`Forge works at ${100+25*l}% → ${125+25*l}% on its own`,c:l=>40*1.8**l},
-  {id:'hammer',g:'forge',n:'Heavier hammer',d:l=>`Each strike forges ${tapPow(l)}s → ${tapPow(l+1)}s`,c:l=>25*1.7**l},
+  {id:'bellows',g:'forge',n:'Bigger bellows',d:l=>`Heat rises ${100+15*l}% → ${115+15*l}% as fast, wider heat band`,c:l=>40*1.8**l,max:l=>l>=8},
+  {id:'hammer',g:'forge',n:'Hammer balance',d:l=>`Sweet spot +${6*l}% → +${6*l+6}%`,c:l=>25*1.7**l,max:l=>l>=8},
   {id:'sign',g:'shop',n:'Painted sign',d:l=>`A customer every ${iv(l)}s → ${iv(l+1)}s`,c:l=>50*1.9**l,max:l=>l>=8},
   {id:'stalls',g:'shop',n:'Bigger counter',d:l=>`${2+l} → ${3+l} customers can wait`,c:l=>120*2.5**l,max:l=>l>=3},
   {id:'charter',g:'shop',n:'Royal charter',d:l=>`Special visitors: ${6+3*l}% → ${9+3*l}% chance`,c:l=>300*2.2**l,max:l=>l>=5}];
@@ -868,14 +980,15 @@ function spawn(){
     const it=rnd(avail),mat=mats[Math.min(mats.length-1,Math.floor(Math.random()**1.4*mats.length))];
     o={name:rnd(NAMES),job:rnd(JOBS),skin:rnd(SKIN),hair:rnd(HAIR),shirt:rnd(SHIRT),beard:Math.random()<.3?1:0,item:it.id,mat,repGain:1,budget:.75+Math.random()*.6};
   }
+  const cv=CARVES.filter(c=>c.lv<=S.level);if(cv.length&&Math.random()<.25){o.carve=rnd(cv).id}
   o.pref=rnd(['D','C','A']);o.base=I[o.item].v*matVal(o.mat)*repMult()*gm()*o.budget;
   o.est=Math.round(o.base*statPct(matStats(o.mat,S.barQ[o.mat]||0),o.pref));
-  o.id=S.uid++;o.seen=false;o.acc=false;o.msg=makeMsg(o);o.r=(Math.random()-.5)*10;S.orders.push(o);mark('orders','counter');
+  o.id=S.uid++;o.seen=false;o.acc=false;o.msg=makeMsg(o)+(o.carve?` With a ${CV[o.carve].n.toLowerCase()} carving, please.`:'');if(o.carve)o.est=Math.round(o.est*1.25);o.r=(Math.random()-.5)*10;S.orders.push(o);mark('orders','counter');
   setTimeout(playVisits,50);
 }
 function acceptOrder(id){const o=S.orders.find(x=>x.id===id);if(!o)return;o.acc=true;sfx.unlock();toast(`You accepted ${o.name}'s order`,STAR);mark('orders','counter')}
 function denyOrder(id){
-  const o=S.orders.find(x=>x.id===id);if(!o||S.craft&&S.craft.id===id)return;
+  const o=S.orders.find(x=>x.id===id);if(!o||S.proj&&S.proj.oid===id)return;
   const loss=o.special?5:2;S.rep=Math.max(0,S.rep-loss);
   const el=$('n'+id);
   if(el&&!RM)el.animate([{transform:`rotate(${o.r||0}deg) scale(1)`,opacity:1},{transform:'rotate(40deg) scale(.4) translateY(-40px)',opacity:0}],{duration:450,easing:'ease-in'});
@@ -886,16 +999,16 @@ function gainXP(n){
   S.xp+=n;let up=0;
   while(S.xp>=xpNeed(S.level)){S.xp-=xpNeed(S.level);S.level++;up=1}
   if(up){
-    const L=S.level,unl=[...PICKS.filter(p=>p.lv===L).map(p=>p.n),...OVENS.filter(o=>o.lv===L).map(o=>o.n),...LAYER_LV.map((v,i)=>v===L&&i>0?`layer ${i+1}`:'').filter(Boolean)];
+    const L=S.level,unl=[...PICKS.filter(p=>p.lv===L).map(p=>p.n),...HAMMERS.filter(p=>p.lv===L).map(p=>p.n),...CARVES.filter(p=>p.lv===L).map(p=>p.n+' carving'),...OVENS.filter(o=>o.lv===L).map(o=>o.n),...LAYER_LV.map((v,i)=>v===L&&i>0?`layer ${i+1}`:'').filter(Boolean)];
     sfx.rebirth();toast(`Smith level ${L}!${unl.length?' Unlocked: '+unl.join(', '):''}`,STAR);mark('ups','upsF');
   }
   mark('hud');
 }
 function buyTier(kind,i){
-  const list=kind==='pick'?PICKS:OVENS,cur=kind==='pick'?S.pickT:S.oven,t=list[i];
+  const list=kind==='pick'?PICKS:kind==='hammer'?HAMMERS:OVENS,cur=kind==='pick'?S.pickT:kind==='hammer'?S.hammerT:S.oven,t=list[i];
   if(i!==cur+1||S.level<t.lv||S.gold<t.cost)return;
   S.gold-=t.cost;
-  if(kind==='pick')S.pickT=i;else{S.oven=i;normJobs()}
+  if(kind==='pick')S.pickT=i;else if(kind==='hammer')S.hammerT=i;else{S.oven=i;normJobs()}
   sfx.unlock();toast(`You bought the ${t.n}!`,kind==='pick'?COIN:ingot(ORES[1]));
   mark(...ALL,'upsF');
 }
@@ -940,7 +1053,7 @@ function openMenu(slot,key,n){
   if(!n)menu.n=maxN();
   clampMenu();renderMenu();$('sheet').hidden=false;sfx.click();
 }
-function closeMenu(){menu=null;noteOpen=null;$('sheet').hidden=true}
+function closeMenu(){menu=null;noteOpen=null;free=null;$('sheet').hidden=true}
 function renderMenu(){
   if(!menu)return;
   const ov=oven(),key=mkKey(menu.b,menu.a,menu.g),mx=maxN(),t=menu.n*barTime(key),known=S.index[key];
@@ -962,28 +1075,28 @@ function renderMenu(){
     <button class="btn big" data-act="mStart" ${mx?'':'disabled'}>${mx?'Start smelting':'Not enough materials'}</button>
   </div>`;
 }
-function startCraft(id){
-  const o=S.orders.find(x=>x.id===id);if(!o||S.craft||!o.acc)return;
-  const it=I[o.item];if((S.bars[o.mat]||0)<it.bars||gemTotal()<(it.gems||0))return;
-  S.bars[o.mat]-=it.bars;useGems(it.gems||0);
-  const st=matStats(o.mat,(S.barQ[o.mat]||0)+S.lv.hammer*.5);for(const k in st)st[k]=cl(st[k]+(Math.random()-.5)*12);
-  o.stats=st;
-  S.craft={id,t:0,total:it.t*(1+0.3*matTier(o.mat))};
-  sfx.whoosh();mark('orders','forge','hud','counter');
+const marketMult=it=>S.market[it]||.85;
+function priceMarket(g){return Math.max(1,Math.round(I[g.item].v*matVal(g.mat)*statPct(g.stats,'')*(g.carve?1+CV[g.carve].v:1)*marketMult(g.item)*repMult()*gm()*.9))}
+function priceOrder(o,g){const cf=o.carve?(g.carve===o.carve?1.25:.85):(g.carve?1.05:1);return Math.max(1,Math.round(o.base*statPct(g.stats,o.pref)*cf))}
+const matches=(o,g)=>g.item===o.item&&g.mat===o.mat;
+function deliver(oid,gid){
+  const o=S.orders.find(x=>x.id===oid),gi=S.goods.findIndex(x=>x.id===gid),g=S.goods[gi];
+  if(!o||!g||!o.acc||!matches(o,g))return;
+  const before=S.repMax,pay=priceOrder(o,g),pct=statPct(g.stats,o.pref);
+  S.goods.splice(gi,1);
+  S.gold+=pay;S.earned+=pay;S.rep+=o.repGain||1;S.repMax=Math.max(S.repMax,S.rep);S.sold++;S.orders=S.orders.filter(x=>x!==o);
+  gainXP(5+matTier(o.mat)*3+(o.special?10:0));
+  sfx.coin();coinFly($('rack')||$('forge'),o.special?12:6);
+  const d=Math.round((pct-1)*100);
+  toast(`${o.name} paid ${fmt(pay)} gold (${d>=0?'+':''}${d}% for its ${STN[o.pref][0].toLowerCase()}${o.carve?(g.carve===o.carve?', loved the carving':', wanted a different carving'):''})`,COIN);
+  const nu=ITEMS.find(i=>i.rep>before&&i.rep<=S.repMax);
+  if(nu)setTimeout(()=>{sfx.unlock();toast(`New recipe unlocked: ${nu.n}!`,STAR)},2400);
+  mark(...ALL);
 }
-function finish(){
-  const o=S.orders.find(x=>x.id===S.craft.id);S.craft=null;
-  if(o){
-    const before=S.repMax,st=o.stats||matStats(o.mat),pct=statPct(st,o.pref),pay=Math.max(1,Math.round(o.base*pct));
-    S.gold+=pay;S.earned+=pay;S.rep+=o.repGain||1;S.repMax=Math.max(S.repMax,S.rep);S.sold++;S.orders=S.orders.filter(x=>x!==o);
-    gainXP(5+matTier(o.mat)*3+(o.special?10:0));
-    sfx.coin();coinFly($('work'),o.special?12:6);
-    const d=Math.round((pct-1)*100);
-    toast(`${o.name} paid ${fmt(pay)} gold for the ${matName(o.mat)} ${I[o.item].n} (${d>=0?'+':''}${d}% for its ${STN[o.pref][0].toLowerCase()})`,COIN);
-    const nu=ITEMS.find(i=>i.rep>before&&i.rep<=S.repMax);
-    if(nu)setTimeout(()=>{sfx.unlock();toast(`New recipe unlocked: ${nu.n}!`,STAR)},2200);
-  }
-  mark('orders','forge','hud','ups','book','counter');
+function sellGood(gid){
+  const gi=S.goods.findIndex(x=>x.id===gid);if(gi<0)return;const g=S.goods[gi],p=priceMarket(g);
+  S.goods.splice(gi,1);S.gold+=p;S.earned+=p;S.market[g.item]=Math.max(.55,marketMult(g.item)-.03);
+  sfx.coin();coinFly($('rack'),4);toast(`Sold the ${matName(g.mat)} ${I[g.item].n} at the market for ${fmt(p)} gold`,COIN);mark('hud','ups','orders','rack');
 }
 const rockMax=()=>5+3*(S.unlocked-1);
 function lootTable(){
@@ -1037,8 +1150,225 @@ function catchUp(sec){
   {let t=sec,n=0;while(S.orders.length<cap()&&t>=S.next){t-=S.next;spawn();n++;S.next=iv(S.lv.sign)}if(S.orders.length<cap())S.next-=t;if(n)msgs.push(`got ${n} new note${n>1?'s':''}`)}
   if(S.lv.miners){const got=hit(S.lv.miners*spd()*sec);if(got.length)msgs.push(`dug up ${got.length} finds`)}
   const b=jobsStep(sec);if(b)msgs.push(`smelted ${b} bars`);
-  if(S.craft){S.craft.t+=sec*forgeRate();if(S.craft.t>=S.craft.total){finish();msgs.push('finished an order')}}
   if(sec>30&&msgs.length)setTimeout(()=>toast('While you were away your shop '+msgs.join(', '),COIN),500);
+}
+
+// ================= forging projects =================
+let fxRAF=0,holding=false,free=null,holdT=0,stT=0;
+const held=()=>holding&&holdT>stT;
+function runFx(fn){cancelAnimationFrame(fxRAF);let last=performance.now();const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;if(fn(dt)!==false)fxRAF=requestAnimationFrame(loop)};fxRAF=requestAnimationFrame(loop)}
+function stopFx(){cancelAnimationFrame(fxRAF);holding=false}
+addEventListener('pointerup',()=>holding=false);addEventListener('pointercancel',()=>holding=false);
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-hold]');if(h){holding=true;holdT=performance.now();h.classList.add('on');e.preventDefault()}});
+addEventListener('pointerup',()=>document.querySelectorAll('.hold.on').forEach(x=>x.classList.remove('on')));
+const R=(a,b)=>a+Math.random()*(b-a);
+function heatCol(t){const st=[[0,[90,90,95]],[.35,[150,30,20]],[.6,[230,90,20]],[.8,[255,170,40]],[1,[255,240,190]]];for(let i=1;i<st.length;i++)if(t<=st[i][0]){const[a,ca]=st[i-1],[b,cb]=st[i],k=(t-a)/(b-a);return`rgb(${ca.map((v,j)=>Math.round(v+(cb[j]-v)*k)).join(',')})`}return'rgb(255,240,190)'}
+function startProj(oid,item,mat){
+  if(S.proj){toast('Finish the project on your workbench first');show('forge');mark(...ALL);flush();return}
+  const o=oid!=null&&S.orders.find(x=>x.id===oid);if(o){item=o.item;mat=o.mat}
+  const it=I[item];if(!it||(S.bars[mat]||0)<it.bars||gemTotal()<(it.gems||0)){toast('Not enough bars for that');return}
+  S.bars[mat]-=it.bars;useGems(it.gems||0);
+  const st=matStats(mat,(S.barQ[mat]||0)+hammer().q);
+  S.proj={oid:o?o.id:null,item,mat,stage:0,st,base:{...st},log:[],fit:'',carve:'',req:o&&o.carve||''};
+  sfx.whoosh();show('forge');mark(...ALL);flush();save();
+}
+function abandonProj(){S.proj=null;stopFx();toast('Project abandoned');mark(...ALL);flush();save()}
+function delta(d,label){
+  const P=S.proj;if(!P)return;
+  for(const k in d){const v=Math.round(d[k]);if(!v)continue;P.st[k]=cl(P.st[k]+v);const e=$('pd'+k);if(e){e.textContent=(v>0?'+':'')+v;e.className=v>0?'up':'dn';if(!RM)e.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:250})}}
+  if(label)P.log.push(label);
+  const sb=$('pst');if(sb)sb.outerHTML=liveStats();
+}
+const liveStats=()=>{const P=S.proj;return `<div class="statl" id="pst">${['D','C','A'].map(s=>`<div class="sr"><span>${STN[s][0]}<em id="pd${s}"></em></span><span class="sb"><i style="width:${P.st[s]}%;background:${STN[s][1]}"></i></span><span>${P.st[s]}</span></div>`).join('')}</div>`};
+function ctrl(title,inst,body){
+  const P=S.proj;
+  $('fctrl').innerHTML=`<div class="steps">${STAGES.map((x,i)=>`<span class="${i===P.stage?'on':i<P.stage?'ok':''}">${x[1]}</span>`).join('')}</div>
+    <div class="fhead"><h3>${title}</h3>${P.stage<6?'<button data-act="abandon">Abandon</button>':''}</div>
+    ${body}<p class="inst">${inst}</p>${liveStats()}<div class="log">${P.log.slice(-4).join(' · ')}</div>`;
+}
+function next(){const P=S.proj;if(!P)return;P.stage++;save();setTimeout(()=>enterStage(P.stage),RM?0:650)}
+function resT(t,c){const e=$('rt');if(e){e.textContent=t;e.style.color=c||'#ffd9a8';if(!RM)e.animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:250})}}
+function enterStage(i,resume){
+  const P=S.proj;if(!P||S.tab!=='forge')return;stopFx();stT=performance.now();
+  const it=I[P.item],mc=matColor(P.mat),name=`${matName(P.mat)} ${it.n}`,st=STAGES[i][0];
+  $('fLabel').innerHTML=`${name}<small>${P.oid!=null?'for '+(S.orders.find(o=>o.id===P.oid)||{name:'a customer'}).name:'for the market'}</small>`;
+  $('fHint').textContent='';
+  const fv=$('fview');fv.hidden=st==='hammer';
+  if(st==='heat'){
+    const zc=R(52,72)+matTier(P.mat)*3,zw=14+2*S.lv.bellows;let T=20,inz=0,over=0;
+    fv.innerHTML=`<div class="fv heatv"><div class="fire"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path class="fl" d="M0 60Q10 30 25 20Q22 40 40 8Q50 36 62 22Q80 40 100 60Z" fill="url(#gFire)"/><path class="fl b" d="M10 60Q22 40 34 34Q36 46 50 26Q60 46 72 38Q86 50 90 60Z" fill="#ffd27a"/><path class="fl c" d="M24 60Q34 50 44 46Q48 54 58 48Q66 56 70 60Z" fill="#fff3c0"/></svg></div>
+      <div class="tongs" id="tg">${Array.from({length:Math.min(4,it.bars)},()=>ingotK(P.mat)).join('')}</div>
+      <div class="therm"><div class="tz" style="bottom:${zc-zw/2}%;height:${zw}%"></div><i id="tf" style="height:20%"></i></div></div>`;
+    ctrl('Heat the metal','Hold the bellows to raise the heat. Keep it inside the green band until the bar is full. Too hot ruins the clarity.',
+      `<div class="fprog"><i id="hp"></i></div><div class="res-t" id="rt"></div><button class="btn hold" data-hold="1">Hold to pump the bellows</button>`);
+    runFx(dt=>{
+      T+=held()?(26+5*S.lv.bellows)*dt:-15*dt;T=Math.max(10,Math.min(100,T));
+      const inZ=Math.abs(T-zc)<=zw/2;if(inZ)inz+=dt;if(T>zc+zw/2+6)over+=dt;
+      $('tf').style.height=T+'%';const tg=$('tg');tg.style.setProperty('--g',heatCol(T/100));tg.querySelectorAll('path:first-child').forEach(p=>p.setAttribute('fill',heatCol(T/100)));
+      $('hp').style.width=Math.min(100,inz/2.5*100)+'%';
+      if(held()&&Math.random()<.2)noise(.08,'lowpass',400,.06);
+      if(inz>=2.5){const sc=Math.max(0,1-over/2.5);delta({C:4*sc-2+R(-2,2),D:over>1?-R(1,4):R(0,2)},over>1?'Overheated':'Even heat');resT(over>1?'A bit too hot…':'Perfect heat!',over>1?'#ff8a7a':'#9be07a');sfx.unlock();next();return false}
+    });
+  }
+  if(st==='pour'){
+    const L=R(68,86);let F=0,poured=false,rate=R(18,26);
+    fv.innerHTML=`<div class="fv pourv" style="--m:${mc}"><div class="cruc" id="cr"><svg viewBox="0 0 100 70"><path d="M8 6H92L82 62H18Z" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="3"/><ellipse cx="50" cy="8" rx="42" ry="7" fill="${mc}"/><ellipse cx="50" cy="8" rx="42" ry="7" fill="#ff9a3a" opacity=".5"/><path d="M90 6L100 12L96 16L86 12Z" fill="#3d434a"/></svg></div><div class="pstream" id="ps"></div>
+      <div class="mold"><i id="mf"></i><span class="line" style="bottom:${L}%"></span></div></div>`;
+    ctrl('Pour into the mold','Hold to pour the molten metal. Let go right at the green line. Too little leaves gaps, too much spills.',
+      `<div class="res-t" id="rt"></div><button class="btn hold" data-hold="1">Hold to pour</button>`);
+    runFx(dt=>{
+      const cr=$('cr'),ps=$('ps'),hd=held();cr.classList.toggle('tilt',hd);
+      if(hd){poured=true;F+=rate*(.7+.6*Math.random())*dt;ps.style.height='52%';if(Math.random()<.15)noise(.1,'bandpass',600,.05)}else ps.style.height='0';
+      $('mf').style.height=Math.min(100,F)+'%';
+      if(poured&&!hd||F>=100){
+        const err=F-L,sc=Math.max(0,1-Math.abs(err)/14);
+        delta({D:5*sc-2+R(-1.5,1.5)-(err<-8?3:0),C:err>8?-3:R(-1,2)},Math.abs(err)<3?'Clean pour':err>0?'Spilled a little':'Underfilled');
+        resT(Math.abs(err)<3?'Perfect pour!':err>0?'Spilled over the line':'Not quite full',Math.abs(err)<3?'#9be07a':'#ffb054');
+        ps.style.height='0';cr.classList.remove('tilt');next();return false}
+    });
+  }
+  if(st==='hammer'){
+    const n=Math.min(8,3+it.bars);P.hits=resume?P.hits||0:0;
+    $('work').innerHTML=itemSVG(P.item,mc);
+    $('fHint').textContent='Tap to strike!';
+    ctrl('Hammer it into shape',`Tap when the white marker is inside the green zone. The middle is a perfect strike. ${n} strikes.`,
+      `<div class="tbar"><div class="tz" id="hz"><b></b></div><i id="hm"></i></div><div class="res-t" id="rt">Strike 1 of ${n}</div><button class="btn hold" data-act="strikeBtn">Strike!</button>`);
+    P.hn=n;newZone();let x=0,dir=1;
+    runFx(dt=>{
+      const sp=.55+P.hits*.07;x+=dir*sp*dt;if(x>1){x=1;dir=-1}if(x<0){x=0;dir=1}P.hx=x;
+      const m=$('hm');if(m)m.style.left=x*100+'%';
+      const k=P.hits/n,w=$('work');w.style.transform=`translateX(-50%) rotate(-8deg) scale(${.55+.45*k},${1.25-.25*k})`;w.style.filter=`drop-shadow(0 0 ${16-10*k}px rgba(255,130,30,.9)) brightness(${1.7-.6*k}) sepia(${.7-.5*k}) saturate(${2.5-1.3*k})`;
+    });
+  }
+  if(st==='quench'){
+    let H=1;const c=R(.32,.5),rate=R(.2,.3);P.qd=false;
+    fv.innerHTML=`<div class="fv quenchv"><div class="qitem" id="qi">${itemSVG(P.item,mc)}</div><div class="barrel"></div></div>`;
+    ctrl('Quench it','The metal cools down. Plunge it into the water when its glow matches the green window. Too early makes it brittle.',
+      `<div class="cbar"><div class="tz" style="left:${(1-c)*100-8}%;width:16%"></div><i id="cm"></i></div><div class="res-t" id="rt"></div><button class="btn hold" data-act="quenchBtn">Quench!</button>`);
+    P.qc=c;
+    runFx(dt=>{
+      if(P.qd)return false;H-=rate*dt;P.qh=H;
+      $('cm').style.left=Math.min(100,(1-H)*100)+'%';const q=$('qi');q.style.filter=`drop-shadow(0 0 ${20*H}px ${heatCol(H)}) brightness(${1+H*.8}) sepia(${H*.8}) saturate(${1+2*H})`;
+      if(H<=0){P.qd=true;delta({D:-2+R(-1,1)},'Air-cooled');resT('Cooled in the air','#ffb054');next();return false}
+    });
+  }
+  if(st==='fit'){
+    const K=FITS[kindOf(P.item)];
+    fv.innerHTML=`<div class="fv benchv"><div class="bitem">${itemSVG(P.item,mc)}</div><svg class="trail" id="tr"></svg></div>`;
+    ctrl(`Add the ${K.label.toLowerCase()}`,`Choose a ${K.label.toLowerCase()}, then tap the rivets as they appear to fit it on.`,
+      `<div class="opts">${K.o.map(([id,n,cost,fx])=>{const ok=canPay(cost);return `<button class="optc" data-act="fit" data-id="${id}" ${ok?'':'disabled'}><b>${n}</b><small>${costTxt(cost)}</small><span class="perks">${Object.entries(fx).map(([k,v])=>`<span class="perk">${v>0?'+':''}${v} ${STN[k][0].toLowerCase()}</span>`).join('')||'<span class="perk">no change</span>'}</span></button>`}).join('')}</div><div class="res-t" id="rt"></div>`);
+  }
+  if(st==='carve'){
+    fv.innerHTML=`<div class="fv benchv"><div class="bitem">${itemSVG(P.item,mc)}</div><svg class="trail" id="tr" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>`;
+    ctrl('Carve a pattern',`Pick a pattern and tap each glowing point before its ring closes.${P.req?` The customer asked for <b>${CV[P.req].n.toLowerCase()}</b>.`:''}`,
+      `<div class="opts"><button class="optc" data-act="carve" data-id=""><b>No carving</b><small>Skip this step</small></button>${CARVES.map(c=>`<button class="optc${P.req===c.id?' req':''}" data-act="carve" data-id="${c.id}" ${S.level<c.lv?'disabled':''}><b>${c.n}</b><small>${S.level<c.lv?'Smith level '+c.lv:P.req===c.id?'Requested by the customer':`+${Math.round(c.v*100)}% market value`}</small></button>`).join('')}</div><div class="res-t" id="rt"></div>`);
+  }
+  if(st==='done'){
+    const base=statPct(P.base,''),now=statPct(P.st,''),r=now/base,gr=r>=1.25?['S','#ffd27a']:r>=1.12?['A','#9be07a']:r>=1?['B','#4aa8ff']:r>=.88?['C','#d6c7b4']:['D','#ff8a7a'];
+    P.grade=gr[0];
+    const g={item:P.item,mat:P.mat,stats:P.st,carve:P.carve,grade:gr[0]},o=P.oid!=null&&S.orders.find(x=>x.id===P.oid);
+    fv.innerHTML=`<div class="fv donev"><div class="rays"></div><div class="ditem">${itemSVG(P.item,mc)}</div><div class="grade" style="--g:${gr[1]}">${gr[0]}</div><div class="dname">${name}</div></div>`;
+    sfx.fanfare();if(!RM)setTimeout(()=>sparks($('forge'),$('forge').clientWidth/2,$('forge').clientHeight*.44,24),300);
+    ctrl('Finished!',`Grade <b>${gr[0]}</b>${P.carve?` with a ${CV[P.carve].n.toLowerCase()} carving`:''}. ${P.log.join(', ')}.`,
+      `<div class="opts" style="grid-template-columns:1fr">${o&&o.acc?`<button class="btn" data-act="deliverNow">Deliver to ${o.name} · ${COIN}${fmt(priceOrder(o,g))}</button>`:''}
+        <button class="btn${o?' alt':''}" data-act="sellNow">Sell at the market · ${COIN}${fmt(priceMarket(g))}</button>
+        <button class="btn alt" data-act="keep" ${S.goods.length>=RACK?'disabled':''}>${S.goods.length>=RACK?'The rack is full':'Put it on the rack'}</button></div>`);
+  }
+}
+function newZone(){const P=S.proj,w=.16*(1+hammer().zone+.06*S.lv.hammer);P.zw=w;P.zc=R(w/2+.03,1-w/2-.03);const z=$('hz');if(z){z.style.left=(P.zc-w/2)*100+'%';z.style.width=w*100+'%'}}
+let lastHit=0;
+function hammerHit(){
+  const P=S.proj;if(!P||STAGES[P.stage][0]!=='hammer'||P.hits>=P.hn)return;
+  const now=performance.now();if(now-lastHit<200)return;lastHit=now;
+  const d=Math.abs((P.hx||0)-P.zc),w=P.zw;let lbl,col;
+  if(d<=w*.25){const crit=Math.random()<hammer().crit;delta({D:crit?3:1.5,C:crit?2:1+R(-.5,.5)});lbl=crit?'MASTERSTRIKE!':'Perfect!';col=crit?'#ffd27a':'#9be07a';if(crit)pop($('forge'),$('forge').clientWidth*.5,$('forge').clientHeight*.3,'MASTERSTRIKE')}
+  else if(d<=w/2){delta({D:.6+R(0,.6)});lbl='Good';col='#c8f08a'}
+  else{delta({C:-1.5,D:R(-1,0)});lbl='Miss';col='#ff8a7a'}
+  P.hits++;sfx.clang();strike();resT(`${lbl} · strike ${Math.min(P.hits+1,P.hn)} of ${P.hn}`,col);newZone();
+  if(P.hits>=P.hn){P.log.push('Hammered into shape');stopFx();next()}
+}
+function strike(){
+  const h=$('hammer');
+  if(!RM){h.getAnimations().forEach(a=>a.cancel());h.animate([{transform:'rotate(62deg)',easing:'cubic-bezier(.3,0,.5,1)'},{transform:'rotate(74deg)',offset:.25,easing:'cubic-bezier(.6,0,1,.7)'},{transform:'rotate(-2deg)',offset:.5,easing:'cubic-bezier(.2,.8,.4,1)'},{transform:'rotate(4deg)',offset:.6},{transform:'rotate(62deg)'}],{duration:220})}
+  if(!RM)$('flash').animate([{opacity:0},{opacity:.85,offset:.45},{opacity:0}],{duration:300});
+  setTimeout(()=>{const box=$('forge'),w=$('work').getBoundingClientRect(),r=box.getBoundingClientRect();sparks(box,w.left-r.left+w.width*.6,w.top-r.top+w.height*.5,12)},105);
+}
+function quench(){
+  const P=S.proj;if(!P||STAGES[P.stage][0]!=='quench'||P.qd)return;P.qd=true;stopFx();
+  const H=P.qh,c=P.qc,sc=Math.max(0,1-Math.abs(H-c)/.25);
+  delta({D:6*sc-2+R(-1.5,1.5)-(H>c+.2?3:0),C:H>c+.2?1:0},H>c+.2?'Quenched too hot':Math.abs(H-c)<.06?'Perfect quench':'Quenched');
+  resT(H>c+.2?'Too hot! It got brittle':Math.abs(H-c)<.06?'Perfect quench!':'Decent quench',H>c+.2?'#ff8a7a':'#9be07a');
+  noise(.9,'highpass',2500,.2,0,800);
+  const q=$('qi'),fv=$('fview');if(q&&!RM)q.animate([{transform:'translateX(-50%) rotate(90deg)'},{transform:'translateX(-50%) translateY(150%) rotate(90deg)'}],{duration:400,fill:'forwards'});
+  if(!RM)for(let i=0;i<10;i++){const s=document.createElement('i');s.className='steam';s.style.left=(40+Math.random()*20)+'%';s.style.top='55%';fv.appendChild(s);s.animate([{transform:'translateY(0) scale(.5)',opacity:.9},{transform:`translate(${(Math.random()-.5)*80}px,-160px) scale(2.5)`,opacity:0}],{duration:1200+Math.random()*600,delay:i*60,easing:'ease-out'}).onfinish=()=>s.remove()}
+  next();
+}
+const canPay=c=>(!c.gold||S.gold>=c.gold)&&(!c.stone||S.mat.stone>=c.stone)&&(!c.silver||S.ore.silver>=c.silver)&&(!c.gem||gemTotal()>=c.gem);
+const costTxt=c=>c.gold?`${c.gold} gold`:c.stone?`1 stone (you have ${S.mat.stone})`:c.silver?`1 silver ore (you have ${S.ore.silver})`:c.gem?`1 gem (you have ${gemTotal()})`:'Free';
+function pickFit(id){
+  const P=S.proj,K=FITS[kindOf(P.item)],f=K.o.find(x=>x[0]===id);if(!f||!canPay(f[2])||P.fit)return;
+  const c=f[2];if(c.gold)S.gold-=c.gold;if(c.stone)S.mat.stone-=1;if(c.silver)S.ore.silver-=1;if(c.gem)useGems(1);
+  P.fit=id;mark('hud');sfx.click();
+  document.querySelectorAll('[data-act=fit]').forEach(b=>b.disabled=true);
+  const fv=$('fview');let hit=0,i=0;const N=3;
+  const spawnR=()=>{
+    if(i>=N){const sc=hit/N;delta({...f[3],D:(f[3].D||0)+(sc-.5)*2+R(-1,1)},`${f[1]}${hit<N?` (${N-hit} rivet${N-hit>1?'s':''} missed)`:''}`);resT(hit===N?'Fits perfectly!':`${hit} of ${N} rivets set`,hit===N?'#9be07a':'#ffb054');next();return}
+    i++;const d=document.createElement('button');d.className='tapdot';d.setAttribute('aria-label','Rivet');d.style.cssText=`left:${R(30,70)}%;top:${R(30,70)}%;--w:1.3s`;fv.appendChild(d);
+    let done=false;const end=ok=>{if(done)return;done=true;d.remove();if(ok){hit++;osc(900,.06,'square',.03);sparks(fv,parseFloat(d.style.left)/100*fv.clientWidth,parseFloat(d.style.top)/100*fv.clientHeight,5)}setTimeout(spawnR,250)};
+    d.addEventListener('pointerdown',e=>{e.stopPropagation();end(true)});setTimeout(()=>end(false),1300);
+  };
+  setTimeout(spawnR,300);
+}
+function pickCarve(id){
+  const P=S.proj;if(P.carving)return;
+  if(!id){P.log.push('No carving');P.carve='';next();return}
+  const c=CV[id];if(!c||S.level<c.lv)return;P.carving=1;
+  document.querySelectorAll('[data-act=carve]').forEach(b=>b.disabled=true);
+  const fv=$('fview'),tr=$('tr');let hit=0,i=0;const pts=c.pts,win=1.1;const done=[];
+  const step=()=>{
+    if(i>=pts.length){const sc=hit/pts.length;P.carve=sc>=.5?id:'';delta({A:6*sc*c.a+R(-1,1),C:3*sc-1+R(-1,1)},sc>=.5?`${c.n} carving`:'Carving went wrong');resT(sc>=.9?'A beautiful carving!':sc>=.5?'Nicely carved':'The carving failed',sc>=.5?'#9be07a':'#ff8a7a');P.carving=0;next();return}
+    const[x,y]=pts[i++];const d=document.createElement('button');d.className='tapdot';d.setAttribute('aria-label','Carving point');d.style.cssText=`left:${x}%;top:${y}%;--w:${win}s`;fv.appendChild(d);
+    let ok=false,fin=false;const end=good=>{if(fin)return;fin=true;d.remove();if(good){hit++;done.push([x,y]);tr.innerHTML=`<polyline points="${done.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ffe7b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 2px #ff9a3a)"/>`;osc(1200+i*80,.05,'triangle',.03)}setTimeout(step,120)};
+    d.addEventListener('pointerdown',e=>{e.stopPropagation();end(true)});setTimeout(()=>end(false),win*1000);
+  };
+  setTimeout(step,300);
+}
+function finishProj(how){
+  const P=S.proj;if(!P||P.stage<6)return;
+  const g={id:S.gid++,item:P.item,mat:P.mat,stats:P.st,carve:P.carve,grade:P.grade||'B'};
+  gainXP(4+matTier(P.mat)*2);
+  S.proj=null;stopFx();
+  if(how==='deliver'&&P.oid!=null){S.goods.push(g);deliver(P.oid,g.id)}
+  else if(how==='sell'){S.goods.push(g);sellGood(g.id)}
+  else{S.goods.push(g);toast(`The ${matName(g.mat)} ${I[g.item].n} is on your rack`,STAR)}
+  mark(...ALL);flush();save();scrollTo(0,0);
+}
+function renderRack(){
+  $('rackInfo').textContent=`${S.goods.length} of ${RACK}`;
+  const GC={S:'#ffd27a',A:'#9be07a',B:'#4aa8ff',C:'#d6c7b4',D:'#ff8a7a'};
+  $('rack').innerHTML=S.goods.length?S.goods.map(g=>{const o=S.orders.find(x=>x.acc&&matches(x,g));
+    return `<div class="good"><span class="gb" style="--g:${GC[g.grade]||'#d6c7b4'}">${g.grade}</span>${itemSVG(g.item,matColor(g.mat))}<b>${matName(g.mat)} ${I[g.item].n}</b>${g.carve?`<span class="carvetag">${CV[g.carve].n} carving</span>`:''}
+      <span class="mk">D ${g.stats.D} · C ${g.stats.C} · A ${g.stats.A} · market ${Math.round(marketMult(g.item)*100)}%</span>
+      ${o?`<button class="btn" data-act="deliver" data-id="${o.id}" data-g="${g.id}">Give to ${o.name} · ${COIN}${fmt(priceOrder(o,g))}</button>`:''}
+      <button class="btn alt" data-act="sell" data-id="${g.id}">Sell · ${COIN}${fmt(priceMarket(g))}</button></div>`}).join('')
+    :'<div class="empty" style="grid-column:1/-1">Nothing on the rack. Things you make for the market end up here.</div>';
+}
+function openFree(){
+  if(S.proj){show('forge');return}
+  const items=ITEMS.filter(i=>S.repMax>=i.rep);free={item:items[0].id,mat:''};fixFree();renderFree();$('sheet').hidden=false;sfx.click();
+}
+function fixFree(){const it=I[free.item],ok=Object.keys(S.bars).filter(k=>S.bars[k]>=it.bars);if(!ok.includes(free.mat))free.mat=ok[0]||''}
+function renderFree(){
+  const it=I[free.item],mats=Object.keys(S.bars).filter(k=>S.bars[k]>0),ok=free.mat&&gemTotal()>=(it.gems||0);
+  $('sheet').innerHTML=`<div class="panel" role="dialog" aria-label="Make something">
+    <div class="ph"><h3>Make something</h3><button class="iconbtn" data-act="mClose" aria-label="Close">✕</button></div>
+    <div class="sm mut">Anything you make can be sold at the market or kept for a matching order.</div>
+    <div class="lbl">What</div>
+    <div class="pick">${ITEMS.filter(i=>S.repMax>=i.rep).map(i=>`<button class="opt" data-act="fItem" data-id="${i.id}" aria-pressed="${free.item===i.id}">${i.n} <small>${i.bars} bar${i.bars>1?'s':''}${i.gems?` +${i.gems} gem`:''}</small></button>`).join('')}</div>
+    <div class="lbl">From which material</div>
+    <div class="pick">${mats.map(k=>`<button class="opt" data-act="fMat" data-id="${k}" aria-pressed="${free.mat===k}" ${S.bars[k]<it.bars?'disabled':''}>${ingotK(k)}${matName(k)} <small>${S.bars[k]}</small></button>`).join('')||'<span class="mut sm">No bars yet. Smelt some first.</span>'}</div>
+    ${free.mat?`<div class="prev"><div class="pn">${itemSVG(free.item,matColor(free.mat))}${matName(free.mat)} ${it.n}</div>${statBars(matStats(free.mat,(S.barQ[free.mat]||0)+hammer().q))}<div class="sm mut" style="margin-top:6px">Market now pays ${Math.round(marketMult(free.item)*100)}% for ${it.n.toLowerCase()}s</div></div>`:''}
+    <button class="btn big" data-act="fStart" style="margin-top:14px" ${ok?'':'disabled'}>${ok?'Start forging':it.gems&&gemTotal()<it.gems?'Needs gems':'Not enough bars'}</button></div>`;
 }
 
 // ================= rendering =================
@@ -1054,41 +1384,43 @@ let oSig='';
 function renderOrders(){
   const el=$('orders');
   const seen=S.orders.filter(o=>o.seen&&o.acc);
-  const sig=cap()+'|'+(S.craft?S.craft.id:'')+'|'+seen.map(o=>{const it=I[o.item],b=S.bars[o.mat]||0;return o.id+':'+Math.min(b,it.bars)+':'+Math.min(gemTotal(),it.gems||0)+':'+orderAct(o)}).join(',');
+  const sig=cap()+'|'+(S.proj?S.proj.oid:'')+'|'+S.goods.length+'|'+seen.map(o=>{const it=I[o.item],b=S.bars[o.mat]||0;return o.id+':'+Math.min(b,it.bars)+':'+Math.min(gemTotal(),it.gems||0)+':'+orderAct(o)}).join(',');
   if(sig===oSig)return;oSig=sig;
   $('oCount').textContent=`${seen.length} accepted`;
   if(!seen.length){el.innerHTML='<div class="empty">No accepted orders. Read and accept notes at the Counter.</div>';return}
   el.innerHTML=seen.map(o=>{
-    const it=I[o.item],bars=S.bars[o.mat]||0,busy=S.craft&&S.craft.id===o.id,need=it.bars,gn=it.gems||0,gt=gemTotal();
+    const it=I[o.item],bars=S.bars[o.mat]||0,busy=S.proj&&S.proj.oid===o.id,need=it.bars,gn=it.gems||0,gt=gemTotal();
     return `<div class="ticket${busy?' busy':''}${o.special?' special':''}">${o.special?'<span class="seal">★</span>':''}<div class="sil">${face(o,'',true)}</div><div>
       <div class="who"><b>${o.name}</b> <span>${o.special?TITLES[o.job]:'the '+o.job}</span></div>
       <div class="want">${itemSVG(o.item,matColor(o.mat))}${matName(o.mat)} ${it.n}</div>
-      <div class="mats">${ingotK(o.mat)} ${busy?'On the anvil':Math.min(bars,need)+'/'+need+' bars'}${gn&&!busy?` ${gemIcon(G.ruby)} ${Math.min(gt,gn)}/${gn} gems`:''} <span class="pay">${COIN}~${fmt(o.est)}</span> <span class="pref">cares about ${STN[o.pref][0].toLowerCase()}</span></div>
+      <div class="mats">${ingotK(o.mat)} ${busy?'On the anvil':Math.min(bars,need)+'/'+need+' bars'}${gn&&!busy?` ${gemIcon(G.ruby)} ${Math.min(gt,gn)}/${gn} gems`:''} <span class="pay">${COIN}~${fmt(o.est)}</span> <span class="pref">cares about ${STN[o.pref][0].toLowerCase()}</span>${o.carve?` <span class="pref">wants ${CV[o.carve].n.toLowerCase()} carving</span>`:''}</div>
     </div>${actBtn(o)}</div>`}).join('');
   updateBars();
 }
 function orderAct(o){
   const it=I[o.item],bars=S.bars[o.mat]||0,need=it.bars,{b,a,g}=parseKey(o.mat),n=need-bars;
-  if(S.craft&&S.craft.id===o.id)return 'busy';
-  if(bars>=need)return gemTotal()<(it.gems||0)?'mine':'forge';
+  if(S.proj&&S.proj.oid===o.id)return 'busy';
+  if(S.goods.some(x=>matches(o,x)))return 'deliver';
+  if(bars>=need)return gemTotal()<(it.gems||0)?'mine':S.proj?'wait':'make';
   return S.ore[b]>=n*2&&(!a||have(a)>=n)&&(!g||have(g)>=Math.ceil(n/2))?'smelt':'mine';
 }
-function actBtn(o,big){
-  const k=orderAct(o),it=I[o.item],n=it.bars-(S.bars[o.mat]||0);
-  return k==='busy'?'<button class="btn" disabled>Forging</button>'
-    :k==='forge'?`<button class="btn" data-act="${big?'craftGo':'craft'}" data-id="${o.id}" ${S.craft?'disabled':''}>${S.craft?'Anvil busy':'Forge'}</button>`
+function actBtn(o){
+  const k=orderAct(o),it=I[o.item],n=it.bars-(S.bars[o.mat]||0),g=S.goods.find(x=>matches(o,x));
+  return k==='busy'?'<button class="btn" data-act="tab" data-go="forge">In the works</button>'
+    :k==='deliver'?`<button class="btn" data-act="deliver" data-id="${o.id}" data-g="${g.id}">Deliver</button>`
+    :k==='make'?`<button class="btn" data-act="make" data-id="${o.id}">Make it</button>`
+    :k==='wait'?'<button class="btn alt" disabled>Forge busy</button>'
     :k==='smelt'?`<button class="btn alt" data-act="goSmelt" data-key="${o.mat}" data-n="${n}">Smelt</button>`
     :`<button class="btn alt" data-act="goMine">Mine</button>`;
 }
 function renderForge(){
-  const c=S.craft,o=c&&S.orders.find(x=>x.id===c.id),hl=S.lv.hammer,bl=S.lv.bellows;
-  $('hmHead').setAttribute('fill',hl>=6?'#f2c230':hl>=3?'#5c6b78':'url(#gSteel)');
+  const P=S.proj,bl=S.lv.bellows;
+  $('hmHead').setAttribute('fill',hammer().c);
   const bv=$('bellowsV');bv.hidden=!bl;bv.style.transform=`scale(${Math.min(1.5,.8+.08*bl)})`;
-  $('forge').classList.toggle('working',!!c);
-  if(o){$('work').innerHTML=itemSVG(o.item,matColor(o.mat));
-    $('fLabel').innerHTML=`${matName(o.mat)} ${I[o.item].n}<small>for ${o.name} · about ${fmt(o.est)} gold</small>`;
-    $('fHint').textContent='Tap to strike!'}
-  else{$('work').innerHTML='';$('fLabel').innerHTML='The anvil is ready<small>Pick an order below to start</small>';$('fHint').textContent=''}
+  $('forge').classList.toggle('working',!!P);
+  $('fctrl').hidden=!P;$('bench').hidden=!!P;
+  if(!P){stopFx();$('fview').hidden=true;$('work').innerHTML='';$('work').style.cssText='';$('fLabel').innerHTML=`The workbench<small>${hammer().n} · pick an order or make something</small>`;$('fHint').textContent='';renderRack();return}
+  enterStage(P.stage,true);
 }
 const signSVG=l=>{
   const t=l>=7?['url(#gGold)','#8a6410','#5a2a0a']:l>=4?['#7a2a1a','#f2c230','#ffe7b0']:l>=1?['#5a3a20','#ff9a3a','#ffd9a8']:['#7a5530','#3a2412','#3a2412'];
@@ -1104,7 +1436,7 @@ function renderCounter(){
   const n=cap();
   $('notes').innerHTML=Array.from({length:n},(_,i)=>{const o=S.orders[i];
     if(!o)return '<div class="note slot" style="--r:0deg"></div>';
-    const busy=S.craft&&S.craft.id===o.id;
+    const busy=S.proj&&S.proj.oid===o.id;
     return `<button class="note${o.special?' royal':''}${o.seen?'':' pending'}${busy?' busy':o.acc?' acc':''}" id="n${o.id}" data-act="note" data-id="${o.id}" style="--r:${(o.r||0).toFixed(1)}deg" aria-label="Order note from ${o.name}">${itemSVG(o.item,matColor(o.mat))}${matName(o.mat)} ${I[o.item].n}<small>${COIN}~${fmt(o.est)}</small></button>`}).join('');
 }
 let visiting=false;
@@ -1144,16 +1476,16 @@ let noteOpen=null;
 function openNote(id){
   const o=S.orders.find(x=>x.id===id);if(!o)return;
   noteOpen=id;menu=null;
-  const it=I[o.item],bars=S.bars[o.mat]||0,need=it.bars,gn=it.gems||0,gt=gemTotal(),busy=S.craft&&S.craft.id===o.id,known=S.index[o.mat]||S.bars[o.mat];
+  const it=I[o.item],bars=S.bars[o.mat]||0,need=it.bars,gn=it.gems||0,gt=gemTotal(),busy=S.proj&&S.proj.oid===o.id;
   const acts=!o.acc?`<button class="btn" data-act="accept" data-id="${o.id}">Accept</button><button class="btn deny" data-act="deny" data-id="${o.id}">Turn down · ★-${o.special?5:2}</button>`
-    :`${actBtn(o,1)}<button class="btn alt" data-act="mClose">Keep the note</button>`;
+    :`${actBtn(o)}<button class="btn alt" data-act="mClose">Keep the note</button>`;
   $('sheet').innerHTML=`<div class="panel dk" role="dialog" aria-label="Order note">
     <div class="ph"><h3>A note${o.special?' with a royal seal':''}</h3><button class="iconbtn" data-act="mClose" aria-label="Close">✕</button></div>
     <div class="nm"><div class="sil">${face(o,'',true)}</div><div><b style="font-size:19px">${o.name}</b><div class="mut">${o.special?TITLES[o.job]:'the '+o.job}</div></div></div>
     <p class="quote">“${o.msg||'Hello!'}”</p>
     <div class="ntick"><div class="want">${itemSVG(o.item,matColor(o.mat))}${matName(o.mat)} ${it.n}</div>
       <div class="mats">${ingotK(o.mat)} ${busy?'On the anvil':Math.min(bars,need)+'/'+need+' bars'}${gn?` ${gemIcon(G.ruby)} ${Math.min(gt,gn)}/${gn} gems`:''} <span class="pay">${COIN}about ${fmt(o.est)}</span></div>
-      <div class="est" style="margin-top:6px">Cares most about <b>${STN[o.pref][0].toLowerCase()}</b>. The final price depends on the stats of the finished item.</div>
+      <div class="est" style="margin-top:6px">Cares most about <b>${STN[o.pref][0].toLowerCase()}</b>${o.carve?` and wants a <b>${CV[o.carve].n.toLowerCase()} carving</b>`:''}. The final price depends on the finished item.</div>
       ${statBars(matStats(o.mat,S.barQ[o.mat]||0))}</div>
     <div class="nact">${acts}</div>
   </div>`;
@@ -1247,7 +1579,7 @@ function renderMine(){
 let uSig='';
 function renderUps(force){
   const g=emberGain(),ready=S.earned>=REB;
-  const sig=[S.embers,S.rebirths,fmt(S.earned),g,S.unlocked,S.level,S.oven,S.pickT,...[PICKS[S.pickT+1],OVENS[S.oven+1]].map(t=>t?S.gold>=t.cost:0),...UPS.map(u=>{const l=lvl(u),mx=u.max&&u.max(l);return l+(mx?'m':S.gold>=Math.round(u.c(l))?'y':'n')})].join(',');
+  const sig=[S.embers,S.rebirths,fmt(S.earned),g,S.unlocked,S.level,S.oven,S.pickT,S.hammerT,...[PICKS[S.pickT+1],OVENS[S.oven+1],HAMMERS[S.hammerT+1]].map(t=>t?S.gold>=t.cost:0),...UPS.map(u=>{const l=lvl(u),mx=u.max&&u.max(l);return l+(mx?'m':S.gold>=Math.round(u.c(l))?'y':'n')})].join(',');
   if(sig===uSig&&!force)return;uSig=sig;
   $('legacy').innerHTML=`<svg class="em" viewBox="0 0 24 24"><path d="M12 1Q20 9 18 16Q16 22 12 22Q8 22 6 16Q4 10 10 6Q10 11 13 12Q15 7 12 1Z" fill="url(#gFire)"/></svg>
     <h3>Legacy</h3>
@@ -1257,13 +1589,13 @@ function renderUps(force){
     <button class="btn" id="reb" data-act="rebirth" ${ready?'':'disabled'}>${ready?`Rebirth for +${g} embers`:'Not ready yet'}</button>`;
   let afford=0;
   const tierCard=(kind,t,i)=>{
-    const cur=kind==='pick'?S.pickT:S.oven,owned=i<=cur,isCur=i===cur,next=i===cur+1,gated=S.level<t.lv;
+    const cur=kind==='pick'?S.pickT:kind==='hammer'?S.hammerT:S.oven,owned=i<=cur,isCur=i===cur,next=i===cur+1,gated=S.level<t.lv;
     if(next&&!gated&&S.gold>=t.cost)afford++;
-    const icon=kind==='pick'?`<svg viewBox="0 0 120 120"><rect x="42" y="54" width="72" height="12" rx="5" fill="url(#gWoodH)" stroke="#24140a" stroke-width="1.5"/><path d="M64 4Q4 60 64 116Q36 60 64 4Z" fill="${t.c}" stroke="#0c0e10" stroke-width="2.2"/><path d="M64 4Q4 60 64 116Q36 60 64 4Z" fill="url(#gSheen)"/><rect x="29" y="47" width="24" height="26" rx="4" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="2"/></svg>`
+    const icon=kind==='hammer'?`<svg viewBox="0 0 100 100"><rect x="26" y="45" width="72" height="10" rx="4" fill="url(#gWood)" stroke="#2a180c"/><rect x="4" y="28" width="30" height="44" rx="5" fill="${t.c}" stroke="#0c0e10" stroke-width="2"/><rect x="4" y="28" width="30" height="44" rx="5" fill="url(#gSheen)"/></svg>`:kind==='pick'?`<svg viewBox="0 0 120 120"><rect x="42" y="54" width="72" height="12" rx="5" fill="url(#gWoodH)" stroke="#24140a" stroke-width="1.5"/><path d="M64 4Q4 60 64 116Q36 60 64 4Z" fill="${t.c}" stroke="#0c0e10" stroke-width="2.2"/><path d="M64 4Q4 60 64 116Q36 60 64 4Z" fill="url(#gSheen)"/><rect x="29" y="47" width="24" height="26" rx="4" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="2"/></svg>`
       :`<svg viewBox="0 0 48 48"><rect x="10" y="2" width="8" height="16" fill="${t.p[2]}"/><path d="M5 46V20Q5 10 24 10Q43 10 43 20V46Z" fill="${t.p[0]}" stroke="#1d1410" stroke-width="1.5"/><path d="M5 26H43M5 36H43M16 18V26M32 18V26M24 26V36" stroke="${t.p[1]}" stroke-width="1.5"/><path d="M14 46V36Q14 28 24 28Q34 28 34 36V46Z" fill="#1a0a05"/><path d="M17 46Q19 36 24 32Q29 38 31 46Z" fill="url(#gFire)"/>${Array.from({length:t.slots},(_,k)=>`<circle cx="${24-(t.slots-1)*4+k*8}" cy="6" r="2.6" fill="#ffb054"/>`).join('')}</svg>`;
-    const perks=kind==='pick'?[`${t.dmg} damage`,t.crit?`${t.crit*100}% critical hits`:'',t.luck?`+${Math.round(t.luck*100)}% rare finds`:'']
+    const perks=kind==='hammer'?[t.zone?`+${Math.round(t.zone*100)}% sweet spot`:'Standard sweet spot',t.q?`+${t.q} to all stats`:'',t.crit?`${Math.round(t.crit*100)}% masterstrikes`:'']:kind==='pick'?[`${t.dmg} damage`,t.crit?`${t.crit*100}% critical hits`:'',t.luck?`+${Math.round(t.luck*100)}% rare finds`:'']
       :[`${t.slots} batch${t.slots>1?'es':''} at once`,`×${t.spd} speed`,t.q?`+${t.q} to all stats`:'',t.dbl?`${Math.round(t.dbl*100)}% bonus bars`:''];
-    const btn=isCur?`<button class="btn alt" disabled>${kind==='pick'?'Equipped':'In use'}</button>`:owned?`<button class="btn alt" disabled>Owned</button>`
+    const btn=isCur?`<button class="btn alt" disabled>${kind==='oven'?'In use':'Equipped'}</button>`:owned?`<button class="btn alt" disabled>Owned</button>`
       :gated?`<button class="btn alt" disabled>Smith level ${t.lv}</button>`:next?`<button class="btn" data-act="buyTier" data-kind="${kind}" data-i="${i}" ${S.gold<t.cost?'disabled':''}>${COIN}${fmt(t.cost)}</button>`:`<button class="btn alt" disabled>Buy the one before</button>`;
     return `<div class="tier${isCur?' cur':''}${gated&&!owned?' gate':''}"><div class="ti">${icon}</div><b>${t.n}</b><div class="perks">${perks.filter(Boolean).map(x=>`<span class="perk">${x}</span>`).join('')}</div>${btn}</div>`;
   };
@@ -1278,16 +1610,12 @@ function renderUps(force){
     +`<div class="tiers">${PICKS.map((t,i)=>tierCard('pick',t,i)).join('')}</div>`+grp('mine')
     +cat(`<svg viewBox="0 0 48 48">${UPIC.furnace}</svg>`,'Smelting','Bigger ovens smelt several ores at the same time, faster and with bonus bars.')
     +`<div class="tiers">${OVENS.map((t,i)=>tierCard('oven',t,i)).join('')}</div>`
-    +cat(`<svg viewBox="0 0 48 48">${UPIC.hammer}</svg>`,'Forging','Forge orders faster on your own and with every strike.')+grp('forge')
+    +cat(`<svg viewBox="0 0 48 48">${UPIC.hammer}</svg>`,'Forging','Better hammers give a bigger sweet spot, better stats and masterstrikes.')+`<div class="tiers">${HAMMERS.map((t,i)=>tierCard('hammer',t,i)).join('')}</div>`+grp('forge')
     +cat(`<svg viewBox="0 0 48 48">${UPIC.sign}</svg>`,'Shop','More customers, more room at the counter and more royal visitors.')+grp('shop');
   const dot=$('dotU');dot.hidden=!afford||S.tab==='ups';dot.textContent=afford;
 }
 function updateBars(){
   for(const o of S.orders){const e=$('p'+o.id);if(e){const f=o.pat/o.max;e.style.width=f*100+'%';e.classList.toggle('low',f<.3)}}
-  const c=S.craft;
-  $('fBar').style.width=c?Math.min(100,c.t/c.total*100)+'%':'0';
-  const w=$('work');
-  if(c&&w.firstChild){const h=Math.max(0,1-c.t/c.total);w.style.filter=`drop-shadow(0 0 ${4+14*h}px rgba(255,130,30,${.4+.6*h})) brightness(${1+.7*h}) sepia(${.6*h}) saturate(${1+2*h})`}else w.style.filter='';
   S.jobs.forEach((j,i)=>{if(!j)return;const b=$('jb'+i),tx=$('jt'+i);if(!b)return;const per=barTime(j.key);b.style.width=Math.min(100,(j.done+j.t/per)/j.n*100)+'%';tx.textContent=`${j.done} of ${j.n} done · ${fmtT(Math.max(0,(j.n-j.done)*per-j.t))} left${j.bonus?` · +${j.bonus} bonus`:''}`});
   const fr=1-S.rockHp/rockMax();$('hpBar').style.width=(100-fr*100)+'%';
   [.15,.45,.7].forEach((th,i)=>{const c=$('crack'+(i+1));if(c)c.setAttribute('opacity',fr>th?1:0)});
@@ -1297,6 +1625,7 @@ function updateBars(){
 function show(tab){
   S.tab=tab;
   $('v-forge').hidden=$('v-forge2').hidden=tab!=='forge';
+  if(tab!=='forge')stopFx();else if(S.proj)setTimeout(()=>enterStage(S.proj.stage,true),30);
   for(const t of['counter','smelt','mine','ups'])$('v-'+t).hidden=t!==tab;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab));
   if(tab==='ups')$('dotU').hidden=true;
@@ -1308,6 +1637,7 @@ function flush(){
   if(dirty.orders)renderOrders();
   if(dirty.counter&&!visiting)renderCounter();
   if(dirty.forge)renderForge();
+  if(dirty.rack&&!S.proj)renderRack();
   if(dirty.book)renderBook();
   if(dirty.smelt&&S.tab==='smelt')renderSmelt(),dirty.smelt=0;
   if(dirty.veins)renderVeins();else if(dirty.mine&&S.tab==='mine')renderMine(),dirty.mine=0;
@@ -1321,7 +1651,7 @@ let lastT=performance.now(),upsTimer=0;
 function tick(){
   const now=performance.now(),dt=Math.min(1,(now-lastT)/1000);lastT=now;
   if(S.orders.length<cap()){S.next-=dt;if(S.next<=0){spawn();S.next=iv(S.lv.sign)}}else S.next=Math.max(S.next,iv(S.lv.sign)*.5);
-  if(S.craft){S.craft.t+=dt*forgeRate();if(S.craft.t>=S.craft.total)finish()}
+  if((S.mkT=(S.mkT||0)+dt)>90){S.mkT=0;for(const it of ITEMS)S.market[it.id]=Math.max(.55,Math.min(1.05,marketMult(it.id)+(Math.random()-.45)*.08));mark('rack')}
   jobsStep(dt);
   if(S.lv.miners){const got=hit(S.lv.miners*spd()*dt);if(got.length&&S.tab==='mine'&&!document.hidden)shatter(got)}
   if((upsTimer+=dt)>1){upsTimer=0;mark('ups')}
@@ -1332,13 +1662,12 @@ function save(){S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S)
 
 // ================= events =================
 const xy=(e,box)=>{const r=box.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-let lastStrike=0;
-$('forge').addEventListener('pointerdown',()=>{
-  const now=performance.now();if(now-lastStrike<200)return;lastStrike=now;
-  if(!S.craft){toast(S.orders.length?'Pick an order below to start forging':'Wait for a customer to walk in');return}
-  S.craft.t+=tapPow(S.lv.hammer);sfx.clang();strike();
-  if(S.craft.t>=S.craft.total)finish();
-  flush();updateBars();
+$('forge').addEventListener('pointerdown',e=>{
+  const P=S.proj;if(!P)return;
+  const st=STAGES[P.stage][0];
+  if(st==='heat'||st==='pour'){holding=true;holdT=performance.now();e.preventDefault()}
+  if(st==='hammer')hammerHit();
+  if(st==='quench')quench();
 });
 $('smelter').addEventListener('pointerdown',e=>{
   const box=$('smelter'),[x,y]=xy(e,box);
@@ -1368,11 +1697,24 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act],[data-tab]');if(!b||b.disabled)return;
   if(b.dataset.tab){sfx.click();show(b.dataset.tab);mark(...ALL);flush();return}
   const a=b.dataset.act;
-  if(a==='craft')startCraft(+b.dataset.id);
+  if(a==='strikeBtn'){hammerHit();return}
+  if(a==='quenchBtn'){quench();return}
   if(a==='note')openNote(+b.dataset.id);
   if(a==='accept'){acceptOrder(+b.dataset.id);openNote(+b.dataset.id)}
   if(a==='deny'){closeMenu();denyOrder(+b.dataset.id)}
-  if(a==='craftGo'){closeMenu();startCraft(+b.dataset.id);show('forge');mark(...ALL)}
+  if(a==='make'){if(noteOpen)closeMenu();startProj(+b.dataset.id);return}
+  if(a==='deliver'){if(noteOpen)closeMenu();deliver(+b.dataset.id,+b.dataset.g)}
+  if(a==='sell')sellGood(+b.dataset.id);
+  if(a==='freeCraft'){openFree();return}
+  if(a==='fItem'&&free){free.item=b.dataset.id;fixFree();renderFree();return}
+  if(a==='fMat'&&free){free.mat=b.dataset.id;renderFree();return}
+  if(a==='fStart'&&free){const f=free;closeMenu();startProj(null,f.item,f.mat);return}
+  if(a==='fit'){pickFit(b.dataset.id);return}
+  if(a==='carve'){pickCarve(b.dataset.id);return}
+  if(a==='keep'){finishProj('keep');return}
+  if(a==='sellNow'){finishProj('sell');return}
+  if(a==='deliverNow'){finishProj('deliver');return}
+  if(a==='abandon'){if(b.dataset.armed){abandonProj();return}b.dataset.armed=1;b.textContent='Tap again: materials are lost';return}
   if(a==='goMine'){show('mine');mark('veins')}
   if(a==='tab'){show(b.dataset.go);mark(...ALL)}
   if(a==='sellStone'&&S.mat.stone){const g=Math.round(S.mat.stone*gm());S.gold+=g;S.earned+=g;S.mat.stone=0;sfx.coin();coinFly(b,4);mark('hud','mine','ups')}
@@ -1431,6 +1773,9 @@ function start(d){
   if(!(S.rockHp>0)||S.rockHp>rockMax())S.rockHp=rockMax();
   if(!O[S.smelt.ore])S.smelt.ore='copper';
   if(S.tab==='shop')S.tab='forge';
+  if(s&&s.craft){const o=S.orders.find(x=>x.id===s.craft.id);if(o)S.bars[o.mat]=(S.bars[o.mat]||0)+I[o.item].bars;delete S.craft}
+  S.goods=S.goods||[];S.market=S.market||{};S.hammerT=S.hammerT||0;S.gid=S.gid||1;
+  for(const o of S.orders){if(!o.base)o.base=o.est||10}
   for(const o of S.orders){if(o.seen===undefined)o.seen=true;if(!o.msg)o.msg=makeMsg(o);if(o.r===undefined)o.r=(Math.random()-.5)*10}
   if(!s)S.tab='counter';
   if(s&&!s.earned)S.earned=S.gold;
