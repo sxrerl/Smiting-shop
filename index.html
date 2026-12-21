@@ -177,6 +177,24 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 .sr em.up{color:#9be07a}.sr em.dn{color:#ff8a7a}
 #fctrl .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px}
 #fctrl .btn svg{width:18px;height:18px}
+.anvv{background:radial-gradient(ellipse 80% 60% at 50% 30%,#3a2618,#100a06 80%)}
+.anvtop{position:absolute;left:-6%;right:-6%;bottom:0;height:44%;background:linear-gradient(#c9d1d9,#8d969f 8%,#4d545b 40%,#23272b);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);box-shadow:0 -4px 20px #000}
+.anvtop::before{content:"";position:absolute;left:4%;right:4%;top:0;height:6px;background:#eef3f8;opacity:.6}
+.bigitem{position:absolute;left:50%;top:50%;width:min(82%,380px);transform:translate(-50%,-50%) rotate(-90deg) scaleX(var(--th,1.3));transition:transform .25s,filter .4s}
+.bigitem svg{width:100%;display:block}
+.spot{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:0;padding:0;z-index:4;background:conic-gradient(var(--sc) calc(var(--p)*1%),#0006 0);box-shadow:0 0 14px var(--sc);display:grid;place-items:center}
+.spot::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#1a100acc}
+.spot b{position:relative;font-size:13px;line-height:1.05;color:#fff;text-align:center}
+.spot b small{display:block;font-size:11px;color:#ffd9a8}
+.bighammer{position:absolute;width:38%;max-width:200px;right:-2%;top:-4%;transform-origin:92% 50%;transform:rotate(50deg);z-index:5;pointer-events:none;filter:drop-shadow(0 8px 8px #000a);transition:left .12s,top .12s}
+.mtr{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;font-weight:800;margin-bottom:6px}
+.mtr .tb{position:relative;height:12px;border-radius:7px;background:#0008;overflow:hidden;border:1px solid #6b5038}
+.mtr .tb i{position:absolute;left:0;top:0;bottom:0;border-radius:7px}
+.mtr .tb s{position:absolute;top:-2px;bottom:-2px;left:calc(90%/1.25);width:calc(20%/1.25);background:#7bd65a44;border-left:2px solid #7bd65a;border-right:2px solid #7bd65a;text-decoration:none}
+.mtr span:last-child{text-align:right}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
+.chs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chs .opt small{font-weight:600}
 .log{font-size:13px;color:var(--mut);margin-top:10px;line-height:1.5}
 .wide{width:100%;margin:4px 0 6px}
 .goods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -751,7 +769,8 @@ const FITS={
   weapon:{label:'Handle',o:[['plain','Oak handle',{},{}],['leather','Leather wrap',{gold:5},{D:2,C:1}],['stone','Stone pommel',{stone:1},{D:3,C:-1}],['silver','Silver inlay',{silver:1},{C:4,A:2}],['gem','Gem pommel',{gem:1},{A:7,C:4}]]},
   armor:{label:'Lining',o:[['plain','Linen padding',{},{}],['leather','Leather straps',{gold:5},{D:2,C:1}],['stone','Stone rivets',{stone:1},{D:3,C:-1}],['silver','Silver trim',{silver:1},{C:4,A:2}],['gem','Gem stud',{gem:1},{A:7,C:4}]]},
   jewel:{label:'Setting',o:[['plain','Plain band',{},{}],['leather','Polished finish',{gold:5},{C:3}],['stone','Stone backing',{stone:1},{D:3,C:-1}],['silver','Silver filigree',{silver:1},{C:4,A:2}],['gem','Extra gem',{gem:1},{A:7,C:4}]]}};
-const STAGES=[['heat','Heat'],['pour','Pour'],['hammer','Hammer'],['quench','Quench'],['fit','Assemble'],['carve','Carve'],['done','Done']];
+const STAGES=[['prep','Prepare'],['heat','Heat & pour'],['shape','Hammer'],['finish','Finish'],['done','Done']];
+const REGS={weapon:['Tip','Edge','Base'],armor:['Crown','Body','Rim'],jewel:['Band','Setting','Polish']};
 const RACK=12;
 const xpNeed=l=>Math.round(20*1.35**(l-1));
 const oven=()=>OVENS[S.oven]||OVENS[0];
@@ -1169,7 +1188,7 @@ function startProj(oid,item,mat){
   const it=I[item];if(!it||(S.bars[mat]||0)<it.bars||gemTotal()<(it.gems||0)){toast('Not enough bars for that');return}
   S.bars[mat]-=it.bars;useGems(it.gems||0);
   const st=matStats(mat,(S.barQ[mat]||0)+hammer().q);
-  S.proj={oid:o?o.id:null,item,mat,stage:0,st,base:{...st},log:[],fit:'',carve:'',req:o&&o.carve||''};
+  S.proj={v:2,oid:o?o.id:null,item,mat,stage:0,st,base:{...st},log:[],fit:'plain',carve:o&&o.carve&&S.level>=CV[o.carve].lv?o.carve:'',req:o&&o.carve||''};
   sfx.whoosh();show('forge');mark(...ALL);flush();save();
 }
 function abandonProj(){S.proj=null;stopFx();toast('Project abandoned');mark(...ALL);flush();save()}
@@ -1183,88 +1202,68 @@ const liveStats=()=>{const P=S.proj;return `<div class="statl" id="pst">${['D','
 function ctrl(title,inst,body){
   const P=S.proj;
   $('fctrl').innerHTML=`<div class="steps">${STAGES.map((x,i)=>`<span class="${i===P.stage?'on':i<P.stage?'ok':''}">${x[1]}</span>`).join('')}</div>
-    <div class="fhead"><h3>${title}</h3>${P.stage<6?'<button data-act="abandon">Abandon</button>':''}</div>
+    <div class="fhead"><h3>${title}</h3>${P.stage<4?'<button data-act="abandon">Abandon</button>':''}</div>
     ${body}<p class="inst">${inst}</p>${liveStats()}<div class="log">${P.log.slice(-4).join(' · ')}</div>`;
 }
-function next(){const P=S.proj;if(!P)return;P.stage++;save();setTimeout(()=>enterStage(P.stage),RM?0:650)}
+function next(){const P=S.proj;if(!P)return;P.stage++;save();setTimeout(()=>enterStage(P.stage),RM?0:450)}
 function resT(t,c){const e=$('rt');if(e){e.textContent=t;e.style.color=c||'#ffd9a8';if(!RM)e.animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:250})}}
 function enterStage(i,resume){
   const P=S.proj;if(!P||S.tab!=='forge')return;stopFx();stT=performance.now();
-  const it=I[P.item],mc=matColor(P.mat),name=`${matName(P.mat)} ${it.n}`,st=STAGES[i][0];
+  if(P.v!==2){Object.assign(P,{v:2,stage:0,st:{...P.base},log:[],fit:'',carve:''});i=0}
+  const it=I[P.item],mc=matColor(P.mat),name=`${matName(P.mat)} ${it.n}`,st=STAGES[i][0],K=FITS[kindOf(P.item)];
   $('fLabel').innerHTML=`${name}<small>${P.oid!=null?'for '+(S.orders.find(o=>o.id===P.oid)||{name:'a customer'}).name:'for the market'}</small>`;
   $('fHint').textContent='';
-  const fv=$('fview');fv.hidden=st==='hammer';
+  const fv=$('fview');fv.hidden=false;
+  if(st==='prep'){
+    fv.innerHTML=`<div class="fv benchv"><div class="bitem">${itemSVG(P.item,mc)}</div></div>`;
+    P.fit=P.fit||'plain';P.carve=P.carve||'';
+    const fits=K.o.map(([id,n,cost,fx])=>`<button class="opt" data-act="pfit" data-id="${id}" aria-pressed="${P.fit===id}" ${canPay(cost)||P.fit===id?'':'disabled'}>${n} <small>${costTxt(cost)}${Object.keys(fx).length?' · '+Object.entries(fx).map(([k,v])=>`${v>0?'+':''}${v} ${STN[k][0].slice(0,3).toLowerCase()}`).join(' '):''}</small></button>`).join('');
+    const cv=`<button class="opt" data-act="pcarve" data-id="" aria-pressed="${!P.carve}">None</button>`+CARVES.filter(c=>S.level>=c.lv).map(c=>`<button class="opt" data-act="pcarve" data-id="${c.id}" aria-pressed="${P.carve===c.id}">${c.n} <small>${P.req===c.id?'requested':'+'+Math.round(c.v*100)+'% value'}</small></button>`).join('');
+    ctrl('Prepare',`Pick the ${K.label.toLowerCase()} and a carving, then start. Better hammers make carvings succeed more often.${P.req?` The customer wants <b>${CV[P.req].n.toLowerCase()}</b>.`:''}`,
+      `<div class="lbl">${K.label}</div><div class="chs">${fits}</div><div class="lbl">Carving</div><div class="chs">${cv}</div><button class="btn big" data-act="pstart">Start forging</button>`);
+  }
   if(st==='heat'){
-    const zc=R(52,72)+matTier(P.mat)*3,zw=14+2*S.lv.bellows;let T=20,inz=0,over=0;
     fv.innerHTML=`<div class="fv heatv"><div class="fire"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path class="fl" d="M0 60Q10 30 25 20Q22 40 40 8Q50 36 62 22Q80 40 100 60Z" fill="url(#gFire)"/><path class="fl b" d="M10 60Q22 40 34 34Q36 46 50 26Q60 46 72 38Q86 50 90 60Z" fill="#ffd27a"/><path class="fl c" d="M24 60Q34 50 44 46Q48 54 58 48Q66 56 70 60Z" fill="#fff3c0"/></svg></div>
-      <div class="tongs" id="tg">${Array.from({length:Math.min(4,it.bars)},()=>ingotK(P.mat)).join('')}</div>
-      <div class="therm"><div class="tz" style="bottom:${zc-zw/2}%;height:${zw}%"></div><i id="tf" style="height:20%"></i></div></div>`;
-    ctrl('Heat the metal','Hold the bellows to raise the heat. Keep it inside the green band until the bar is full. Too hot ruins the clarity.',
-      `<div class="fprog"><i id="hp"></i></div><div class="res-t" id="rt"></div><button class="btn hold" data-hold="1">Hold to pump the bellows</button>`);
+      <div class="tongs" id="tg">${Array.from({length:Math.min(4,it.bars)},()=>ingotK(P.mat)).join('')}</div><div class="therm"><i id="tf" style="height:15%"></i></div></div>`;
+    ctrl('Heat & pour','The bars melt down and get poured into the mold.','<div class="res-t" id="rt">Heating…</div>');
+    let t=0,phase=0;noise(1.4,'lowpass',500,.15);
     runFx(dt=>{
-      T+=held()?(26+5*S.lv.bellows)*dt:-15*dt;T=Math.max(10,Math.min(100,T));
-      const inZ=Math.abs(T-zc)<=zw/2;if(inZ)inz+=dt;if(T>zc+zw/2+6)over+=dt;
-      $('tf').style.height=T+'%';const tg=$('tg');tg.style.setProperty('--g',heatCol(T/100));tg.querySelectorAll('path:first-child').forEach(p=>p.setAttribute('fill',heatCol(T/100)));
-      $('hp').style.width=Math.min(100,inz/2.5*100)+'%';
-      if(held()&&Math.random()<.2)noise(.08,'lowpass',400,.06);
-      if(inz>=2.5){const sc=Math.max(0,1-over/2.5);delta({C:4*sc-2+R(-2,2),D:over>1?-R(1,4):R(0,2)},over>1?'Overheated':'Even heat');resT(over>1?'A bit too hot…':'Perfect heat!',over>1?'#ff8a7a':'#9be07a');sfx.unlock();next();return false}
+      t+=dt;
+      if(phase===0){const T=Math.min(1,t/1.6);$('tf').style.height=(15+80*T)+'%';const tg=$('tg');tg.style.setProperty('--g',heatCol(T));tg.querySelectorAll('path:first-child').forEach(p=>p.setAttribute('fill',heatCol(T)));
+        if(t>=1.7){phase=1;t=0;fv.innerHTML=`<div class="fv pourv" style="--m:${mc}"><div class="cruc tilt"><svg viewBox="0 0 100 70"><path d="M8 6H92L82 62H18Z" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="3"/><ellipse cx="50" cy="8" rx="42" ry="7" fill="${mc}"/><ellipse cx="50" cy="8" rx="42" ry="7" fill="#ff9a3a" opacity=".5"/></svg></div><div class="pstream" style="height:52%"></div><div class="mold"><i id="mf"></i></div></div>`;resT('Pouring…');noise(1.3,'bandpass',600,.1)}}
+      else{$('mf').style.height=Math.min(100,t/1.3*100)+'%';
+        if(t>=1.4){const g=(oven().q+hammer().q)/10;delta({C:R(-2,2.5)+g,D:R(-2,2.5)+g},'Melted and poured');next();return false}}
     });
   }
-  if(st==='pour'){
-    const L=R(68,86);let F=0,poured=false,rate=R(18,26);
-    fv.innerHTML=`<div class="fv pourv" style="--m:${mc}"><div class="cruc" id="cr"><svg viewBox="0 0 100 70"><path d="M8 6H92L82 62H18Z" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="3"/><ellipse cx="50" cy="8" rx="42" ry="7" fill="${mc}"/><ellipse cx="50" cy="8" rx="42" ry="7" fill="#ff9a3a" opacity=".5"/><path d="M90 6L100 12L96 16L86 12Z" fill="#3d434a"/></svg></div><div class="pstream" id="ps"></div>
-      <div class="mold"><i id="mf"></i><span class="line" style="bottom:${L}%"></span></div></div>`;
-    ctrl('Pour into the mold','Hold to pour the molten metal. Let go right at the green line. Too little leaves gaps, too much spills.',
-      `<div class="res-t" id="rt"></div><button class="btn hold" data-hold="1">Hold to pour</button>`);
-    runFx(dt=>{
-      const cr=$('cr'),ps=$('ps'),hd=held();cr.classList.toggle('tilt',hd);
-      if(hd){poured=true;F+=rate*(.7+.6*Math.random())*dt;ps.style.height='52%';if(Math.random()<.15)noise(.1,'bandpass',600,.05)}else ps.style.height='0';
-      $('mf').style.height=Math.min(100,F)+'%';
-      if(poured&&!hd||F>=100){
-        const err=F-L,sc=Math.max(0,1-Math.abs(err)/14);
-        delta({D:5*sc-2+R(-1.5,1.5)-(err<-8?3:0),C:err>8?-3:R(-1,2)},Math.abs(err)<3?'Clean pour':err>0?'Spilled a little':'Underfilled');
-        resT(Math.abs(err)<3?'Perfect pour!':err>0?'Spilled over the line':'Not quite full',Math.abs(err)<3?'#9be07a':'#ffb054');
-        ps.style.height='0';cr.classList.remove('tilt');next();return false}
-    });
+  if(st==='shape'){
+    if(!P.reg){P.reg=[0,0,0];P.heat=100;P.reh=0;P.over=0;P.hits=0}
+    const L=REGS[kindOf(P.item)],pos=[[24,50],[50,50],[76,50]];
+    fv.innerHTML=`<div class="fv anvv"><div class="anvtop"></div><div class="bigitem" id="bi">${itemSVG(P.item,mc)}</div>
+      ${pos.map(([x,y],k)=>`<button class="spot" id="sp${k}" data-act="hit" data-id="${k}" style="left:${x}%;top:${y}%"><b>${L[k]}<small id="spv${k}"></small></b></button>`).join('')}
+      <svg class="bighammer" id="bh" viewBox="0 0 100 100" aria-hidden="true"><rect x="26" y="45" width="72" height="10" rx="4" fill="url(#gWood)" stroke="#2a180c" stroke-width="1.5"/><rect x="4" y="28" width="30" height="44" rx="5" fill="${hammer().c}" stroke="#0c0e10" stroke-width="2"/><rect x="4" y="28" width="30" height="44" rx="5" fill="url(#gSheen)"/></svg></div>`;
+    ctrl('Hammer it into shape','Tap a spot on the piece to strike it. Bring every part close to 100%, but going past it overworks the metal. Each strike cools the metal, and when it is cold you have to reheat it.',
+      `${L.map((l,k)=>`<div class="mtr"><span>${l}</span><span class="tb"><i id="rb${k}"></i><s></s></span><span id="rv${k}"></span></div>`).join('')}
+       <div class="mtr"><span>Heat</span><span class="tb"><i id="hb" style="background:linear-gradient(90deg,#c2410c,#ffb347)"></i></span><span id="hv"></span></div>
+       <div class="res-t" id="rt"></div>
+       <div class="fbtns"><button class="btn alt" data-act="reheat">Reheat${P.reh>=freeReheats()?' · -1 clarity':''}</button><button class="btn" data-act="shapeDone" id="sdone">Finish shaping</button></div>`);
+    shapeUI();
   }
-  if(st==='hammer'){
-    const n=Math.min(8,3+it.bars);P.hits=resume?P.hits||0:0;
-    $('work').innerHTML=itemSVG(P.item,mc);
-    $('fHint').textContent='Tap to strike!';
-    ctrl('Hammer it into shape',`Tap when the white marker is inside the green zone. The middle is a perfect strike. ${n} strikes.`,
-      `<div class="tbar"><div class="tz" id="hz"><b></b></div><i id="hm"></i></div><div class="res-t" id="rt">Strike 1 of ${n}</div><button class="btn hold" data-act="strikeBtn">Strike!</button>`);
-    P.hn=n;newZone();let x=0,dir=1;
-    runFx(dt=>{
-      const sp=.55+P.hits*.07;x+=dir*sp*dt;if(x>1){x=1;dir=-1}if(x<0){x=0;dir=1}P.hx=x;
-      const m=$('hm');if(m)m.style.left=x*100+'%';
-      const k=P.hits/n,w=$('work');w.style.transform=`translateX(-50%) rotate(-8deg) scale(${.55+.45*k},${1.25-.25*k})`;w.style.filter=`drop-shadow(0 0 ${16-10*k}px rgba(255,130,30,.9)) brightness(${1.7-.6*k}) sepia(${.7-.5*k}) saturate(${2.5-1.3*k})`;
-    });
-  }
-  if(st==='quench'){
-    let H=1;const c=R(.32,.5),rate=R(.2,.3);P.qd=false;
+  if(st==='finish'){
     fv.innerHTML=`<div class="fv quenchv"><div class="qitem" id="qi">${itemSVG(P.item,mc)}</div><div class="barrel"></div></div>`;
-    ctrl('Quench it','The metal cools down. Plunge it into the water when its glow matches the green window. Too early makes it brittle.',
-      `<div class="cbar"><div class="tz" style="left:${(1-c)*100-8}%;width:16%"></div><i id="cm"></i></div><div class="res-t" id="rt"></div><button class="btn hold" data-act="quenchBtn">Quench!</button>`);
-    P.qc=c;
-    runFx(dt=>{
-      if(P.qd)return false;H-=rate*dt;P.qh=H;
-      $('cm').style.left=Math.min(100,(1-H)*100)+'%';const q=$('qi');q.style.filter=`drop-shadow(0 0 ${20*H}px ${heatCol(H)}) brightness(${1+H*.8}) sepia(${H*.8}) saturate(${1+2*H})`;
-      if(H<=0){P.qd=true;delta({D:-2+R(-1,1)},'Air-cooled');resT('Cooled in the air','#ffb054');next();return false}
-    });
-  }
-  if(st==='fit'){
-    const K=FITS[kindOf(P.item)];
-    fv.innerHTML=`<div class="fv benchv"><div class="bitem">${itemSVG(P.item,mc)}</div><svg class="trail" id="tr"></svg></div>`;
-    ctrl(`Add the ${K.label.toLowerCase()}`,`Choose a ${K.label.toLowerCase()}, then tap the rivets as they appear to fit it on.`,
-      `<div class="opts">${K.o.map(([id,n,cost,fx])=>{const ok=canPay(cost);return `<button class="optc" data-act="fit" data-id="${id}" ${ok?'':'disabled'}><b>${n}</b><small>${costTxt(cost)}</small><span class="perks">${Object.entries(fx).map(([k,v])=>`<span class="perk">${v>0?'+':''}${v} ${STN[k][0].toLowerCase()}</span>`).join('')||'<span class="perk">no change</span>'}</span></button>`}).join('')}</div><div class="res-t" id="rt"></div>`);
-  }
-  if(st==='carve'){
-    fv.innerHTML=`<div class="fv benchv"><div class="bitem">${itemSVG(P.item,mc)}</div><svg class="trail" id="tr" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>`;
-    ctrl('Carve a pattern',`Pick a pattern and tap each glowing point before its ring closes.${P.req?` The customer asked for <b>${CV[P.req].n.toLowerCase()}</b>.`:''}`,
-      `<div class="opts"><button class="optc" data-act="carve" data-id=""><b>No carving</b><small>Skip this step</small></button>${CARVES.map(c=>`<button class="optc${P.req===c.id?' req':''}" data-act="carve" data-id="${c.id}" ${S.level<c.lv?'disabled':''}><b>${c.n}</b><small>${S.level<c.lv?'Smith level '+c.lv:P.req===c.id?'Requested by the customer':`+${Math.round(c.v*100)}% market value`}</small></button>`).join('')}</div><div class="res-t" id="rt"></div>`);
+    ctrl('Finishing','Quenching, fitting the '+K.label.toLowerCase()+(P.carve?' and carving the '+CV[P.carve].n.toLowerCase():'')+'…','<div class="res-t" id="rt">Quenching…</div>');
+    const q=$('qi');q.style.filter='drop-shadow(0 0 16px #ff8a2a) brightness(1.5) sepia(.6) saturate(2)';
+    setTimeout(()=>{if(!S.proj)return;noise(.9,'highpass',2500,.2,0,800);if(!RM){q.animate([{transform:'translateX(-50%) rotate(90deg)'},{transform:'translateX(-50%) translateY(150%) rotate(90deg)'}],{duration:400,fill:'forwards'});for(let k=0;k<10;k++){const st=document.createElement('i');st.className='steam';st.style.left=(40+Math.random()*20)+'%';st.style.top='55%';fv.appendChild(st);st.animate([{transform:'translateY(0) scale(.5)',opacity:.9},{transform:`translate(${(Math.random()-.5)*80}px,-160px) scale(2.5)`,opacity:0}],{duration:1300,delay:k*60,easing:'ease-out'}).onfinish=()=>st.remove()}}
+      const qr=R(-2,3)+(S.lv.bellows>=3?1:0);delta({D:qr},qr>1?'Good quench':qr<0?'Rough quench':'Quenched');},600);
+    setTimeout(()=>{if(!S.proj)return;fv.innerHTML=`<div class="fv benchv"><div class="bitem">${itemSVG(P.item,mc)}</div><svg class="trail" id="tr" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>`;
+      const f=K.o.find(x=>x[0]===P.fit)||K.o[0];delta({...f[3]},f[1]);resT(`Fitting the ${K.label.toLowerCase()}…`);osc(900,.06,'square',.03);osc(900,.06,'square',.03,.2);osc(900,.06,'square',.03,.4)},1800);
+    setTimeout(()=>{if(!S.proj)return;
+      if(P.carve){const c=CV[P.carve],ok=Math.random()<Math.min(.95,.6+hammer().zone*.5+S.level*.01),sc=ok?R(.7,1):R(.1,.4);
+        $('tr').innerHTML=`<polyline points="${c.pts.slice(0,ok?c.pts.length:3).map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ffe7b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 2px #ff9a3a)"/>`;
+        if(!ok)P.carve='';delta({A:6*sc*c.a+R(-1,1),C:3*sc-1},ok?`${c.n} carving`:'The carving slipped');resT(ok?'Carved!':'The carving slipped…',ok?'#9be07a':'#ff8a7a')}
+      next()},3000);
   }
   if(st==='done'){
-    const base=statPct(P.base,''),now=statPct(P.st,''),r=now/base,gr=r>=1.25?['S','#ffd27a']:r>=1.12?['A','#9be07a']:r>=1?['B','#4aa8ff']:r>=.88?['C','#d6c7b4']:['D','#ff8a7a'];
+    const base=statPct(P.base,''),now=statPct(P.st,''),r=now/base,gr=r>=1.2?['S','#ffd27a']:r>=1.08?['A','#9be07a']:r>=.97?['B','#4aa8ff']:r>=.86?['C','#d6c7b4']:['D','#ff8a7a'];
     P.grade=gr[0];
     const g={item:P.item,mat:P.mat,stats:P.st,carve:P.carve,grade:gr[0]},o=P.oid!=null&&S.orders.find(x=>x.id===P.oid);
     fv.innerHTML=`<div class="fv donev"><div class="rays"></div><div class="ditem">${itemSVG(P.item,mc)}</div><div class="grade" style="--g:${gr[1]}">${gr[0]}</div><div class="dname">${name}</div></div>`;
@@ -1275,66 +1274,60 @@ function enterStage(i,resume){
         <button class="btn alt" data-act="keep" ${S.goods.length>=RACK?'disabled':''}>${S.goods.length>=RACK?'The rack is full':'Put it on the rack'}</button></div>`);
   }
 }
-function newZone(){const P=S.proj,w=.16*(1+hammer().zone+.06*S.lv.hammer);P.zw=w;P.zc=R(w/2+.03,1-w/2-.03);const z=$('hz');if(z){z.style.left=(P.zc-w/2)*100+'%';z.style.width=w*100+'%'}}
+const freeReheats=()=>1+Math.floor(S.lv.bellows/3);
+function shapeUI(){
+  const P=S.proj;if(!P||!P.reg)return;
+  P.reg.forEach((p,k)=>{const col=p>110?'#ff6a5a':p>=90?'#7bd65a':'#ffb054',sp=$('sp'+k);if(sp){sp.style.setProperty('--p',Math.min(100,p/1.25));sp.style.setProperty('--sc',col)}
+    const v=$('spv'+k);if(v)v.textContent=Math.round(p)+'%';const rb=$('rb'+k);if(rb){rb.style.width=Math.min(100,p/1.25)+'%';rb.style.background=col}const rv=$('rv'+k);if(rv)rv.textContent=Math.round(p)+'%'});
+  const hb=$('hb');if(hb)hb.style.width=P.heat+'%';const hv=$('hv');if(hv)hv.textContent=P.heat<25?'cold':Math.round(P.heat)+'%';
+  const bi=$('bi');if(bi){const avg=P.reg.reduce((a,b)=>a+Math.min(b,100),0)/300,h=P.heat/100;bi.style.setProperty('--th',(1.35-.35*avg).toFixed(3));bi.style.filter=`drop-shadow(0 0 ${6+14*h}px rgba(255,130,30,${.3+.6*h})) brightness(${1+.6*h}) sepia(${.6*h}) saturate(${1+1.5*h})`}
+  const sd=$('sdone');if(sd)sd.disabled=P.reg.some(p=>p<60);
+}
 let lastHit=0;
-function hammerHit(){
-  const P=S.proj;if(!P||STAGES[P.stage][0]!=='hammer'||P.hits>=P.hn)return;
-  const now=performance.now();if(now-lastHit<200)return;lastHit=now;
-  const d=Math.abs((P.hx||0)-P.zc),w=P.zw;let lbl,col;
-  if(d<=w*.25){const crit=Math.random()<hammer().crit;delta({D:crit?3:1.5,C:crit?2:1+R(-.5,.5)});lbl=crit?'MASTERSTRIKE!':'Perfect!';col=crit?'#ffd27a':'#9be07a';if(crit)pop($('forge'),$('forge').clientWidth*.5,$('forge').clientHeight*.3,'MASTERSTRIKE')}
-  else if(d<=w/2){delta({D:.6+R(0,.6)});lbl='Good';col='#c8f08a'}
-  else{delta({C:-1.5,D:R(-1,0)});lbl='Miss';col='#ff8a7a'}
-  P.hits++;sfx.clang();strike();resT(`${lbl} · strike ${Math.min(P.hits+1,P.hn)} of ${P.hn}`,col);newZone();
-  if(P.hits>=P.hn){P.log.push('Hammered into shape');stopFx();next()}
+function hitSpot(k){
+  const P=S.proj;if(!P||STAGES[P.stage][0]!=='shape')return;
+  const now=performance.now();if(now-lastHit<180)return;lastHit=now;
+  if(P.heat<25){resT('The metal is too cold. Reheat it first.','#ff8a7a');osc(180,.12,'square',.04);return}
+  const hm=hammer(),spread=11*(1-hm.zone*.8),amt=Math.max(4,21+R(-spread,spread))*(P.heat<45?.75:1);
+  const before=P.reg[k];P.reg[k]+=amt;P.hits++;
+  P.heat=Math.max(0,P.heat-(12-.8*S.lv.hammer)*R(.85,1.15));
+  let msg=`${REGS[kindOf(P.item)][k]} +${Math.round(amt)}%`,col='#ffd9a8';
+  if(before<=110&&P.reg[k]>110){P.over++;msg+=' · overworked!';col='#ff8a7a'}
+  else if(P.reg[k]>=90&&P.reg[k]<=110){msg+=' · just right';col='#9be07a'}
+  if(Math.random()<hm.crit){P.crit=(P.crit||0)+1;msg='MASTERSTRIKE! '+msg;col='#ffd27a'}
+  resT(msg,col);
+  const sp=$('sp'+k),bh=$('bh'),fv=$('fview');
+  if(sp&&bh&&!RM){const r=fv.getBoundingClientRect(),q=sp.getBoundingClientRect(),x=q.left-r.left+q.width/2,y=q.top-r.top+q.height/2;
+    bh.style.left=(x-bh.clientWidth*.12)+'px';bh.style.top=(y-bh.clientHeight*.5)+'px';bh.style.right='auto';
+    bh.getAnimations().forEach(a=>a.cancel());bh.animate([{transform:'rotate(50deg)'},{transform:'rotate(62deg)',offset:.3},{transform:'rotate(0deg)',offset:.55},{transform:'rotate(6deg)',offset:.65},{transform:'rotate(50deg)'}],{duration:260,easing:'ease-in-out'});
+    setTimeout(()=>{sparks(fv,x,y,P.heat>45?12:6);$('flash').animate([{opacity:0},{opacity:.6},{opacity:0}],{duration:220});sp.animate([{transform:'scale(1)'},{transform:'scale(.85)'},{transform:'scale(1)'}],{duration:160})},140)}
+  sfx.clang();shapeUI();save();
 }
-function strike(){
-  const h=$('hammer');
-  if(!RM){h.getAnimations().forEach(a=>a.cancel());h.animate([{transform:'rotate(62deg)',easing:'cubic-bezier(.3,0,.5,1)'},{transform:'rotate(74deg)',offset:.25,easing:'cubic-bezier(.6,0,1,.7)'},{transform:'rotate(-2deg)',offset:.5,easing:'cubic-bezier(.2,.8,.4,1)'},{transform:'rotate(4deg)',offset:.6},{transform:'rotate(62deg)'}],{duration:220})}
-  if(!RM)$('flash').animate([{opacity:0},{opacity:.85,offset:.45},{opacity:0}],{duration:300});
-  setTimeout(()=>{const box=$('forge'),w=$('work').getBoundingClientRect(),r=box.getBoundingClientRect();sparks(box,w.left-r.left+w.width*.6,w.top-r.top+w.height*.5,12)},105);
+function reheat(){
+  const P=S.proj;if(!P||STAGES[P.stage][0]!=='shape')return;
+  if(P.reh>=freeReheats())delta({C:-1},null);
+  P.reh++;P.heat=100;noise(.8,'lowpass',500,.15);sfx.whoosh();resT('Back in the fire… glowing again','#ffb054');
+  const bi=$('bi');if(bi&&!RM)bi.animate([{filter:'brightness(3) sepia(1) saturate(3)'},{filter:'brightness(1.6)'}],{duration:600});
+  shapeUI();enterStageBtns();save();
 }
-function quench(){
-  const P=S.proj;if(!P||STAGES[P.stage][0]!=='quench'||P.qd)return;P.qd=true;stopFx();
-  const H=P.qh,c=P.qc,sc=Math.max(0,1-Math.abs(H-c)/.25);
-  delta({D:6*sc-2+R(-1.5,1.5)-(H>c+.2?3:0),C:H>c+.2?1:0},H>c+.2?'Quenched too hot':Math.abs(H-c)<.06?'Perfect quench':'Quenched');
-  resT(H>c+.2?'Too hot! It got brittle':Math.abs(H-c)<.06?'Perfect quench!':'Decent quench',H>c+.2?'#ff8a7a':'#9be07a');
-  noise(.9,'highpass',2500,.2,0,800);
-  const q=$('qi'),fv=$('fview');if(q&&!RM)q.animate([{transform:'translateX(-50%) rotate(90deg)'},{transform:'translateX(-50%) translateY(150%) rotate(90deg)'}],{duration:400,fill:'forwards'});
-  if(!RM)for(let i=0;i<10;i++){const s=document.createElement('i');s.className='steam';s.style.left=(40+Math.random()*20)+'%';s.style.top='55%';fv.appendChild(s);s.animate([{transform:'translateY(0) scale(.5)',opacity:.9},{transform:`translate(${(Math.random()-.5)*80}px,-160px) scale(2.5)`,opacity:0}],{duration:1200+Math.random()*600,delay:i*60,easing:'ease-out'}).onfinish=()=>s.remove()}
-  next();
+function enterStageBtns(){const b=document.querySelector('[data-act=reheat]');if(b)b.textContent=`Reheat${S.proj.reh>=freeReheats()?' · -1 clarity':''}`}
+function shapeDone(){
+  const P=S.proj;if(!P||STAGES[P.stage][0]!=='shape'||P.reg.some(p=>p<60))return;
+  const sc=P.reg.reduce((a,p)=>a+Math.max(0,1-Math.abs(p-100)/40),0)/3;
+  delta({D:9*sc-3+R(-1.5,1.5)-P.over*2+(P.crit||0)*1.5,C:4*sc-1.5+R(-1,1)+(P.crit||0)},sc>.85?'Shaped beautifully':sc>.6?'Shaped well':'Shaped unevenly');
+  P.reg=null;next();
 }
 const canPay=c=>(!c.gold||S.gold>=c.gold)&&(!c.stone||S.mat.stone>=c.stone)&&(!c.silver||S.ore.silver>=c.silver)&&(!c.gem||gemTotal()>=c.gem);
-const costTxt=c=>c.gold?`${c.gold} gold`:c.stone?`1 stone (you have ${S.mat.stone})`:c.silver?`1 silver ore (you have ${S.ore.silver})`:c.gem?`1 gem (you have ${gemTotal()})`:'Free';
-function pickFit(id){
-  const P=S.proj,K=FITS[kindOf(P.item)],f=K.o.find(x=>x[0]===id);if(!f||!canPay(f[2])||P.fit)return;
-  const c=f[2];if(c.gold)S.gold-=c.gold;if(c.stone)S.mat.stone-=1;if(c.silver)S.ore.silver-=1;if(c.gem)useGems(1);
-  P.fit=id;mark('hud');sfx.click();
-  document.querySelectorAll('[data-act=fit]').forEach(b=>b.disabled=true);
-  const fv=$('fview');let hit=0,i=0;const N=3;
-  const spawnR=()=>{
-    if(i>=N){const sc=hit/N;delta({...f[3],D:(f[3].D||0)+(sc-.5)*2+R(-1,1)},`${f[1]}${hit<N?` (${N-hit} rivet${N-hit>1?'s':''} missed)`:''}`);resT(hit===N?'Fits perfectly!':`${hit} of ${N} rivets set`,hit===N?'#9be07a':'#ffb054');next();return}
-    i++;const d=document.createElement('button');d.className='tapdot';d.setAttribute('aria-label','Rivet');d.style.cssText=`left:${R(30,70)}%;top:${R(30,70)}%;--w:1.3s`;fv.appendChild(d);
-    let done=false;const end=ok=>{if(done)return;done=true;d.remove();if(ok){hit++;osc(900,.06,'square',.03);sparks(fv,parseFloat(d.style.left)/100*fv.clientWidth,parseFloat(d.style.top)/100*fv.clientHeight,5)}setTimeout(spawnR,250)};
-    d.addEventListener('pointerdown',e=>{e.stopPropagation();end(true)});setTimeout(()=>end(false),1300);
-  };
-  setTimeout(spawnR,300);
-}
-function pickCarve(id){
-  const P=S.proj;if(P.carving)return;
-  if(!id){P.log.push('No carving');P.carve='';next();return}
-  const c=CV[id];if(!c||S.level<c.lv)return;P.carving=1;
-  document.querySelectorAll('[data-act=carve]').forEach(b=>b.disabled=true);
-  const fv=$('fview'),tr=$('tr');let hit=0,i=0;const pts=c.pts,win=1.1;const done=[];
-  const step=()=>{
-    if(i>=pts.length){const sc=hit/pts.length;P.carve=sc>=.5?id:'';delta({A:6*sc*c.a+R(-1,1),C:3*sc-1+R(-1,1)},sc>=.5?`${c.n} carving`:'Carving went wrong');resT(sc>=.9?'A beautiful carving!':sc>=.5?'Nicely carved':'The carving failed',sc>=.5?'#9be07a':'#ff8a7a');P.carving=0;next();return}
-    const[x,y]=pts[i++];const d=document.createElement('button');d.className='tapdot';d.setAttribute('aria-label','Carving point');d.style.cssText=`left:${x}%;top:${y}%;--w:${win}s`;fv.appendChild(d);
-    let ok=false,fin=false;const end=good=>{if(fin)return;fin=true;d.remove();if(good){hit++;done.push([x,y]);tr.innerHTML=`<polyline points="${done.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ffe7b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 2px #ff9a3a)"/>`;osc(1200+i*80,.05,'triangle',.03)}setTimeout(step,120)};
-    d.addEventListener('pointerdown',e=>{e.stopPropagation();end(true)});setTimeout(()=>end(false),win*1000);
-  };
-  setTimeout(step,300);
+const costTxt=c=>c.gold?`${c.gold} gold`:c.stone?'1 stone':c.silver?'1 silver ore':c.gem?'1 gem':'free';
+function prepStart(){
+  const P=S.proj;if(!P||STAGES[P.stage][0]!=='prep')return;
+  const f=FITS[kindOf(P.item)].o.find(x=>x[0]===P.fit)||FITS[kindOf(P.item)].o[0],c=f[2];
+  if(!canPay(c)){toast('You cannot afford that '+FITS[kindOf(P.item)].label.toLowerCase());return}
+  if(c.gold)S.gold-=c.gold;if(c.stone)S.mat.stone-=1;if(c.silver)S.ore.silver-=1;if(c.gem)useGems(1);
+  mark('hud');sfx.click();next();
 }
 function finishProj(how){
-  const P=S.proj;if(!P||P.stage<6)return;
+  const P=S.proj;if(!P||STAGES[P.stage][0]!=='done')return;
   const g={id:S.gid++,item:P.item,mat:P.mat,stats:P.st,carve:P.carve,grade:P.grade||'B'};
   gainXP(4+matTier(P.mat)*2);
   S.proj=null;stopFx();
@@ -1662,13 +1655,6 @@ function save(){S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S)
 
 // ================= events =================
 const xy=(e,box)=>{const r=box.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-$('forge').addEventListener('pointerdown',e=>{
-  const P=S.proj;if(!P)return;
-  const st=STAGES[P.stage][0];
-  if(st==='heat'||st==='pour'){holding=true;holdT=performance.now();e.preventDefault()}
-  if(st==='hammer')hammerHit();
-  if(st==='quench')quench();
-});
 $('smelter').addEventListener('pointerdown',e=>{
   const box=$('smelter'),[x,y]=xy(e,box);
   if(!S.jobs.some(Boolean)){openMenu();return}
@@ -1697,8 +1683,12 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act],[data-tab]');if(!b||b.disabled)return;
   if(b.dataset.tab){sfx.click();show(b.dataset.tab);mark(...ALL);flush();return}
   const a=b.dataset.act;
-  if(a==='strikeBtn'){hammerHit();return}
-  if(a==='quenchBtn'){quench();return}
+  if(a==='hit'){hitSpot(+b.dataset.id);return}
+  if(a==='reheat'){reheat();return}
+  if(a==='shapeDone'){shapeDone();return}
+  if(a==='pfit'&&S.proj){S.proj.fit=b.dataset.id;enterStage(0);return}
+  if(a==='pcarve'&&S.proj){S.proj.carve=b.dataset.id;enterStage(0);return}
+  if(a==='pstart'){prepStart();return}
   if(a==='note')openNote(+b.dataset.id);
   if(a==='accept'){acceptOrder(+b.dataset.id);openNote(+b.dataset.id)}
   if(a==='deny'){closeMenu();denyOrder(+b.dataset.id)}
@@ -1709,8 +1699,6 @@ document.addEventListener('click',e=>{
   if(a==='fItem'&&free){free.item=b.dataset.id;fixFree();renderFree();return}
   if(a==='fMat'&&free){free.mat=b.dataset.id;renderFree();return}
   if(a==='fStart'&&free){const f=free;closeMenu();startProj(null,f.item,f.mat);return}
-  if(a==='fit'){pickFit(b.dataset.id);return}
-  if(a==='carve'){pickCarve(b.dataset.id);return}
   if(a==='keep'){finishProj('keep');return}
   if(a==='sellNow'){finishProj('sell');return}
   if(a==='deliverNow'){finishProj('deliver');return}
