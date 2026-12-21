@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Smithing Shop</title>
-<meta name="claude:search" content="Smithing Shop is an idle blacksmith game for phones. You mine ore in a torch-lit cave, smelt it into bars in a furnace, and hammer swords, bows, armor, rings and crowns on an anvil for customers, including rare royal visitors. Upgrades, a rebirth system with embers, sound effects and offline progress. Rich dark forge look with glowing fire and parchment order tickets, like a crafting or forge clicker game.">
+<title>Smithly</title>
+<meta name="claude:search" content="Smithly is an idle blacksmith game for phones. You mine ore in a torch-lit cave, smelt it into bars in a furnace, and hammer swords, bows, armor, rings and crowns on an anvil for customers, including rare royal visitors. Upgrades, a rebirth system with embers, sound effects and offline progress. Rich dark forge look with glowing fire and parchment order tickets, like a crafting or forge clicker game.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#120e0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'%3E%3Cpath d='M14 30H150Q182 30 196 18Q192 52 150 56H134V72H122L134 100H150V118H50V100H66L78 72H66V56H36Q16 52 14 30Z' fill='%23ff7a1a'/%3E%3C/svg%3E">
@@ -60,7 +60,7 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 <header>
   <div class="top">
     <svg class="logo" viewBox="0 0 200 130" aria-hidden="true"><path d="M14 30H150Q182 30 196 18Q192 52 150 56H134V72H122L134 100H150V118H50V100H66L78 72H66V56H36Q16 52 14 30Z" fill="url(#gSteel)" stroke="#ff7a1a" stroke-width="5"/></svg>
-    <h1>Smithing Shop</h1>
+    <h1>Smithly</h1>
     <button class="iconbtn" id="snd" aria-label="Sound on or off"></button>
   </div>
   <div class="hud" id="hud"></div>
@@ -214,21 +214,52 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 .stack{position:absolute;right:5%;bottom:8%;width:30%;max-width:160px;z-index:2;display:flex;flex-direction:column-reverse;align-items:center;gap:0}
 .stack div{display:flex;justify-content:center;margin-top:-6%}
 .stack svg{width:25%;filter:drop-shadow(0 3px 3px #0009)}
+.slots{display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:16px;background:linear-gradient(#33261d,#221912);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff10;color:var(--ink)}
+.slot>svg{width:52px;height:34px}
+.slot b{display:block;font-size:17px}.slot small{color:var(--mut);font-size:14px}
+.slot.on{border-color:#a0521c;background:radial-gradient(ellipse at 0 50%,#ff7a1a30,transparent 60%),linear-gradient(#33261d,#221912)}
+.slot.empty{border-style:dashed;cursor:pointer}
+.slot.locked{opacity:.5}
+.plus{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:30px;font-weight:800;color:#ffb054;background:#ff7a1a22;border:1px solid #ff7a1a66}
+.sbar{height:8px;border-radius:5px;background:#0008;overflow:hidden;margin-top:5px}
+.sbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7a1a,#ffd27a);border-radius:5px}
+.coalTag{display:inline-flex;align-items:center;gap:2px;font-weight:800;font-size:13px;color:#ffb054}.coalTag svg{width:20px;height:20px}
+.sheet{position:fixed;inset:0;z-index:35;background:#000b;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.panel{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:linear-gradient(#3a2b21,#1f1610);border:1px solid var(--brass);border-bottom:0;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px #000a;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40%);opacity:0}}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.ph h3{font-size:30px;color:#ffd9a8}
+.lbl{font-weight:800;color:var(--mut);font-size:14px;margin:12px 0 6px}
+.step{display:flex;align-items:center;gap:10px}
+.step .btn{min-width:52px;font-size:22px}
+.step b{min-width:56px;text-align:center;font-size:30px;font-variant-numeric:tabular-nums}
+.step .btn:last-child{font-size:15px;margin-left:auto}
+.tog{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:10px 12px;border-radius:14px;background:#0004;border:1px solid var(--line);text-align:left}
+.tog svg{width:36px;height:36px;flex:none}.tog span{flex:1}.tog b{display:block}.tog small{color:var(--mut)}
+.tog i{flex:none;width:48px;height:28px;border-radius:14px;background:#4a3c32;position:relative;transition:.2s}
+.tog i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#bba893;transition:.2s}
+.tog[aria-pressed=true] i{background:var(--ember)}.tog[aria-pressed=true] i::after{left:23px;background:#fff}
+.tog:disabled{opacity:.5}
+.sum{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0;font-weight:700}
+.sum svg{width:26px;height:22px}
+.btn.big{width:100%;min-height:54px;font-size:19px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .stat{background:linear-gradient(#33261d,#221912);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:inset 0 1px 0 #ffffff10}
 .stat b{display:block;font-size:24px;line-height:1.1}
 </style>
 <section id="v-smelt" hidden>
-  <div class="pick" id="smPick"></div>
-  <div class="scene smelt-bg" id="smelter" role="button" aria-label="Furnace, tap to stoke the fire">
+  <div class="scene smelt-bg" id="smelter" role="button" aria-label="Furnace">
     <div class="embers" id="embers2"></div>
     <div class="floor"></div>
     <div class="plaque" id="sLabel"></div>
-    <div class="hint" id="sHint">Tap to stoke the fire</div>
+    <div class="hint" id="sHint"></div>
     <div class="smf" id="smf"></div>
     <div class="stack" id="stack"></div>
-    <div class="pbar"><i id="sBar"></i></div>
   </div>
+  <h2>Furnace slots <small id="slotInfo"></small></h2>
+  <div class="slots" id="slots"></div>
   <div class="stats" id="sStats"></div>
 </section>
 
@@ -313,7 +344,7 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
       <path d="M92 53L96 67M97 53L101 67M102 53L106 67M107 53L111 67" stroke="#2e160a" stroke-width="1.6"/>
       <path d="M92 55H110" stroke="#b0664a" stroke-width="1" opacity=".6"/>
       <rect x="111" y="54" width="6" height="12" rx="2" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="1"/>
-      <path d="M64 4Q4 60 64 116Q36 60 64 4Z" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="2.2" stroke-linejoin="round"/>
+      <path id="pkHead" d="M64 4Q4 60 64 116Q36 60 64 4Z" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="2.2" stroke-linejoin="round"/>
       <path d="M64 4Q4 60 64 116Q36 60 64 4Z" fill="url(#gSheen)"/>
       <path d="M59 10Q17 60 59 110" stroke="#e6edf3" stroke-width="1.6" fill="none" opacity=".55"/>
       <path d="M63 6L55 16L59 18Z M63 114L55 104L59 102Z" fill="#f2f6fa" opacity=".8"/>
@@ -351,11 +382,30 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 .up .btn{display:inline-flex;align-items:center;gap:4px}
 .up .btn svg{width:18px;height:18px}
 .reset{margin-top:20px;width:100%}
-@media(min-width:700px){#ups{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}}
+.cat{display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.cat svg{width:34px;height:34px}
+.cat h2{margin:0}
+.catd{color:var(--mut);margin:0 0 12px;font-size:15px}
+.tiers{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.tiers::-webkit-scrollbar{display:none}
+.tier{flex:none;width:200px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:16px;background:linear-gradient(#33261d,#221912);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff12,0 6px 14px #0007}
+.tier.cur{border-color:var(--ember);box-shadow:0 0 0 1px var(--ember),0 0 18px #ff7a1a44}
+.tier.gate{opacity:.6}
+.tier .ti{height:78px;display:grid;place-items:center;border-radius:12px;background:radial-gradient(circle at 50% 40%,#4a382b,#1a130e)}
+.tier .ti svg{height:70px;width:auto}
+.tier b{font-size:17px}
+.tier .btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.tier .btn svg{width:18px;height:18px}
+.perks{display:flex;flex-wrap:wrap;gap:4px}
+.perk{font-size:12.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:#ff7a1a1f;color:#ffbf7a;border:1px solid #ff7a1a4d}
+.lvl{padding:3px 10px 3px 8px;gap:7px;background:linear-gradient(#5a2e14,#3a1d0c);border-color:#a0521c}
+.lvl b{color:#ffd9a8;font-size:15px}
+.xpb{display:block;width:46px;height:7px;border-radius:4px;background:#0008;overflow:hidden}
+.xpb i{display:block;height:100%;background:linear-gradient(90deg,#ff7a1a,#ffd27a)}
+@media(min-width:700px){.ugrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}}
 </style>
 <section id="v-ups" hidden>
   <div class="legacy" id="legacy"></div>
-  <h2>Upgrades</h2>
   <div id="ups"></div>
   <button class="btn alt reset" id="reset">Start over completely</button>
 </section>
@@ -380,6 +430,7 @@ nav .dot{position:absolute;top:8px;right:calc(50% - 22px);min-width:18px;height:
   <button data-tab="mine"><svg viewBox="0 0 48 40"><path d="M5 14Q24 -1 43 14Q24 6 5 14Z" fill="currentColor"/><rect x="22" y="8" width="4.5" height="31" rx="2" fill="currentColor"/></svg>Mine</button>
   <button data-tab="ups"><svg viewBox="0 0 48 40"><path d="M24 3L41 21H31V38H17V21H7Z" fill="currentColor"/></svg>Upgrades<span class="dot" id="dotU" hidden></span></button>
 </nav>
+<div class="sheet" id="sheet" hidden></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -419,7 +470,7 @@ const HAIR=['#2b1b12','#4a2f1d','#7a4a24','#b8862e','#1a1a1a','#8a3a1c'];
 const SHIRT=['#4f6d8f','#7a3b3b','#4c6b3c','#6b4f7a','#8a6a3a','#2f5a5a'];
 const O=Object.fromEntries(ORES.map((o,i)=>[o.id,{...o,i}]));
 const I=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
-const KEY='smithing-shop-v1';
+const KEY='smithly-v1',OLDKEY='smithing-shop-v1';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -427,7 +478,7 @@ let S,dirty={};
 const mark=(...k)=>k.forEach(x=>dirty[x]=1);
 const ALL=['hud','orders','forge','book','smelt','veins','mine','ups'];
 
-const fresh=()=>({v:2,gold:0,rep:0,earned:0,embers:0,rebirths:0,sound:true,
+const fresh=()=>({v:3,level:1,xp:0,oven:0,pickT:0,jobs:[null],lastOre:'copper',gold:0,rep:0,earned:0,embers:0,rebirths:0,sound:true,
   ore:Object.fromEntries(ORES.map(o=>[o.id,0])),bars:Object.fromEntries(ORES.map(o=>[o.id,0])),
   unlocked:1,rockHp:5,smelt:{ore:'copper',t:0},mat:{stone:0,coal:0},gems:{ruby:0,sapphire:0,emerald:0,diamond:0},finds:[],
   lv:{pick:0,miners:0,bellows:0,hammer:0,sign:0,stalls:0,furnace:0,charter:0,luck:0,swing:0},
@@ -445,6 +496,26 @@ const smeltTime=o=>2.5*(1+0.4*o.i);
 const emberGain=()=>Math.floor(Math.sqrt(S.earned/500));
 const REB=2000;
 const DEEP=[60,400,2500,15000];
+const OVENS=[
+  {n:'Clay oven',cost:0,lv:1,slots:1,spd:1,eff:1,dbl:0,p:['#9a6440','#5e3a22','#7a4a2e']},
+  {n:'Brick furnace',cost:250,lv:4,slots:2,spd:1.25,eff:1,dbl:0,p:['#8a3a2a','#4a1c12','#5a2a1e']},
+  {n:'Iron furnace',cost:1500,lv:8,slots:2,spd:1.75,eff:2,dbl:.05,p:['#4a5058','#1b1e22','#2a2d31']},
+  {n:'Blast furnace',cost:8000,lv:13,slots:3,spd:2.5,eff:2,dbl:.12,p:['#2a2d31','#0c0e10','#1b1e22']},
+  {n:'Dwarven furnace',cost:40000,lv:20,slots:4,spd:3.5,eff:3,dbl:.25,p:['#5a5048','#2e2824','#3e3732']}];
+const PICKS=[
+  {n:'Copper pickaxe',cost:0,lv:1,dmg:1,crit:0,luck:0,c:'#d8823f'},
+  {n:'Iron pickaxe',cost:150,lv:3,dmg:2,crit:.05,luck:0,c:'#a9b3bd'},
+  {n:'Steel pickaxe',cost:900,lv:6,dmg:4,crit:.08,luck:.1,c:'#6f7d8a'},
+  {n:'Golden pickaxe',cost:4000,lv:10,dmg:6,crit:.1,luck:.35,c:'#f5c63a'},
+  {n:'Mithril pickaxe',cost:18000,lv:15,dmg:10,crit:.15,luck:.25,c:'#5fe0d8'},
+  {n:'Dragonglass pickaxe',cost:80000,lv:22,dmg:16,crit:.2,luck:.5,c:'#a43ad5'}];
+const LAYER_LV=[1,2,5,9,14];
+const xpNeed=l=>Math.round(20*1.35**(l-1));
+const oven=()=>OVENS[S.oven]||OVENS[0];
+const pick=()=>PICKS[S.pickT]||PICKS[0];
+const tapDmg=()=>pick().dmg+S.lv.pick;
+const barTime=(o,coal)=>smeltTime(o)/(oven().spd*(1+0.3*S.lv.furnace)*spd()*(coal?2:1));
+const fmtT=t=>t<60?Math.ceil(t)+'s':Math.floor(t/60)+'m '+String(Math.ceil(t%60)).padStart(2,'0')+'s';
 
 // ================= art =================
 const fmt=n=>n<1000?String(Math.floor(n)):n<1e6?(n/1e3).toFixed(n<1e4?1:0)+'k':(n/1e6).toFixed(1)+'M';
@@ -521,17 +592,16 @@ const UPIC={
   luck:'<path d="M18 6Q24 1 30 6" stroke="#8d969f" stroke-width="2.5" fill="none"/><rect x="15" y="8" width="18" height="5" rx="1.5" fill="#5c646d"/><path d="M16 13H32L34 36H14Z" fill="#ffd27a" stroke="#5c646d" stroke-width="2"/><path d="M24 17Q29 24 26 30Q24 33 22 30Q19 24 24 17Z" fill="#ff8a2a"/><rect x="13" y="36" width="22" height="6" rx="2" fill="#5c646d"/>',
   charter:'<path d="M8 6H38Q42 6 42 10V40H12Q8 40 8 36Z" fill="#ecd6a8" stroke="#8a6a3a"/><path d="M14 14H36M14 20H36M14 26H28" stroke="#8a6a3a" stroke-width="2"/><circle cx="34" cy="36" r="7" fill="#b8201a"/><path d="M34 31.5l1.3 2.7 3 .3-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.3z" fill="#ffe7b0"/>'};
 const UPS=[
-  {id:'pick',n:'Sharper pickaxe',d:l=>`${l+1} → ${l+2} damage per tap`,c:l=>15*1.7**l},
-  {id:'miners',n:'Hire a miner',d:l=>`${l} → ${l+1} miners dig on their own`,c:l=>30*1.55**l},
-  {id:'swing',n:'Quick hands',d:l=>`Swing every ${250-25*l}ms → ${225-25*l}ms`,c:l=>60*2.1**l,max:l=>l>=4},
-  {id:'luck',n:"Prospector's lantern",d:l=>`Rare finds ${100+25*l}% → ${125+25*l}% as likely`,c:l=>80*1.9**l,max:l=>l>=8},
-  {id:'deep',n:'Dig deeper',d:()=>S.unlocked<5?`${ORES[S.unlocked].n} ore starts dropping (tougher rock)`:'Deepest layer reached',c:()=>DEEP[S.unlocked-1],max:()=>S.unlocked>=5},
-  {id:'furnace',n:'Hotter furnace',d:l=>`Smelting at ${100+30*l}% → ${130+30*l}% speed`,c:l=>35*1.75**l},
-  {id:'bellows',n:'Bigger bellows',d:l=>`Forge works at ${100+25*l}% → ${125+25*l}% on its own`,c:l=>40*1.8**l},
-  {id:'hammer',n:'Heavier hammer',d:l=>`Each strike forges ${tapPow(l)}s → ${tapPow(l+1)}s`,c:l=>25*1.7**l},
-  {id:'sign',n:'Painted sign',d:l=>`A customer every ${iv(l)}s → ${iv(l+1)}s`,c:l=>50*1.9**l,max:l=>l>=8},
-  {id:'stalls',n:'Bigger counter',d:l=>`${2+l} → ${3+l} customers can wait`,c:l=>120*2.5**l,max:l=>l>=3},
-  {id:'charter',n:'Royal charter',d:l=>`Special visitors: ${6+3*l}% → ${9+3*l}% chance`,c:l=>300*2.2**l,max:l=>l>=5}];
+  {id:'pick',g:'mine',n:'Whetstone',d:l=>`Pickaxe damage +${l} → +${l+1}`,c:l=>15*1.7**l},
+  {id:'miners',g:'mine',n:'Hire a miner',d:l=>`${l} → ${l+1} miners dig on their own`,c:l=>30*1.55**l},
+  {id:'swing',g:'mine',n:'Quick hands',d:l=>`Swing every ${250-25*l}ms → ${225-25*l}ms`,c:l=>60*2.1**l,max:l=>l>=4},
+  {id:'luck',g:'mine',n:"Prospector's lantern",d:l=>`Rare finds ${100+25*l}% → ${125+25*l}% as likely`,c:l=>80*1.9**l,max:l=>l>=8},
+  {id:'deep',g:'mine',n:'Dig deeper',gate:()=>S.unlocked<5?LAYER_LV[S.unlocked]:0,d:()=>S.unlocked<5?`${ORES[S.unlocked].n} ore starts dropping (tougher rock)`:'Deepest layer reached',c:()=>DEEP[S.unlocked-1],max:()=>S.unlocked>=5},
+  {id:'bellows',g:'forge',n:'Bigger bellows',d:l=>`Forge works at ${100+25*l}% → ${125+25*l}% on its own`,c:l=>40*1.8**l},
+  {id:'hammer',g:'forge',n:'Heavier hammer',d:l=>`Each strike forges ${tapPow(l)}s → ${tapPow(l+1)}s`,c:l=>25*1.7**l},
+  {id:'sign',g:'shop',n:'Painted sign',d:l=>`A customer every ${iv(l)}s → ${iv(l+1)}s`,c:l=>50*1.9**l,max:l=>l>=8},
+  {id:'stalls',g:'shop',n:'Bigger counter',d:l=>`${2+l} → ${3+l} customers can wait`,c:l=>120*2.5**l,max:l=>l>=3},
+  {id:'charter',g:'shop',n:'Royal charter',d:l=>`Special visitors: ${6+3*l}% → ${9+3*l}% chance`,c:l=>300*2.2**l,max:l=>l>=5}];
 const lvl=u=>u.id==='deep'?S.unlocked-1:S.lv[u.id];
 const upIcon=u=>u.id==='miners'?face({shirt:'#5a4a3a',skin:'#d9a47a',hair:'#3a2414',job:'miner',bg:'#2a2018'},'ic'):u.id==='deep'?gem(ORES[Math.min(S.unlocked,4)],'ic'):`<svg class="ic" viewBox="0 0 48 48">${UPIC[u.id]}</svg>`;
 
@@ -668,6 +738,71 @@ function spawn(){
   }
   o.id=S.uid++;o.pat=o.max;S.orders.push(o);mark('orders');
 }
+function gainXP(n){
+  S.xp+=n;let up=0;
+  while(S.xp>=xpNeed(S.level)){S.xp-=xpNeed(S.level);S.level++;up=1}
+  if(up){
+    const L=S.level,unl=[...PICKS.filter(p=>p.lv===L).map(p=>p.n),...OVENS.filter(o=>o.lv===L).map(o=>o.n),...LAYER_LV.map((v,i)=>v===L&&i>0?`layer ${i+1}`:'').filter(Boolean)];
+    sfx.rebirth();toast(`Smith level ${L}!${unl.length?' Unlocked: '+unl.join(', '):''}`,STAR);mark('ups','upsF');
+  }
+  mark('hud');
+}
+function buyTier(kind,i){
+  const list=kind==='pick'?PICKS:OVENS,cur=kind==='pick'?S.pickT:S.oven,t=list[i];
+  if(i!==cur+1||S.level<t.lv||S.gold<t.cost)return;
+  S.gold-=t.cost;
+  if(kind==='pick')S.pickT=i;else{S.oven=i;normJobs()}
+  sfx.unlock();toast(`You bought the ${t.n}!`,kind==='pick'?COIN:ingot(ORES[1]));
+  mark(...ALL,'upsF');
+}
+function normJobs(){const n=oven().slots;S.jobs=(Array.isArray(S.jobs)?S.jobs:[]).slice(0,n);while(S.jobs.length<n)S.jobs.push(null)}
+function startJob(slot,ore,n,coal){
+  const ov=oven(),cu=coal?Math.ceil(n/ov.eff):0;
+  if(S.jobs[slot]||n<1||S.ore[ore]<n*2||S.mat.coal<cu)return;
+  S.ore[ore]-=n*2;S.mat.coal-=cu;S.lastOre=ore;
+  S.jobs[slot]={ore,n,done:0,t:0,coal:!!coal,bonus:0};
+  sfx.whoosh();mark('hud','smelt','orders','mine');
+}
+function jobsStep(dt){
+  let made=0;
+  S.jobs.forEach((j,i)=>{
+    if(!j)return;const o=O[j.ore],per=barTime(o,j.coal);j.t+=dt;
+    while(j.t>=per&&j.done<j.n){j.t-=per;j.done++;S.bars[j.ore]++;made++;if(Math.random()<oven().dbl){S.bars[j.ore]++;j.bonus++}}
+    if(j.done>=j.n){S.jobs[i]=null;sfx.bar();toast(`${j.n+j.bonus} ${o.n.toLowerCase()} bars are ready${j.bonus?` (${j.bonus} bonus!)`:''}`,ingot(o));mark('smelt')}
+  });
+  if(made){gainXP(made);mark('hud','orders','smelt')}
+  return made;
+}
+let menu=null;
+const maxN=()=>{const a=Math.floor(S.ore[menu.ore]/2);return menu.coal?Math.min(a,S.mat.coal*oven().eff):a};
+function clampMenu(){if(menu.coal&&S.mat.coal<=0)menu.coal=false;menu.n=Math.max(1,Math.min(menu.n||1,maxN()))}
+function openMenu(slot,ore,n){
+  normJobs();
+  if(slot==null||S.jobs[slot])slot=S.jobs.findIndex(j=>!j);
+  if(slot<0){toast('All furnace slots are busy. A better oven gives you more slots!');return}
+  const avail=ORES.slice(0,S.unlocked).filter(o=>S.ore[o.id]>=2);
+  if(!(ore&&S.ore[ore]>=2))ore=avail.length?(avail.find(o=>o.id===S.lastOre)||avail[0]).id:null;
+  if(!ore){toast('You need at least 2 ore of one kind. Head to the Mine!');return}
+  menu={slot,ore,n:n||0,coal:S.mat.coal>0};
+  if(!n)menu.n=Math.floor(S.ore[ore]/2);
+  clampMenu();renderMenu();$('sheet').hidden=false;sfx.click();
+}
+function closeMenu(){menu=null;$('sheet').hidden=true}
+function renderMenu(){
+  if(!menu)return;
+  const o=O[menu.ore],ov=oven(),t=menu.n*barTime(o,menu.coal),mx=maxN();
+  $('sheet').innerHTML=`<div class="panel" role="dialog" aria-label="Smelt ore">
+    <div class="ph"><h3>Smelt ore</h3><button class="iconbtn" data-act="mClose" aria-label="Close">✕</button></div>
+    <div class="sm mut">${ov.n} · slot ${menu.slot+1} of ${ov.slots} · 2 ore make 1 bar</div>
+    <div class="lbl">Choose ore</div>
+    <div class="pick">${ORES.slice(0,S.unlocked).map(x=>`<button class="opt" data-act="mOre" data-ore="${x.id}" aria-pressed="${menu.ore===x.id}" ${S.ore[x.id]<2?'disabled':''}>${gem(x)}${x.n} <small>${fmt(S.ore[x.id])}</small></button>`).join('')}</div>
+    <div class="lbl">How many bars</div>
+    <div class="step"><button class="btn alt" data-act="mDec" aria-label="Fewer">−</button><b>${menu.n}</b><button class="btn alt" data-act="mInc" aria-label="More">+</button><button class="btn alt" data-act="mMax">Max ${mx}</button></div>
+    <button class="tog" data-act="mCoal" aria-pressed="${menu.coal}" ${S.mat.coal?'':'disabled'}>${COAL('')}<span><b>Use coal</b><small>${S.mat.coal?`Double speed · uses ${Math.ceil(menu.n/ov.eff)} of your ${fmt(S.mat.coal)} coal`:'No coal yet. You can find it in the mine'}</small></span><i></i></button>
+    <div class="sum">${gem(o)} ${menu.n*2} ${o.n.toLowerCase()} ore → ${ingot(o)} ${menu.n} bar${menu.n>1?'s':''} · about ${fmtT(t)}</div>
+    <button class="btn big" data-act="mStart">Start smelting</button>
+  </div>`;
+}
 function startCraft(id){
   const o=S.orders.find(x=>x.id===id);if(!o||S.craft)return;
   const it=I[o.item];if(S.bars[o.ore]<it.bars||gemTotal()<(it.gems||0))return;
@@ -680,6 +815,7 @@ function finish(){
   if(o){
     const before=S.rep;
     S.gold+=o.reward;S.earned+=o.reward;S.rep+=o.repGain||1;S.sold++;S.orders=S.orders.filter(x=>x!==o);
+    gainXP(5+O[o.ore].i*3+(o.special?10:0));
     sfx.coin();coinFly($('work'),o.special?12:6);
     toast(`${o.name} paid ${fmt(o.reward)} gold for the ${O[o.ore].n} ${I[o.item].n}`,COIN);
     const nu=ITEMS.find(i=>i.rep>before&&i.rep<=S.rep);
@@ -689,7 +825,7 @@ function finish(){
 }
 const rockMax=()=>5+3*(S.unlocked-1);
 function lootTable(){
-  const L=1+0.25*S.lv.luck,w={iron:14,silver:8,gold:5,mithril:3},t=[['stone',30],['coal',22],['copper',26]];
+  const L=1+0.25*S.lv.luck+pick().luck,w={iron:14,silver:8,gold:5,mithril:3},t=[['stone',30],['coal',22],['copper',26]];
   ORES.slice(1,S.unlocked).forEach(o=>t.push([o.id,w[o.id]*L]));t.push(['gem',2.5*L]);return t;
 }
 function roll(){
@@ -701,7 +837,7 @@ function addDrop(id){if(MATS[id])S.mat[id]++;else if(G[id])S.gems[id]++;else S.o
 function hit(dmg){
   S.rockHp-=dmg;const got=[];
   while(S.rockHp<=0){const id=roll();addDrop(id);got.push(id);S.rockHp+=rockMax()}
-  if(got.length)mark('hud','orders','mine','smelt');
+  if(got.length){mark('hud','orders','mine','smelt');gainXP(got.reduce((a,id)=>a+1+2*rarOf(id),0))}
   return got;
 }
 function smeltStep(dt){
@@ -719,6 +855,7 @@ function buy(id){
   if(u.max&&u.max(l))return;
   const c=Math.round(u.c(l));if(S.gold<c)return;
   S.gold-=c;sfx.unlock();
+  if(u.gate&&S.level<u.gate()){S.gold+=c;return}
   if(id==='deep'){S.unlocked++;S.rockHp=rockMax();toast(`${ORES[S.unlocked-1].n} ore can now drop from the rock!`,gem(ORES[S.unlocked-1]))}
   else S.lv[id]++;
   if(id==='miners'&&S.lv.miners===1)toast('Your first miner is digging in the Mine.',COIN);
@@ -736,14 +873,14 @@ function catchUp(sec){
   sec=Math.min(sec,8*3600);if(sec<2)return;
   const msgs=[];
   if(S.lv.miners){const got=hit(S.lv.miners*spd()*sec);if(got.length)msgs.push(`dug up ${got.length} finds`)}
-  const b=smeltStep(sec*smeltRate());if(b)msgs.push(`smelted ${b} bars`);
+  const b=jobsStep(sec);if(b)msgs.push(`smelted ${b} bars`);
   if(S.craft){S.craft.t+=sec*forgeRate();if(S.craft.t>=S.craft.total){finish();msgs.push('finished an order')}}
   if(sec>30&&msgs.length)setTimeout(()=>toast('While you were away your shop '+msgs.join(', '),COIN),500);
 }
 
 // ================= rendering =================
 function renderHud(){
-  let h=`<span class="res big" id="goldBox"><span id="coinIcon" style="display:inline-flex">${COIN}</span><b id="gold">${fmt(S.gold)}</b></span><span class="res">${STAR}${S.rep}</span>`;
+  let h=`<span class="res lvl"><b>Lv ${S.level}</b><span class="xpb"><i style="width:${Math.min(100,S.xp/xpNeed(S.level)*100)}%"></i></span></span><span class="res big" id="goldBox"><span id="coinIcon" style="display:inline-flex">${COIN}</span><b id="gold">${fmt(S.gold)}</b></span><span class="res">${STAR}${S.rep}</span>`;
   if(S.embers)h+=`<span class="res">${FLAME}${S.embers}</span>`;
   h+='<span class="sep"></span>'+ORES.slice(0,S.unlocked).map(o=>`<span class="res">${gem(o)}${fmt(S.ore[o.id])}<i>·</i>${ingot(o)}${fmt(S.bars[o.id])}</span>`).join('')+`<span class="res">${COAL('')}${fmt(S.mat.coal)}</span><span class="res">${gemIcon(G.ruby)}${gemTotal()}</span>`;
   $('hud').innerHTML=h;
@@ -761,7 +898,7 @@ function renderOrders(){
     const btn=busy?'<button class="btn" disabled>Forging</button>'
       :bars>=need&&gt<gn?`<button class="btn alt" data-act="goMine">Gems</button>`
       :bars>=need?`<button class="btn" data-act="craft" data-id="${o.id}" ${S.craft?'disabled':''}>Forge</button>`
-      :S.ore[or.id]>=oreNeed?`<button class="btn alt" data-act="goSmelt" data-ore="${or.id}">Smelt</button>`
+      :S.ore[or.id]>=oreNeed?`<button class="btn alt" data-act="goSmelt" data-ore="${or.id}" data-n="${need-bars}">Smelt</button>`
       :`<button class="btn alt" data-act="goMine" data-ore="${or.id}">Mine</button>`;
     return `<div class="ticket${busy?' busy':''}${o.special?' special':''}">${o.special?'<span class="seal">★</span>':''}${face(o)}<div>
       <div class="who"><b>${o.name}</b> <span>${o.special?TITLES[o.job]:'the '+o.job}</span>${o.special?'<span class="tag">×'+(SPECIALS.find(s=>s.job===o.job)||{mult:3}).mult+' pay</span>':''}</div>
@@ -782,31 +919,43 @@ function renderBook(){
   $('book').innerHTML=ITEMS.map(it=>{const on=S.rep>=it.rep;
     return `<div class="tile${on?'':' locked'}">${itemSVG(it.id,on?'#b8c2cc':'#888')}<b>${it.n}</b><span>${on?it.bars+(it.bars>1?' bars':' bar')+(it.gems?` + ${it.gems} gem${it.gems>1?'s':''}`:''):'★ '+it.rep}</span></div>`}).join('');
 }
+let sSig='';
 function renderSmelt(){
-  const sm=S.smelt,o=O[sm.ore],d=dark(o.c),on=S.ore[sm.ore]>=2;
-  $('smPick').innerHTML=ORES.map((x,i)=>i<S.unlocked?`<button class="opt" data-act="smOre" data-ore="${x.id}" aria-pressed="${sm.ore===x.id}">${gem(x)}${x.n} <small>${fmt(S.ore[x.id])} ore</small></button>`:`<button class="opt" disabled>${gem(x)}Locked</button>`).join('');
-  $('smf').innerHTML=`<svg viewBox="0 0 240 230" aria-hidden="true" class="${on?'':'idle'}">
-    <rect x="26" y="0" width="26" height="70" fill="#3c2a20"/><rect x="26" y="0" width="26" height="70" fill="url(#gShade)"/>
-    <rect x="10" y="62" width="150" height="168" rx="12" fill="#6a4434" stroke="#1d1410" stroke-width="4"/>
-    <path d="M10 92H160M10 122H160M10 152H160M10 182H160M10 212H160M45 62V92M95 62V92M140 62V92M70 92V122M120 92V122M30 122V152M140 122V152M30 152V182M140 152V182M30 182V212M140 182V212M70 212V230M100 212V230" stroke="#3a241b" stroke-width="3"/>
+  normJobs();
+  const ov=oven(),p=ov.p,act=S.jobs.find(j=>j),o=O[act?act.ore:S.lastOre]||O.copper,on=!!act,d=dark(o.c),busy=S.jobs.filter(Boolean).length;
+  const extra=S.oven>=2?'<g fill="#8d969f">'+[[22,76],[148,76],[22,200],[148,200]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')+'</g>':'';
+  const runes=S.oven>=4?'<path d="M24 100l6-8 6 8M136 100l6-8 6 8M80 80h10M24 150h12M134 150h12" stroke="#f2c230" stroke-width="2.5" fill="none" opacity=".85"/>':'';
+  const bands=S.oven===3?'<path d="M10 110H160M10 170H160" stroke="#ff7a1a" stroke-width="3" opacity=".7"/>':'';
+  $('smf').innerHTML=`<svg viewBox="0 0 240 230" aria-hidden="true">
+    <rect x="26" y="0" width="26" height="70" fill="${p[2]}"/><rect x="26" y="0" width="26" height="70" fill="url(#gShade)"/>
+    <rect x="10" y="62" width="150" height="168" rx="12" fill="${p[0]}" stroke="#1d1410" stroke-width="4"/><rect x="10" y="62" width="150" height="168" rx="12" fill="url(#gShade)"/>
+    <path d="M10 92H160M10 122H160M10 152H160M10 182H160M10 212H160M45 62V92M95 62V92M140 62V92M70 92V122M120 92V122M30 122V152M140 122V152M30 152V182M140 152V182M30 182V212M140 182V212M70 212V230M100 212V230" stroke="${p[1]}" stroke-width="3"/>
+    ${bands}${extra}${runes}
     <path d="M45 230V178Q45 146 85 146Q125 146 125 178V230Z" fill="#160804" stroke="#2a1a10" stroke-width="5"/>
     <ellipse cx="85" cy="224" rx="36" ry="8" fill="#ff7a1a" opacity="${on?.7:.25}"/>
     ${on?`<path class="fl" d="M52 230Q55 190 70 176Q68 198 85 162Q94 196 104 182Q118 206 118 230Z" fill="url(#gFire)"/><path class="fl b" d="M62 230Q66 204 76 194Q78 210 90 188Q98 210 108 230Z" fill="#ffd27a"/><path class="fl c" d="M70 230Q74 216 82 210Q85 220 94 214Q98 224 98 230Z" fill="#fff3c0"/>`:'<path d="M58 228Q85 214 112 228Z" fill="#3a1a0c"/>'}
     <path d="M44 28H126L117 66H53Z" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="2.5"/>
-    <ellipse cx="85" cy="29" rx="41" ry="7.5" fill="${S.ore[sm.ore]>0||S.bars[sm.ore]>0?o.c:'#3a3f45'}" stroke="${d}" stroke-width="1.5"/>
+    <ellipse cx="85" cy="29" rx="41" ry="7.5" fill="${on?o.c:'#3a3f45'}" stroke="${on?d:'#1b1e22'}" stroke-width="1.5"/>
     ${on?`<ellipse class="pulse" cx="85" cy="29" rx="41" ry="7.5" fill="#ff9a3a" opacity=".55"/><ellipse cx="85" cy="20" rx="46" ry="16" fill="url(#gEmber)" opacity=".5"/>`:''}
     <path d="M124 29L152 37L150 44L120 40Z" fill="#3d434a" stroke="#0c0e10" stroke-width="1.5"/>
     ${on?`<path class="stream" d="M151 44Q155 120 157 204" stroke="${o.c}" stroke-width="6" fill="none" stroke-linecap="round"/><path class="stream" d="M151 44Q155 120 157 204" stroke="#ff9a3a" stroke-width="6" fill="none" opacity=".45" stroke-linecap="round"/>`:''}
     <path d="M130 204H186L181 222H135Z" fill="#2a2d31" stroke="#0c0e10" stroke-width="2"/>
     <path d="M137 207H179L177 214H139Z" fill="${on?o.c:'#1a1c1f'}"/>${on?'<path d="M137 207H179L177 214H139Z" fill="#ff8a2a" opacity=".5"/>':''}
   </svg>`;
-  const n=Math.min(10,S.bars[sm.ore]),rows=[4,3,2,1];let left=n,html='';
+  const n=Math.min(10,S.bars[o.id]),rows=[4,3,2,1];let left=n,html='';
   for(const r of rows){const k=Math.min(r,left);if(k<=0)break;html+=`<div>${Array.from({length:k},()=>ingot(o)).join('')}</div>`;left-=k}
   $('stack').innerHTML=html;
-  $('sLabel').innerHTML=on?`Smelting ${o.n.toLowerCase()}<small>${S.mat.coal>0?'Coal-fired, double speed':'No coal, normal speed'} · ${(smeltTime(o)/smeltRate()/(S.mat.coal>0?2:1)).toFixed(1)}s per bar</small>`:`Furnace waiting<small>Needs 2 ${o.n.toLowerCase()} ore per bar</small>`;
-  $('sHint').textContent=on?'Tap to stoke!':'';
-  $('smelter').classList.toggle('boost',false);
-  $('sStats').innerHTML=[[fmt(S.ore[sm.ore]),o.n.toLowerCase()+' ore'],[fmt(S.bars[sm.ore]),o.n.toLowerCase()+' bars'],[fmt(S.mat.coal),'coal (×2 speed)'],[(60/(smeltTime(o)/smeltRate()/(S.mat.coal>0?2:1))).toFixed(1),'bars per minute']]
+  $('sLabel').innerHTML=`${ov.n}<small>${busy} of ${ov.slots} slot${ov.slots>1?'s':''} busy · ×${ov.spd} speed</small>`;
+  $('sHint').textContent=on?'Tap to stoke!':'Tap to smelt';
+  $('slotInfo').textContent=`${busy} of ${ov.slots} in use`;
+  const sig=S.oven+'|'+S.jobs.map(j=>j?j.ore+j.n+j.coal:'-').join(',');
+  if(sig!==sSig){sSig=sig;
+    const next=OVENS[S.oven+1];
+    $('slots').innerHTML=S.jobs.map((j,i)=>j?`<div class="slot on">${ingot(O[j.ore])}<div><b>${j.n} ${O[j.ore].n.toLowerCase()} bar${j.n>1?'s':''}</b><small id="jt${i}"></small><div class="sbar"><i id="jb${i}"></i></div></div>${j.coal?`<span class="coalTag">${COAL('')}×2</span>`:''}</div>`
+      :`<button class="slot empty" data-act="openSmelt" data-slot="${i}"><span class="plus">+</span><div><b>Empty slot ${i+1}</b><small>Tap to choose ore and amount</small></div></button>`).join('')
+      +(next&&next.slots>ov.slots?`<div class="slot locked"><span class="plus">🔒</span><div><b>Slot ${ov.slots+1}</b><small>Comes with the ${next.n} (Upgrades)</small></div></div>`:'');
+  }
+  $('sStats').innerHTML=[[`×${ov.spd}`,'oven speed'],[fmt(S.mat.coal),'coal (×2 speed)'],[ov.eff>1?`1 per ${ov.eff}`:'1 per bar','coal use'],[Math.round(ov.dbl*100)+'%','chance of a bonus bar']]
     .map(([v,l])=>`<div class="stat"><b>${v}</b><span class="mut sm">${l}</span></div>`).join('');
 }
 function renderVeins(){
@@ -818,7 +967,8 @@ function renderVeins(){
     <path id="crack1" d="M90 22L100 60L84 84" stroke="#120f0c" stroke-width="3.5" fill="none" opacity="0" stroke-linejoin="round"/>
     <path id="crack2" d="M84 84L104 112L94 150M100 60L134 76L160 70" stroke="#120f0c" stroke-width="3.5" fill="none" opacity="0" stroke-linejoin="round"/>
     <path id="crack3" d="M84 84L52 100L30 96M104 112L136 122L170 118M134 76L150 100" stroke="#120f0c" stroke-width="3.5" fill="none" opacity="0" stroke-linejoin="round"/></svg>`;
-  $('mLabel').innerHTML=`The deep rock · layer ${S.unlocked}<small>${rockMax()} toughness · you hit for ${S.lv.pick+1}</small>`;
+  $('mLabel').innerHTML=`The deep rock · layer ${S.unlocked}<small>${rockMax()} toughness · ${pick().n} hits for ${tapDmg()}</small>`;
+  $('pkHead').setAttribute('fill',pick().c);
   renderMine();updateBars();
 }
 let mSig='';
@@ -839,13 +989,13 @@ function renderMine(){
     $('odds').innerHTML=all.map(([id])=>{const e=t.find(x=>x[0]===id),p=e?e[1]/sum*100:0,ic=id==='gem'?gemIcon(G.ruby):matIcon(id),r=id==='gem'?2:rarOf(id),[rn,rc]=RAR[r];
       return `<div class="odd${e?'':' locked'}">${ic}<div><b>${id==='gem'?'Gem':nameOf(id)}</b><small style="color:${rc}">${e?rn:'Dig deeper'}</small></div><div class="bar"><i style="width:${Math.max(p,e?1:0)}%;background:${rc}"></i></div><span class="pc">${e?(p<1?p.toFixed(1):p.toFixed(0))+'%':'·'}</span></div>`}).join('');
   }
-  const st=[[S.lv.pick+1,'damage per tap'],[rockMax(),'rock toughness'],[m,m===1?'miner digging':'miners digging'],[m?(m*spd()/rockMax()*60).toFixed(1):'0','rocks per minute from miners']];
+  const st=[[tapDmg(),'damage per tap'],[rockMax(),'rock toughness'],[m,m===1?'miner digging':'miners digging'],[m?(m*spd()/rockMax()*60).toFixed(1):'0','rocks per minute from miners']];
   $('mStats').innerHTML=st.map(([v,l])=>`<div class="stat"><b>${v}</b><span class="mut sm">${l}</span></div>`).join('');
 }
 let uSig='';
 function renderUps(force){
   const g=emberGain(),ready=S.earned>=REB;
-  const sig=[S.embers,S.rebirths,fmt(S.earned),g,S.unlocked,...UPS.map(u=>{const l=lvl(u),mx=u.max&&u.max(l);return l+(mx?'m':S.gold>=Math.round(u.c(l))?'y':'n')})].join(',');
+  const sig=[S.embers,S.rebirths,fmt(S.earned),g,S.unlocked,S.level,S.oven,S.pickT,...[PICKS[S.pickT+1],OVENS[S.oven+1]].map(t=>t?S.gold>=t.cost:0),...UPS.map(u=>{const l=lvl(u),mx=u.max&&u.max(l);return l+(mx?'m':S.gold>=Math.round(u.c(l))?'y':'n')})].join(',');
   if(sig===uSig&&!force)return;uSig=sig;
   $('legacy').innerHTML=`<svg class="em" viewBox="0 0 24 24"><path d="M12 1Q20 9 18 16Q16 22 12 22Q8 22 6 16Q4 10 10 6Q10 11 13 12Q15 7 12 1Z" fill="url(#gFire)"/></svg>
     <h3>Legacy</h3>
@@ -854,10 +1004,30 @@ function renderUps(force){
     <div class="lbar"><i style="width:${Math.min(100,S.earned/REB*100)}%"></i></div>
     <button class="btn" id="reb" data-act="rebirth" ${ready?'':'disabled'}>${ready?`Rebirth for +${g} embers`:'Not ready yet'}</button>`;
   let afford=0;
-  $('ups').innerHTML=UPS.map(u=>{
-    const l=lvl(u),maxed=u.max&&u.max(l),c=maxed?0:Math.round(u.c(l));if(!maxed&&S.gold>=c)afford++;
+  const tierCard=(kind,t,i)=>{
+    const cur=kind==='pick'?S.pickT:S.oven,owned=i<=cur,isCur=i===cur,next=i===cur+1,gated=S.level<t.lv;
+    if(next&&!gated&&S.gold>=t.cost)afford++;
+    const icon=kind==='pick'?`<svg viewBox="0 0 120 120"><rect x="42" y="54" width="72" height="12" rx="5" fill="url(#gWoodH)" stroke="#24140a" stroke-width="1.5"/><path d="M64 4Q4 60 64 116Q36 60 64 4Z" fill="${t.c}" stroke="#0c0e10" stroke-width="2.2"/><path d="M64 4Q4 60 64 116Q36 60 64 4Z" fill="url(#gSheen)"/><rect x="29" y="47" width="24" height="26" rx="4" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="2"/></svg>`
+      :`<svg viewBox="0 0 48 48"><rect x="10" y="2" width="8" height="16" fill="${t.p[2]}"/><path d="M5 46V20Q5 10 24 10Q43 10 43 20V46Z" fill="${t.p[0]}" stroke="#1d1410" stroke-width="1.5"/><path d="M5 26H43M5 36H43M16 18V26M32 18V26M24 26V36" stroke="${t.p[1]}" stroke-width="1.5"/><path d="M14 46V36Q14 28 24 28Q34 28 34 36V46Z" fill="#1a0a05"/><path d="M17 46Q19 36 24 32Q29 38 31 46Z" fill="url(#gFire)"/>${Array.from({length:t.slots},(_,k)=>`<circle cx="${24-(t.slots-1)*4+k*8}" cy="6" r="2.6" fill="#ffb054"/>`).join('')}</svg>`;
+    const perks=kind==='pick'?[`${t.dmg} damage`,t.crit?`${t.crit*100}% critical hits`:'',t.luck?`+${Math.round(t.luck*100)}% rare finds`:'']
+      :[`${t.slots} ore${t.slots>1?'s':''} at once`,`×${t.spd} speed`,t.eff>1?`1 coal per ${t.eff} bars`:'',t.dbl?`${Math.round(t.dbl*100)}% bonus bars`:''];
+    const btn=isCur?`<button class="btn alt" disabled>${kind==='pick'?'Equipped':'In use'}</button>`:owned?`<button class="btn alt" disabled>Owned</button>`
+      :gated?`<button class="btn alt" disabled>Smith level ${t.lv}</button>`:next?`<button class="btn" data-act="buyTier" data-kind="${kind}" data-i="${i}" ${S.gold<t.cost?'disabled':''}>${COIN}${fmt(t.cost)}</button>`:`<button class="btn alt" disabled>Buy the one before</button>`;
+    return `<div class="tier${isCur?' cur':''}${gated&&!owned?' gate':''}"><div class="ti">${icon}</div><b>${t.n}</b><div class="perks">${perks.filter(Boolean).map(x=>`<span class="perk">${x}</span>`).join('')}</div>${btn}</div>`;
+  };
+  const card=u=>{
+    const l=lvl(u),maxed=u.max&&u.max(l),c=maxed?0:Math.round(u.c(l)),gate=u.gate&&u.gate(),gated=gate&&S.level<gate;if(!maxed&&!gated&&S.gold>=c)afford++;
     return `<div class="up">${upIcon(u)}<div><b>${u.n}</b><span class="lv">Level ${l}</span><div class="d">${u.d(l)}</div></div>
-      <button class="btn" data-act="buy" data-id="${u.id}" ${maxed||S.gold<c?'disabled':''}>${maxed?'Max':COIN+fmt(c)}</button></div>`}).join('');
+      <button class="btn${gated?' alt':''}" data-act="buy" data-id="${u.id}" ${maxed||gated||S.gold<c?'disabled':''}>${maxed?'Max':gated?'Smith lv '+gate:COIN+fmt(c)}</button></div>`};
+  const cat=(icon,t,d)=>`<div class="cat">${icon}<h2>${t}</h2></div><p class="catd">${d}</p>`;
+  const grp=g=>`<div class="ugrid">${UPS.filter(u=>u.g===g).map(card).join('')}</div>`;
+  $('ups').innerHTML=
+    cat(`<svg viewBox="0 0 48 48">${UPIC.pick}</svg>`,'Mining','Better pickaxes hit harder, find rarer materials and land critical hits.')
+    +`<div class="tiers">${PICKS.map((t,i)=>tierCard('pick',t,i)).join('')}</div>`+grp('mine')
+    +cat(`<svg viewBox="0 0 48 48">${UPIC.furnace}</svg>`,'Smelting','Bigger ovens smelt several ores at the same time, faster and with bonus bars.')
+    +`<div class="tiers">${OVENS.map((t,i)=>tierCard('oven',t,i)).join('')}</div>`
+    +cat(`<svg viewBox="0 0 48 48">${UPIC.hammer}</svg>`,'Forging','Forge orders faster on your own and with every strike.')+grp('forge')
+    +cat(`<svg viewBox="0 0 48 48">${UPIC.sign}</svg>`,'Shop','More customers, more room at the counter and more royal visitors.')+grp('shop');
   const dot=$('dotU');dot.hidden=!afford||S.tab==='ups';dot.textContent=afford;
 }
 function updateBars(){
@@ -866,7 +1036,7 @@ function updateBars(){
   $('fBar').style.width=c?Math.min(100,c.t/c.total*100)+'%':'0';
   const w=$('work');
   if(c&&w.firstChild){const h=Math.max(0,1-c.t/c.total);w.style.filter=`drop-shadow(0 0 ${4+14*h}px rgba(255,130,30,${.4+.6*h})) brightness(${1+.7*h}) sepia(${.6*h}) saturate(${1+2*h})`}else w.style.filter='';
-  const sm=S.smelt;$('sBar').style.width=(S.ore[sm.ore]>=2?Math.min(100,sm.t/smeltTime(O[sm.ore])*100):0)+'%';
+  S.jobs.forEach((j,i)=>{if(!j)return;const b=$('jb'+i),tx=$('jt'+i);if(!b)return;const per=barTime(O[j.ore],j.coal);b.style.width=Math.min(100,(j.done+j.t/per)/j.n*100)+'%';tx.textContent=`${j.done} of ${j.n} done · ${fmtT(Math.max(0,(j.n-j.done)*per-j.t))} left${j.bonus?` · +${j.bonus} bonus`:''}`});
   const fr=1-S.rockHp/rockMax();$('hpBar').style.width=(100-fr*100)+'%';
   [.15,.45,.7].forEach((th,i)=>{const c=$('crack'+(i+1));if(c)c.setAttribute('opacity',fr>th?1:0)});
   $('nextC').textContent=S.orders.length>=cap()?'The counter is full. Finish an order to make room.':`Next customer in about ${Math.ceil(S.next)}s`;
@@ -898,7 +1068,7 @@ function tick(){
   S.next-=dt;if(S.next<=0){const n=S.orders.length;spawn();S.next=iv(S.lv.sign);if(S.orders.length>n&&S.tab!=='forge'){$('dotF').hidden=false;$('dotF').textContent='!'}}
   for(const o of S.orders)if(!(S.craft&&S.craft.id===o.id)){o.pat-=dt;if(o.pat<=0){S.orders=S.orders.filter(x=>x!==o);toast(`${o.name} got tired of waiting and left`);mark('orders')}}
   if(S.craft){S.craft.t+=dt*forgeRate();if(S.craft.t>=S.craft.total)finish()}
-  if(smeltStep(dt*smeltRate())&&S.tab==='smelt')sfx.bar();
+  jobsStep(dt);
   if(S.lv.miners){const got=hit(S.lv.miners*spd()*dt);if(got.length&&S.tab==='mine'&&!document.hidden)shatter(got)}
   if((upsTimer+=dt)>1){upsTimer=0;mark('ups')}
   S.last=Date.now();
@@ -918,12 +1088,12 @@ $('forge').addEventListener('pointerdown',()=>{
 });
 $('smelter').addEventListener('pointerdown',e=>{
   const box=$('smelter'),[x,y]=xy(e,box);
-  if(S.ore[S.smelt.ore]<2){toast(`You need ${O[S.smelt.ore].n.toLowerCase()} ore. Head to the Mine!`);return}
-  S.smelt.t+=0.7*spd();sfx.whoosh();sparks(box,x,y,8);
+  if(!S.jobs.some(Boolean)){openMenu();return}
+  S.jobs.forEach(j=>{if(j)j.t+=0.7*spd()});sfx.whoosh();sparks(box,x,y,8);
   box.classList.add('boost');clearTimeout(box._b);box._b=setTimeout(()=>box.classList.remove('boost'),350);
-  if(smeltStep(0))sfx.bar();
-  flush();updateBars();
+  jobsStep(0);flush();updateBars();
 });
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeMenu()});
 let lastSwing=0,rockBusy=0;
 $('mine').addEventListener('pointerdown',()=>{
   const now=performance.now(),cd=swingCd();
@@ -933,7 +1103,9 @@ $('mine').addEventListener('pointerdown',()=>{
   swingPick(dur);
   setTimeout(()=>{
     sfx.mine();impact();
-    const got=hit(S.lv.pick+1);
+    const crit=Math.random()<pick().crit,box=$('mine'),c=rockCenter();
+    const got=hit(tapDmg()*(crit?3:1));
+    if(crit)pop(box,c.x+c.w*.3,c.y-c.h*.3,'CRITICAL!');
     if(got.length)shatter(got);
     flush();updateBars();
   },RM?0:dur*.5);
@@ -947,8 +1119,18 @@ document.addEventListener('click',e=>{
   if(a==='tab'){show(b.dataset.go);mark(...ALL)}
   if(a==='sellStone'&&S.mat.stone){const g=Math.round(S.mat.stone*gm());S.gold+=g;S.earned+=g;S.mat.stone=0;sfx.coin();coinFly(b,4);mark('hud','mine','ups')}
   if(a==='sellGem'&&S.gems[b.dataset.id]){const x=G[b.dataset.id],g=Math.round(x.sell*gm());S.gems[x.id]--;S.gold+=g;S.earned+=g;sfx.coin();coinFly(b,5);mark('hud','mine','ups','orders')}
-  if(a==='goSmelt'){if(S.smelt.ore!==b.dataset.ore){S.smelt.ore=b.dataset.ore;S.smelt.t=0}show('smelt');mark('smelt')}
-  if(a==='smOre'&&S.smelt.ore!==b.dataset.ore){S.smelt.ore=b.dataset.ore;S.smelt.t=0;sfx.click();mark('smelt')}
+  if(a==='goSmelt'){show('smelt');mark(...ALL);flush();openMenu(null,b.dataset.ore,+b.dataset.n)}
+  if(a==='openSmelt')openMenu(+b.dataset.slot);
+  if(a==='buyTier')buyTier(b.dataset.kind,+b.dataset.i);
+  if(menu){
+    if(a==='mOre'){menu.ore=b.dataset.ore;clampMenu();renderMenu()}
+    if(a==='mDec'){menu.n--;clampMenu();renderMenu()}
+    if(a==='mInc'){menu.n++;clampMenu();renderMenu()}
+    if(a==='mMax'){menu.n=maxN();clampMenu();renderMenu()}
+    if(a==='mCoal'&&S.mat.coal){menu.coal=!menu.coal;clampMenu();renderMenu()}
+    if(a==='mClose')closeMenu();
+    if(a==='mStart'){startJob(menu.slot,menu.ore,menu.n,menu.coal);closeMenu()}
+  }
   if(a==='buy')buy(b.dataset.id);
   if(a==='rebirth'){if(b.dataset.armed){rebirth();return}b.dataset.armed=1;b.textContent='Tap again to rebirth';setTimeout(()=>mark('ups','upsF'),3000)}
   flush();save();
@@ -966,15 +1148,18 @@ window.__save=()=>S&&save();window.__resume=()=>S&&resume();
 
 function start(d){
   let s=d&&d.S;
-  if(!s){try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+  if(!s){try{s=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(OLDKEY))}catch(e){}}
   const f=fresh();
   S=Object.assign(f,s||{});
   for(const k of['lv','ore','bars','smelt','mat','gems'])S[k]=Object.assign(fresh()[k],S[k]||{});
+  if(s&&!(s.v>=3)){S.level=1+Math.min(12,Math.floor((s.sold||0)/4));S.xp=0;S.v=3}
+  if(!O[S.lastOre])S.lastOre='copper';
+  normJobs();
   if(!Array.isArray(S.finds))S.finds=[];
   if(!(S.rockHp>0)||S.rockHp>rockMax())S.rockHp=rockMax();
   if(!O[S.smelt.ore])S.smelt.ore='copper';
   if(S.tab==='shop')S.tab='forge';
-  if(!(s&&s.v>=2)&&s){S.earned=S.earned||S.gold;S.v=2}
+  if(s&&!s.earned)S.earned=S.gold;
   embersInit('embers',66,30);embersInit('embers2',20,30);
   catchUp((Date.now()-S.last)/1000);
   show(S.tab||'forge');mark(...ALL);flush();
