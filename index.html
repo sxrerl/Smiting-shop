@@ -103,9 +103,60 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 .station>svg{display:block;width:100%}
 .work{position:absolute;left:44%;bottom:79%;width:34%;transform:translateX(-50%) rotate(-8deg);transition:filter .3s}
 .work svg{display:block;width:100%}
+.bellowsV{position:absolute;right:31%;bottom:20%;width:15%;max-width:90px;z-index:2;transform-origin:100% 50%}
+.bellowsV[hidden]{display:none}
+.working .bpump{transform-box:fill-box;transform-origin:100% 50%;animation:pump .6s ease-in-out infinite alternate}
+@keyframes pump{to{transform:scaleY(.82)}}
+.lantern{position:absolute;left:30%;top:12%;width:6%;max-width:34px;z-index:2}
+.lantern[hidden],.lglow[hidden]{display:none}
+.lglow{position:absolute;left:33%;top:20%;width:30%;height:40%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#ffd27a55,transparent);z-index:1;pointer-events:none}
 .hammer{position:absolute;width:32%;right:-4%;top:-22%;transform-origin:95% 50%;transform:rotate(62deg);z-index:4;filter:drop-shadow(0 6px 6px #0008)}
 </style>
-<section id="v-forge">
+<style>
+.shop{background:radial-gradient(ellipse 45% 40% at 50% 34%,#ffb34a30,transparent 70%),repeating-linear-gradient(90deg,#00000045 0 3px,transparent 3px 56px),linear-gradient(#5e412c,#43301f 60%,#2e2014)}
+.door{position:absolute;left:50%;bottom:28%;width:46%;max-width:240px;height:58%;transform:translateX(-50%);border-radius:50% 50% 0 0/26% 26% 0 0;background:radial-gradient(ellipse at 50% 75%,#1d140d,#040302 72%);box-shadow:0 0 0 9px #5a3a22,0 0 0 13px #2a1a10,inset 0 0 50px #000;z-index:1}
+.visitor{position:absolute;left:50%;bottom:24%;width:min(44%,230px);transform:translateX(-50%);opacity:0;z-index:2;will-change:transform,opacity,filter}
+.visitor svg{display:block;width:100%}
+.bubble{position:absolute;right:4%;top:11%;width:min(50%,300px);z-index:6;background:#fbf2dc;color:#3a2414;border-radius:16px;padding:10px 14px;font-weight:700;font-size:16px;line-height:1.3;box-shadow:0 6px 16px #0009;min-height:46px;opacity:0;transform:scale(.8);transform-origin:0 100%;transition:opacity .2s,transform .2s}
+.bubble.on{opacity:1;transform:scale(1)}
+.bubble::after{content:"";position:absolute;left:14px;bottom:-12px;border-width:12px 12px 0 0;border-style:solid;border-color:#fbf2dc transparent transparent}
+.bubble b{display:block;font-size:13px;color:#8a5a2a}
+.ctable{position:absolute;left:-2%;right:-2%;bottom:0;height:31%;z-index:4;background:repeating-linear-gradient(0deg,#00000018 0 2px,transparent 2px 13px),linear-gradient(#b07a45,#8a5a33 14%,#6a4426 65%,#4a2e18);border-top:5px solid #c99a5e;box-shadow:0 -8px 18px #0009}
+.notes{position:absolute;left:5%;right:5%;top:12%;bottom:12%;display:flex;gap:2.5%;justify-content:center;align-items:center}
+.note{position:relative;flex:0 1 19%;max-width:92px;height:100%;border:0;padding:4px;border-radius:3px;background:radial-gradient(ellipse at 30% 20%,#fbf0d2,#e2c890);color:#3a2414;box-shadow:0 4px 8px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 11px/1.1 "Alegreya Sans",sans-serif;transform:rotate(var(--r));cursor:pointer}
+.note svg{width:62%;height:auto;max-height:60%}
+.note small{font-size:11px;color:#8a5a00;display:inline-flex;align-items:center;gap:2px}.note small svg{width:11px;height:11px}
+.note.royal{background:radial-gradient(ellipse at 30% 20%,#fff6dc,#e9cf8c);box-shadow:0 0 0 2px #b8862a,0 0 12px #f2c23066,0 4px 8px #0009}
+.note.royal::before{content:"★";position:absolute;right:-5px;top:-7px;width:18px;height:18px;border-radius:50%;background:#9a1f16;color:#ffe7b0;font-size:11px;line-height:18px;text-align:center}
+.note.slot{background:none;box-shadow:none;border:2px dashed #ffffff30;cursor:default}
+.note.pending{visibility:hidden}
+.note.busy::after{content:"FORGING";position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-18deg);border:2px solid #b8201a;color:#b8201a;font-size:10px;padding:1px 4px;border-radius:3px;background:#fbf0d2cc}
+.flynote{position:absolute;z-index:7;width:64px;height:84px;border-radius:3px;background:radial-gradient(ellipse at 30% 20%,#fbf0d2,#e2c890);box-shadow:0 6px 12px #000a;pointer-events:none;display:grid;place-items:center}
+.flynote svg{width:60%}
+.csign{position:absolute;left:50%;top:2%;transform:translateX(-50%);z-index:2;width:min(46%,230px)}
+.csign svg{display:block;width:100%}
+.banners{position:absolute;inset:0;z-index:1;pointer-events:none}
+.banners svg{position:absolute;top:0;width:11%;max-width:60px}
+.nm{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;margin:6px 0 10px}
+.nm .face{width:72px;height:72px}
+.quote{font-style:italic;font-size:17px;color:#f0dcc0;background:#0003;border-left:3px solid var(--brass);padding:8px 12px;border-radius:6px;margin:0 0 12px}
+.ntick{color:var(--brown);border-radius:8px;padding:12px;background:radial-gradient(ellipse at 25% 15%,#fbf0d2,#ecd6a8 60%,#d8b880)}
+.nact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+</style>
+<section id="v-counter" hidden>
+  <div class="scene shop" id="counter" aria-label="Shop counter">
+    <div class="banners" id="banners"></div>
+    <div class="csign" id="csign"></div>
+    <div class="door"></div>
+    <div class="visitor" id="visitor"></div>
+    <div class="bubble" id="bubble"></div>
+    <div class="ctable"><div class="notes" id="notes"></div></div>
+  </div>
+  <p class="mut sm" id="nextC2" style="margin-top:12px"></p>
+  <p class="mut sm">Tap a note on the counter to read it.</p>
+</section>
+
+<section id="v-forge" hidden>
   <div class="scene forge-bg" id="forge" role="button" aria-label="Anvil, tap to hammer">
     <svg class="rack" viewBox="0 0 180 110" aria-hidden="true">
       <rect x="4" y="8" width="172" height="12" rx="3" fill="url(#gWood)"/><circle cx="14" cy="14" r="2.5" fill="#222"/><circle cx="166" cy="14" r="2.5" fill="#222"/>
@@ -127,6 +178,12 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
       <path class="fl b" d="M50 190Q54 164 66 152Q66 170 80 146Q88 172 100 190Z" fill="#ffd27a" opacity=".85"/>
       <path class="fl c" d="M60 190Q64 174 74 166Q76 178 88 170Q92 182 92 190Z" fill="#fff3c0"/>
       <path d="M30 186H120" stroke="#1a0d07" stroke-width="8"/>
+    </svg>
+    <svg class="bellowsV" id="bellowsV" viewBox="0 0 80 60" aria-hidden="true" hidden>
+      <path class="bpump" d="M4 14L52 6V54L4 46Z" fill="#7a4a24" stroke="#2a180c" stroke-width="2"/>
+      <path class="bpump" d="M10 20H46M10 30H46M10 40H46" stroke="#4a2e18" stroke-width="2.5"/>
+      <rect x="0" y="10" width="8" height="40" rx="2" fill="url(#gWood)"/>
+      <path d="M52 24L76 27V33L52 36Z" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="1.5"/>
     </svg>
     <div class="embers" id="embers"></div>
     <div class="floor"></div>
@@ -150,7 +207,7 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
       <svg class="hammer" id="hammer" viewBox="0 0 100 100" aria-hidden="true">
         <rect x="26" y="45" width="72" height="10" rx="4" fill="url(#gWood)" stroke="#2a180c" stroke-width="1.5"/>
         <rect x="84" y="44" width="10" height="12" rx="2" fill="#4a2e18"/>
-        <rect x="4" y="28" width="30" height="44" rx="5" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="2"/>
+        <rect id="hmHead" x="4" y="28" width="30" height="44" rx="5" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="2"/>
         <rect x="4" y="28" width="30" height="44" rx="5" fill="url(#gSheen)"/>
         <rect x="2" y="26" width="6" height="48" rx="2" fill="#9aa4ae"/>
       </svg>
@@ -190,7 +247,7 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 .tile.locked svg{filter:brightness(0) opacity(.45)}
 .tile.locked b{color:var(--mut)}
 </style>
-<section id="v-forge2">
+<section id="v-forge2" hidden>
   <h2>Orders <small id="oCount"></small></h2>
   <div id="orders"></div>
   <p class="mut sm" id="nextC"></p>
@@ -322,6 +379,12 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
     </svg>
     <div class="tglow pulse"></div>
     <div class="beam"></div><div class="post" style="left:6%"></div><div class="post" style="right:6%"></div>
+    <div class="lglow pulse" id="lglow" hidden></div>
+    <svg class="lantern" id="lantern" viewBox="0 0 30 60" aria-hidden="true" hidden>
+      <path d="M15 0V10" stroke="#3d434a" stroke-width="2"/><path d="M9 12Q15 6 21 12" stroke="#5c646d" stroke-width="2" fill="none"/>
+      <rect x="7" y="12" width="16" height="4" rx="1" fill="#5c646d"/><path d="M8 16H22L24 44H6Z" fill="#ffd27a" stroke="#5c646d" stroke-width="2"/>
+      <path class="fl" d="M15 22Q19 30 17 35Q15 38 13 35Q11 30 15 22Z" fill="#ff8a2a"/><rect x="5" y="44" width="20" height="5" rx="1.5" fill="#5c646d"/>
+    </svg>
     <svg class="torch" viewBox="0 0 30 70" aria-hidden="true">
       <path class="fl" d="M15 2Q24 14 21 22Q19 28 15 28Q11 28 9 22Q6 14 15 2Z" fill="url(#gFire)"/>
       <path class="fl b" d="M15 10Q19 17 18 22Q17 26 15 26Q13 26 12 22Q11 17 15 10Z" fill="#fff3c0"/>
@@ -413,8 +476,8 @@ h1{font-size:32px;flex:1;background:linear-gradient(#ffe2b0,#f2a34a 60%,#c96a1c)
 </main>
 
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:linear-gradient(#1f1610,#120d09);border-top:1px solid #5a4330;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 18px #0009}
-nav button{position:relative;border:0;background:none;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#9a8878;font-size:14px;font-weight:800}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:linear-gradient(#1f1610,#120d09);border-top:1px solid #5a4330;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 18px #0009}
+nav button{position:relative;border:0;background:none;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#9a8878;font-size:13px;font-weight:800;padding:0}
 nav button svg{width:30px;height:24px}
 nav button[aria-current=true]{color:#ffb054}
 nav button[aria-current=true]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--ember);box-shadow:0 0 12px var(--ember)}
@@ -425,7 +488,8 @@ nav .dot{position:absolute;top:8px;right:calc(50% - 22px);min-width:18px;height:
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <nav>
-  <button data-tab="forge" aria-current="true"><svg viewBox="0 0 200 130"><path d="M14 30H150Q182 30 196 18Q192 52 150 56H134V72H122L134 100H150V118H50V100H66L78 72H66V56H36Q16 52 14 30Z" fill="currentColor"/></svg>Forge<span class="dot" id="dotF" hidden></span></button>
+  <button data-tab="counter"><svg viewBox="0 0 48 40"><rect x="3" y="20" width="42" height="7" rx="2" fill="currentColor"/><rect x="7" y="27" width="5" height="12" fill="currentColor"/><rect x="36" y="27" width="5" height="12" fill="currentColor"/><path d="M15 19V9h9l4 4v6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="34" cy="14" r="4" fill="currentColor"/></svg>Counter</button>
+  <button data-tab="forge"><svg viewBox="0 0 200 130"><path d="M14 30H150Q182 30 196 18Q192 52 150 56H134V72H122L134 100H150V118H50V100H66L78 72H66V56H36Q16 52 14 30Z" fill="currentColor"/></svg>Forge<span class="dot" id="dotF" hidden></span></button>
   <button data-tab="smelt"><svg viewBox="0 0 48 40"><path d="M8 38V16Q8 6 24 6Q40 6 40 16V38Z" fill="currentColor"/><path d="M17 38V26Q17 20 24 20Q31 20 31 26V38Z" fill="#120d09"/><path d="M20 38Q21 30 24 27Q27 31 28 38Z" fill="currentColor"/></svg>Smelter</button>
   <button data-tab="mine"><svg viewBox="0 0 48 40"><path d="M5 14Q24 -1 43 14Q24 6 5 14Z" fill="currentColor"/><rect x="22" y="8" width="4.5" height="31" rx="2" fill="currentColor"/></svg>Mine</button>
   <button data-tab="ups"><svg viewBox="0 0 48 40"><path d="M24 3L41 21H31V38H17V21H7Z" fill="currentColor"/></svg>Upgrades<span class="dot" id="dotU" hidden></span></button>
@@ -476,7 +540,24 @@ const $=id=>document.getElementById(id);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 let S,dirty={};
 const mark=(...k)=>k.forEach(x=>dirty[x]=1);
-const ALL=['hud','orders','forge','book','smelt','veins','mine','ups'];
+const ALL=['hud','orders','forge','book','smelt','veins','mine','ups','counter'];
+const GREET=['Good day, smith!','Morning! Busy forge you have.','Hello there!','They say you are the best in town.','Ah, finally an open shop.','Greetings from the market square!','Evening, friend.','Is this the famous Smithly?'];
+const WHY={dagger:['I need something small for the road.','My letter opener is a disgrace.','Every traveller needs a good dagger.'],
+  axe:['Winter is coming and the woodpile is empty.','The old oak behind my house has to go.','My father\'s axe finally broke.'],
+  sword:['My old blade snapped in a duel.','I join the city guard next week.','A knight without a sword is just a man in a tin can.'],
+  helmet:['A rock hit my head in the mines. Never again.','My son starts his training tomorrow.','The last helmet had a dent the size of a fist.'],
+  shield:['Bandits are back on the north road.','Arrows keep finding me. I need a wall.','The tournament rules say shields only.'],
+  bow:['The deer in the east woods are getting clever.','I want to win the archery fair this year.','Wolves were seen near the farms.'],
+  mace:['Our temple needs a proper guardian.','Skeletons in the crypt do not care for swords.','Something big lives under the bridge.'],
+  armor:['The tournament is in three days!','I leave for the frontier at dawn.','My armor is more rust than metal.'],
+  ring:['I am going to propose. Please, not a word to anyone.','A gift for my mother\'s birthday.','A ring to remember an old friend.'],
+  crown:['The coronation cannot wait.','A crown for the harvest festival queen.','Every ruler needs a crown that shines.']};
+const SPWHY={king:'The kingdom requires your finest work.',slayer:'A dragon was seen over the mountains.',wizard:'Metal sings to the arcane. Make it sing.'};
+function makeMsg(o){
+  if(o.special)return SPWHY[o.job]+' '+rnd(WHY[o.item]);
+  const r=Math.random();
+  return r<.3?rnd(GREET):r<.65?rnd(WHY[o.item]):rnd(GREET)+' '+rnd(WHY[o.item]);
+}
 
 const fresh=()=>({v:3,level:1,xp:0,oven:0,pickT:0,jobs:[null],lastOre:'copper',gold:0,rep:0,earned:0,embers:0,rebirths:0,sound:true,
   ore:Object.fromEntries(ORES.map(o=>[o.id,0])),bars:Object.fromEntries(ORES.map(o=>[o.id,0])),
@@ -488,7 +569,7 @@ const fresh=()=>({v:3,level:1,xp:0,oven:0,pickT:0,jobs:[null],lastOre:'copper',g
 const spd=()=>1+0.05*S.embers;
 const gm=()=>1+0.1*S.embers;
 const tapPow=l=>+(0.6*(1+0.5*l)).toFixed(1);
-const iv=l=>Math.max(4,Math.round(14*0.85**l));
+const iv=l=>Math.max(15,Math.round(45*0.86**l));
 const cap=()=>2+S.lv.stalls;
 const forgeRate=()=>(1+0.25*S.lv.bellows)*spd();
 const smeltRate=()=>(1+0.3*S.lv.furnace)*spd();
@@ -570,9 +651,9 @@ const HATS={
   slayer:'<path d="M18 27Q18 12 32 12Q46 12 46 27Z" fill="#4a4f55"/><path d="M18 27Q18 12 32 12Q46 12 46 27Z" fill="url(#gSheen)"/><path d="M20 19Q9 15 8 3Q13 12 22 13Z M44 19Q55 15 56 3Q51 12 42 13Z" fill="#e8dcc0" stroke="#8a7a5a"/><path d="M38 27L42 37" stroke="#9a2a1a" stroke-width="1.5"/>',
   wizard:'<path d="M11 23Q32 29 53 23L42 18L35 -4L26 18Z" fill="#3b2d7a"/><path d="M11 23Q32 29 53 23L42 18L35 -4L26 18Z" fill="url(#gShade)"/><path d="M17 21.5Q32 26.5 47 21.5" stroke="#d9b54a" stroke-width="2.5" fill="none"/><path d="M31 9l1 2 2 .3-1.5 1.4.4 2L31 13.7l-1.9 1 .4-2L28 11.3l2-.3z" fill="#f2c230"/>',
   miner:'<path d="M18 22Q18 10 32 10Q46 10 46 22Z" fill="#e0b13a"/><path d="M18 22Q18 10 32 10Q46 10 46 22Z" fill="url(#gSheen)"/><path d="M15 22h34v3H15z" fill="#a87b14"/><circle cx="32" cy="15" r="3.5" fill="#fff6c8" stroke="#a87b14"/>'};
-function face(o,cls='face'){
+function face(o,cls='face',bare){
   const hair=o.hair||'#4a2f1d';
-  let s=`<svg class="${cls}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${o.bg||'#4a3528'}"/><circle cx="32" cy="32" r="32" fill="url(#gShade)"/>`;
+  let s=`<svg class="${cls}" viewBox="0 0 64 64">${bare?'':`<circle cx="32" cy="32" r="32" fill="${o.bg||'#4a3528'}"/><circle cx="32" cy="32" r="32" fill="url(#gShade)"/>`}`;
   s+=`<path d="M7 64Q8 46 32 45Q56 46 57 64Z" fill="${o.shirt}"/><path d="M7 64Q8 46 32 45Q56 46 57 64Z" fill="url(#gShade)"/><path d="M25 46L32 55L39 46" fill="none" stroke="#0006" stroke-width="2"/>`;
   s+=`<rect x="27" y="38" width="10" height="9" fill="${o.skin}"/><rect x="27" y="38" width="10" height="9" fill="#0002"/><ellipse cx="20" cy="31" rx="2.6" ry="3.6" fill="${o.skin}"/><ellipse cx="44" cy="31" rx="2.6" ry="3.6" fill="${o.skin}"/><ellipse cx="32" cy="30" rx="12" ry="13.5" fill="${o.skin}"/><ellipse cx="32" cy="30" rx="12" ry="13.5" fill="url(#gShade)"/>`;
   s+=`<path d="M20 29Q19 15 32 15.5Q45 15 44 29Q41 21 32 21Q23 21 20 29Z" fill="${hair}"/>`;
@@ -729,14 +810,13 @@ function spawn(){
     const sp=rnd(SPECIALS),want=sp.want.filter(id=>S.rep>=I[id].rep),item=want.length?rnd(want):rnd(avail).id,or=ORES[S.unlocked-1];
     o={special:1,name:rnd(sp.names),job:sp.job,skin:rnd(SKIN.slice(0,5)),hair:sp.hair,shirt:sp.shirt,bg:sp.bg,beard:sp.beard,item,ore:or.id,max:150,repGain:5,
       reward:Math.round(I[item].v*or.m*(1+S.rep*0.01)*gm()*sp.mult)};
-    sfx.fanfare();toast(`${o.name} has entered your shop!`,STAR);
   }else{
     const tier=Math.min(S.unlocked-1,Math.floor(Math.random()**0.75*S.unlocked)),it=rnd(avail),or=ORES[tier];
     o={name:rnd(NAMES),job:rnd(JOBS),skin:rnd(SKIN),hair:rnd(HAIR),shirt:rnd(SHIRT),beard:Math.random()<.3?1:0,item:it.id,ore:or.id,max:60+Math.random()*40,repGain:1,
       reward:Math.round(it.v*or.m*(1+S.rep*0.01)*gm())};
-    sfx.bell();
   }
-  o.id=S.uid++;o.pat=o.max;S.orders.push(o);mark('orders');
+  o.id=S.uid++;o.pat=o.max;o.seen=false;o.msg=makeMsg(o);o.r=(Math.random()-.5)*10;S.orders.push(o);mark('orders','counter');
+  setTimeout(playVisits,50);
 }
 function gainXP(n){
   S.xp+=n;let up=0;
@@ -787,7 +867,7 @@ function openMenu(slot,ore,n){
   if(!n)menu.n=Math.floor(S.ore[ore]/2);
   clampMenu();renderMenu();$('sheet').hidden=false;sfx.click();
 }
-function closeMenu(){menu=null;$('sheet').hidden=true}
+function closeMenu(){menu=null;noteOpen=null;$('sheet').hidden=true}
 function renderMenu(){
   if(!menu)return;
   const o=O[menu.ore],ov=oven(),t=menu.n*barTime(o,menu.coal),mx=maxN();
@@ -872,6 +952,7 @@ function catchUp(sec){
   S.last=Date.now();
   sec=Math.min(sec,8*3600);if(sec<2)return;
   const msgs=[];
+  {let t=sec,n=0;while(S.orders.length<cap()&&t>=S.next){t-=S.next;spawn();n++;S.next=iv(S.lv.sign)}if(S.orders.length<cap())S.next-=t;if(n)msgs.push(`got ${n} new note${n>1?'s':''}`)}
   if(S.lv.miners){const got=hit(S.lv.miners*spd()*sec);if(got.length)msgs.push(`dug up ${got.length} finds`)}
   const b=jobsStep(sec);if(b)msgs.push(`smelted ${b} bars`);
   if(S.craft){S.craft.t+=sec*forgeRate();if(S.craft.t>=S.craft.total){finish();msgs.push('finished an order')}}
@@ -889,11 +970,12 @@ function renderHud(){
 let oSig='';
 function renderOrders(){
   const el=$('orders');
-  const sig=cap()+'|'+(S.craft?S.craft.id:'')+'|'+S.orders.map(o=>{const it=I[o.item],b=S.bars[o.ore];return o.id+':'+Math.min(b,it.bars)+':'+(b>=it.bars?2:S.ore[o.ore]>=(it.bars-b)*2?1:0)+':'+Math.min(gemTotal(),it.gems||0)}).join(',');
+  const seen=S.orders.filter(o=>o.seen);
+  const sig=cap()+'|'+(S.craft?S.craft.id:'')+'|'+seen.map(o=>{const it=I[o.item],b=S.bars[o.ore];return o.id+':'+Math.min(b,it.bars)+':'+(b>=it.bars?2:S.ore[o.ore]>=(it.bars-b)*2?1:0)+':'+Math.min(gemTotal(),it.gems||0)}).join(',');
   if(sig===oSig)return;oSig=sig;
-  $('oCount').textContent=`${S.orders.length} of ${cap()} waiting`;
-  if(!S.orders.length){el.innerHTML='<div class="empty">The shop is quiet. A customer will walk in soon.</div>';return}
-  el.innerHTML=S.orders.map(o=>{
+  $('oCount').textContent=`${seen.length} of ${cap()} notes`;
+  if(!seen.length){el.innerHTML='<div class="empty">No orders yet. New notes arrive at the Counter.</div>';return}
+  el.innerHTML=seen.map(o=>{
     const it=I[o.item],or=O[o.ore],bars=S.bars[or.id],busy=S.craft&&S.craft.id===o.id,need=it.bars,oreNeed=(need-bars)*2,gn=it.gems||0,gt=gemTotal();
     const btn=busy?'<button class="btn" disabled>Forging</button>'
       :bars>=need&&gt<gn?`<button class="btn alt" data-act="goMine">Gems</button>`
@@ -904,16 +986,86 @@ function renderOrders(){
       <div class="who"><b>${o.name}</b> <span>${o.special?TITLES[o.job]:'the '+o.job}</span>${o.special?'<span class="tag">×'+(SPECIALS.find(s=>s.job===o.job)||{mult:3}).mult+' pay</span>':''}</div>
       <div class="want">${itemSVG(o.item,or.c)}${or.n} ${it.n}</div>
       <div class="mats">${ingot(or)} ${busy?'On the anvil':Math.min(bars,need)+'/'+need+' bars'}${gn&&!busy?` ${gemIcon(G.ruby)} ${Math.min(gt,gn)}/${gn} gems`:''} <span class="pay">${COIN}${fmt(o.reward)}</span></div>
-    </div>${btn}<div class="pat"><span>⏳</span><div><i id="p${o.id}"></i></div></div></div>`}).join('');
+    </div>${btn}</div>`}).join('');
   updateBars();
 }
 function renderForge(){
-  const c=S.craft,o=c&&S.orders.find(x=>x.id===c.id);
+  const c=S.craft,o=c&&S.orders.find(x=>x.id===c.id),hl=S.lv.hammer,bl=S.lv.bellows;
+  $('hmHead').setAttribute('fill',hl>=6?'#f2c230':hl>=3?'#5c6b78':'url(#gSteel)');
+  const bv=$('bellowsV');bv.hidden=!bl;bv.style.transform=`scale(${Math.min(1.5,.8+.08*bl)})`;
+  $('forge').classList.toggle('working',!!c);
   if(o){$('work').innerHTML=itemSVG(o.item,O[o.ore].c);
     $('fLabel').innerHTML=`${O[o.ore].n} ${I[o.item].n}<small>for ${o.name} · ${fmt(o.reward)} gold</small>`;
     $('fHint').textContent='Tap to strike!'}
   else{$('work').innerHTML='';$('fLabel').innerHTML='The anvil is ready<small>Pick an order below to start</small>';$('fHint').textContent=''}
-  $('dotF').hidden=true;
+}
+const signSVG=l=>{
+  const t=l>=7?['url(#gGold)','#8a6410','#5a2a0a']:l>=4?['#7a2a1a','#f2c230','#ffe7b0']:l>=1?['#5a3a20','#ff9a3a','#ffd9a8']:['#7a5530','#3a2412','#3a2412'];
+  return `<svg viewBox="0 0 230 70" aria-hidden="true">${l>=4?'<path d="M30 0V14M200 0V14" stroke="#3d434a" stroke-width="4"/>':''}
+    <rect x="10" y="12" width="210" height="50" rx="${l>=4?12:4}" fill="${t[0]}" stroke="${l>=7?'#fff1a8':'#2a1a10'}" stroke-width="${l>=7?4:3}"/>
+    ${l>=1?`<rect x="18" y="19" width="194" height="36" rx="${l>=4?8:2}" fill="none" stroke="${t[1]}" stroke-width="2" opacity=".8"/>`:''}
+    <text x="115" y="47" text-anchor="middle" font-family="Pirata One,Georgia,serif" font-size="32" fill="${t[2]}">Smithly</text>
+    ${l>=4?'<path d="M32 30H50Q56 30 58 26Q57 36 50 37H46V41H44L46 46H36L38 41H36V37H34Q30 36 32 30Z M172 30H190Q196 30 198 26Q197 36 190 37H186V41H184L186 46H176L178 41H176V37H174Q170 36 172 30Z" fill="'+t[1]+'"/>':''}</svg>`};
+const bannerSVG=(x,side)=>`<svg viewBox="0 0 40 90" style="${side}:${x}%" aria-hidden="true"><rect x="2" y="0" width="36" height="5" rx="2" fill="url(#gWood)"/><path d="M5 5H35V80L20 70L5 80Z" fill="#8e1d2a"/><path d="M5 5H35V80L20 70L5 80Z" fill="url(#gShade)"/><path d="M12 30L13 20L17 25L20 16L23 25L27 20L28 30Z" fill="url(#gGold)"/><path d="M8 8H32" stroke="#f2c230" stroke-width="1.5"/></svg>`;
+function renderCounter(){
+  $('csign').innerHTML=signSVG(S.lv.sign);
+  const b=S.lv.charter;$('banners').innerHTML=[[3,'left'],[3,'right'],[15,'left'],[15,'right'],[27,'left']].slice(0,b).map(([x,s])=>bannerSVG(x,s)).join('');
+  const n=cap();
+  $('notes').innerHTML=Array.from({length:n},(_,i)=>{const o=S.orders[i];
+    if(!o)return '<div class="note slot" style="--r:0deg"></div>';
+    const busy=S.craft&&S.craft.id===o.id;
+    return `<button class="note${o.special?' royal':''}${o.seen?'':' pending'}${busy?' busy':''}" id="n${o.id}" data-act="note" data-id="${o.id}" style="--r:${(o.r||0).toFixed(1)}deg" aria-label="Order note from ${o.name}">${itemSVG(o.item,O[o.ore].c)}${O[o.ore].n} ${I[o.item].n}<small>${COIN}${fmt(o.reward)}</small></button>`}).join('');
+}
+let visiting=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function playVisits(){
+  if(visiting||!S||S.tab!=='counter'||document.hidden)return;
+  const o=S.orders.find(x=>!x.seen);if(!o)return;
+  visiting=true;
+  if(RM){o.seen=true;visiting=false;mark('orders','counter');flush();return playVisits()}
+  const v=$('visitor'),bub=$('bubble');
+  v.getAnimations().forEach(a=>a.cancel());v.innerHTML=face(o,'',true);
+  sfx.bell();
+  await v.animate([{opacity:0,filter:'brightness(0)',transform:'translateX(-50%) translateY(30px) scale(.9)'},{opacity:1,filter:'brightness(.15)',transform:'translateX(-50%) translateY(10px) scale(.95)',offset:.45},{opacity:1,filter:'brightness(1)',transform:'translateX(-50%) translateY(0) scale(1)'}],{duration:1100,easing:'ease-out',fill:'forwards'}).finished;
+  bub.innerHTML=`<b>${o.name}${o.special?', '+TITLES[o.job]:''}</b><span id="btext"></span>`;bub.classList.add('on');
+  const tx=$('btext'),msg=o.msg||'Hello!';
+  for(let i=1;i<=msg.length;i++){tx.textContent=msg.slice(0,i);if(i%3===0)osc(260+Math.random()*120,.04,'triangle',.025);await wait(msg[i-1]===' '?22:32)}
+  await wait(900);
+  renderCounter();
+  const box=$('counter'),slot=$('n'+o.id);
+  if(slot){
+    const bb=box.getBoundingClientRect(),vr=v.getBoundingClientRect(),sr=slot.getBoundingClientRect();
+    const f=document.createElement('div');f.className='flynote';f.innerHTML=itemSVG(o.item,O[o.ore].c);
+    const sx=vr.left-bb.left+vr.width/2-32,sy=vr.top-bb.top+vr.height*.62;f.style.left=sx+'px';f.style.top=sy+'px';box.appendChild(f);
+    noise(.35,'bandpass',1800,.12,0,600);
+    await f.animate([{transform:'translate(0,0) rotate(0) scale(.6)',opacity:0},{transform:'translate(0,10px) rotate(-6deg) scale(.9)',opacity:1,offset:.2},{transform:`translate(${sr.left-bb.left-sx+(sr.width-64)/2}px,${sr.top-bb.top-sy+(sr.height-84)/2}px) rotate(${o.r||0}deg) scale(${sr.width/64})`}],{duration:800,easing:'cubic-bezier(.3,.7,.3,1)'}).finished;
+    f.remove();
+  }
+  o.seen=true;renderCounter();mark('orders');flush();save();
+  await wait(500);
+  bub.classList.remove('on');
+  await v.animate([{opacity:1,filter:'brightness(1)',transform:'translateX(-50%) translateY(0) scale(1)'},{opacity:0,filter:'brightness(0)',transform:'translateX(-50%) translateY(20px) scale(.92)'}],{duration:900,easing:'ease-in',fill:'forwards'}).finished;
+  v.innerHTML='';visiting=false;renderCounter();
+  setTimeout(playVisits,500);
+}
+let noteOpen=null;
+function openNote(id){
+  const o=S.orders.find(x=>x.id===id);if(!o)return;
+  noteOpen=id;menu=null;
+  const it=I[o.item],or=O[o.ore],bars=S.bars[or.id],need=it.bars,gn=it.gems||0,gt=gemTotal(),busy=S.craft&&S.craft.id===o.id;
+  const act=busy?'<button class="btn" disabled>On the anvil</button>'
+    :bars>=need&&gt>=gn?`<button class="btn" data-act="craftGo" data-id="${o.id}" ${S.craft?'disabled':''}>${S.craft?'Anvil busy':'Forge it'}</button>`
+    :bars<need&&S.ore[or.id]>=(need-bars)*2?`<button class="btn alt" data-act="goSmelt" data-ore="${or.id}" data-n="${need-bars}">Smelt bars</button>`
+    :`<button class="btn alt" data-act="goMine">Go mining</button>`;
+  $('sheet').innerHTML=`<div class="panel" role="dialog" aria-label="Order note">
+    <div class="ph"><h3>A note${o.special?' with a royal seal':''}</h3><button class="iconbtn" data-act="mClose" aria-label="Close">✕</button></div>
+    <div class="nm">${face(o)}<div><b style="font-size:19px">${o.name}</b><div class="mut">${o.special?TITLES[o.job]:'the '+o.job}</div></div></div>
+    <p class="quote">“${o.msg||'Hello!'}”</p>
+    <div class="ntick"><div class="want">${itemSVG(o.item,or.c)}${or.n} ${it.n}</div>
+      <div class="mats">${ingot(or)} ${Math.min(bars,need)}/${need} bars${gn?` ${gemIcon(G.ruby)} ${Math.min(gt,gn)}/${gn} gems`:''} <span class="pay">${COIN}${fmt(o.reward)}</span></div></div>
+    <div class="nact">${act}<button class="btn alt" data-act="mClose">Keep the note</button></div>
+  </div>`;
+  $('sheet').hidden=false;sfx.click();noise(.2,'bandpass',2000,.08);
 }
 function renderBook(){
   $('book').innerHTML=ITEMS.map(it=>{const on=S.rep>=it.rep;
@@ -969,6 +1121,7 @@ function renderVeins(){
     <path id="crack3" d="M84 84L52 100L30 96M104 112L136 122L170 118M134 76L150 100" stroke="#120f0c" stroke-width="3.5" fill="none" opacity="0" stroke-linejoin="round"/></svg>`;
   $('mLabel').innerHTML=`The deep rock · layer ${S.unlocked}<small>${rockMax()} toughness · ${pick().n} hits for ${tapDmg()}</small>`;
   $('pkHead').setAttribute('fill',pick().c);
+  const ll=S.lv.luck;$('lantern').hidden=$('lglow').hidden=!ll;$('lglow').style.transform=`translate(-50%,-50%) scale(${1+.25*ll})`;
   renderMine();updateBars();
 }
 let mSig='';
@@ -1039,19 +1192,22 @@ function updateBars(){
   S.jobs.forEach((j,i)=>{if(!j)return;const b=$('jb'+i),tx=$('jt'+i);if(!b)return;const per=barTime(O[j.ore],j.coal);b.style.width=Math.min(100,(j.done+j.t/per)/j.n*100)+'%';tx.textContent=`${j.done} of ${j.n} done · ${fmtT(Math.max(0,(j.n-j.done)*per-j.t))} left${j.bonus?` · +${j.bonus} bonus`:''}`});
   const fr=1-S.rockHp/rockMax();$('hpBar').style.width=(100-fr*100)+'%';
   [.15,.45,.7].forEach((th,i)=>{const c=$('crack'+(i+1));if(c)c.setAttribute('opacity',fr>th?1:0)});
-  $('nextC').textContent=S.orders.length>=cap()?'The counter is full. Finish an order to make room.':`Next customer in about ${Math.ceil(S.next)}s`;
+  $('nextC').textContent='';
+  $('nextC2').textContent=S.orders.length>=cap()?'The counter is full. No one else comes in until you finish an order.':`The next visitor arrives in about ${fmtT(S.next)}.`;
 }
 function show(tab){
   S.tab=tab;
   $('v-forge').hidden=$('v-forge2').hidden=tab!=='forge';
-  for(const t of['smelt','mine','ups'])$('v-'+t).hidden=t!==tab;
+  for(const t of['counter','smelt','mine','ups'])$('v-'+t).hidden=t!==tab;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab));
   if(tab==='ups')$('dotU').hidden=true;
   scrollTo(0,0);
+  if(tab==='counter')setTimeout(()=>{renderCounter();playVisits()},60);
 }
 function flush(){
   if(dirty.hud)renderHud();
   if(dirty.orders)renderOrders();
+  if(dirty.counter&&!visiting)renderCounter();
   if(dirty.forge)renderForge();
   if(dirty.book)renderBook();
   if(dirty.smelt&&S.tab==='smelt')renderSmelt(),dirty.smelt=0;
@@ -1065,8 +1221,7 @@ function flush(){
 let lastT=performance.now(),upsTimer=0;
 function tick(){
   const now=performance.now(),dt=Math.min(1,(now-lastT)/1000);lastT=now;
-  S.next-=dt;if(S.next<=0){const n=S.orders.length;spawn();S.next=iv(S.lv.sign);if(S.orders.length>n&&S.tab!=='forge'){$('dotF').hidden=false;$('dotF').textContent='!'}}
-  for(const o of S.orders)if(!(S.craft&&S.craft.id===o.id)){o.pat-=dt;if(o.pat<=0){S.orders=S.orders.filter(x=>x!==o);toast(`${o.name} got tired of waiting and left`);mark('orders')}}
+  if(S.orders.length<cap()){S.next-=dt;if(S.next<=0){spawn();S.next=iv(S.lv.sign)}}else S.next=Math.max(S.next,iv(S.lv.sign)*.5);
   if(S.craft){S.craft.t+=dt*forgeRate();if(S.craft.t>=S.craft.total)finish()}
   jobsStep(dt);
   if(S.lv.miners){const got=hit(S.lv.miners*spd()*dt);if(got.length&&S.tab==='mine'&&!document.hidden)shatter(got)}
@@ -1115,13 +1270,17 @@ document.addEventListener('click',e=>{
   if(b.dataset.tab){sfx.click();show(b.dataset.tab);mark(...ALL);flush();return}
   const a=b.dataset.act;
   if(a==='craft')startCraft(+b.dataset.id);
+  if(a==='note')openNote(+b.dataset.id);
+  if(a==='craftGo'){closeMenu();startCraft(+b.dataset.id);show('forge');mark(...ALL)}
   if(a==='goMine'){show('mine');mark('veins')}
   if(a==='tab'){show(b.dataset.go);mark(...ALL)}
   if(a==='sellStone'&&S.mat.stone){const g=Math.round(S.mat.stone*gm());S.gold+=g;S.earned+=g;S.mat.stone=0;sfx.coin();coinFly(b,4);mark('hud','mine','ups')}
   if(a==='sellGem'&&S.gems[b.dataset.id]){const x=G[b.dataset.id],g=Math.round(x.sell*gm());S.gems[x.id]--;S.gold+=g;S.earned+=g;sfx.coin();coinFly(b,5);mark('hud','mine','ups','orders')}
-  if(a==='goSmelt'){show('smelt');mark(...ALL);flush();openMenu(null,b.dataset.ore,+b.dataset.n)}
+  if(a==='goSmelt'){if(noteOpen)closeMenu();show('smelt');mark(...ALL);flush();openMenu(null,b.dataset.ore,+b.dataset.n)}
   if(a==='openSmelt')openMenu(+b.dataset.slot);
   if(a==='buyTier')buyTier(b.dataset.kind,+b.dataset.i);
+  if(a==='mClose'&&noteOpen)closeMenu();
+  if(a==='goMine'&&noteOpen)closeMenu();
   if(menu){
     if(a==='mOre'){menu.ore=b.dataset.ore;clampMenu();renderMenu()}
     if(a==='mDec'){menu.n--;clampMenu();renderMenu()}
@@ -1142,7 +1301,7 @@ $('reset').addEventListener('click',()=>{
   if(!armed){armed=1;b.textContent='Tap again to erase everything, embers too';setTimeout(()=>{armed=0;b.textContent='Start over completely'},3000);return}
   armed=0;const snd=S.sound;S=fresh();S.sound=snd;save();b.textContent='Start over completely';mark(...ALL);flush();show('forge');toast('A fresh start at the forge');
 });
-function resume(){catchUp((Date.now()-S.last)/1000);lastT=performance.now();mark(...ALL);flush()}
+function resume(){catchUp((Date.now()-S.last)/1000);lastT=performance.now();mark(...ALL);flush();playVisits()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else resume()});
 window.__save=()=>S&&save();window.__resume=()=>S&&resume();
 
@@ -1159,6 +1318,8 @@ function start(d){
   if(!(S.rockHp>0)||S.rockHp>rockMax())S.rockHp=rockMax();
   if(!O[S.smelt.ore])S.smelt.ore='copper';
   if(S.tab==='shop')S.tab='forge';
+  for(const o of S.orders){if(o.seen===undefined)o.seen=true;if(!o.msg)o.msg=makeMsg(o);if(o.r===undefined)o.r=(Math.random()-.5)*10}
+  if(!s)S.tab='counter';
   if(s&&!s.earned)S.earned=S.gold;
   embersInit('embers',66,30);embersInit('embers2',20,30);
   catchUp((Date.now()-S.last)/1000);
