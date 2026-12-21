@@ -1114,7 +1114,7 @@ function deliver(oid,gid){
   S.goods.splice(gi,1);
   S.gold+=pay;S.earned+=pay;S.rep+=o.repGain||1;S.repMax=Math.max(S.repMax,S.rep);S.sold++;S.orders=S.orders.filter(x=>x!==o);
   gainXP(5+matTier(o.mat)*3+(o.special?10:0));
-  sfx.coin();coinFly($('rack')||$('forge'),o.special?12:6);
+  sfx.coin();coinFly($('rack').offsetParent?$('rack'):$('forge'),o.special?12:6);
   const d=Math.round((pct-1)*100);
   toast(`${o.name} paid ${fmt(pay)} gold (${d>=0?'+':''}${d}% for its ${STN[o.pref][0].toLowerCase()}${o.carve?(g.carve===o.carve?', loved the carving':', wanted a different carving'):''})`,COIN);
   const nu=ITEMS.find(i=>i.rep>before&&i.rep<=S.repMax);
@@ -1124,7 +1124,7 @@ function deliver(oid,gid){
 function sellGood(gid){
   const gi=S.goods.findIndex(x=>x.id===gid);if(gi<0)return;const g=S.goods[gi],p=priceMarket(g);
   S.goods.splice(gi,1);S.gold+=p;S.earned+=p;S.market[g.item]=Math.max(.55,marketMult(g.item)-.03);
-  sfx.coin();coinFly($('rack'),4);toast(`Sold the ${matName(g.mat)} ${I[g.item].n} at the market for ${fmt(p)} gold`,COIN);mark('hud','ups','orders','rack');
+  sfx.coin();coinFly($('rack').offsetParent?$('rack'):$('forge'),4);toast(`Sold the ${matName(g.mat)} ${I[g.item].n} at the market for ${fmt(p)} gold`,COIN);mark('hud','ups','orders','rack');
 }
 const rockMax=()=>5+3*(S.unlocked-1);
 function lootTable(){
@@ -1214,10 +1214,12 @@ function ctrl(title,inst,body){
     <div class="fhead"><h3>${title}</h3>${P.stage<4?'<button data-act="abandon">Abandon</button>':''}</div>
     ${body}<p class="inst">${inst}</p>${liveStats()}<div class="log">${P.log.slice(-4).join(' · ')}</div>`;
 }
-function next(){const P=S.proj;if(!P)return;P.stage++;save();setTimeout(()=>enterStage(P.stage),RM?0:450)}
+let stageTok=0;
+function next(){const P=S.proj;if(!P||P.stage>=STAGES.length-1)return;const t=stageTok;if(next.t===t)return;next.t=t;P.stage++;P.fo=null;save();setTimeout(()=>{if(S.proj===P&&t===stageTok)enterStage(P.stage)},RM?0:450)}
 function resT(t,c){const e=$('rt');if(e){e.textContent=t;e.style.color=c||'#ffd9a8';if(!RM)e.animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:250})}}
 function enterStage(i,resume){
-  const P=S.proj;if(!P||S.tab!=='forge')return;stopFx();stT=performance.now();
+  const P=S.proj;if(!P||S.tab!=='forge')return;stopFx();stT=performance.now();const tok=++stageTok,later=(ms,fn)=>setTimeout(()=>{if(tok===stageTok&&S.proj===P&&S.tab==='forge')fn()},RM?0:ms);
+  if(!STAGES[i]){i=P.stage=STAGES.length-1}
   if(P.v!==2){Object.assign(P,{v:2,stage:0,st:{...P.base},log:[],fit:'',carve:''});i=0}
   const it=I[P.item],mc=matColor(P.mat),name=`${matName(P.mat)} ${it.n}`,st=STAGES[i][0],K=FITS[kindOf(P.item)];
   $('fLabel').innerHTML=`${name}<small>${P.oid!=null?'for '+(S.orders.find(o=>o.id===P.oid)||{name:'a customer'}).name:'for the market'}</small>`;
@@ -1258,18 +1260,22 @@ function enterStage(i,resume){
     shapeUI();
   }
   if(st==='finish'){
+    if(!P.fo){
+      const f=K.o.find(x=>x[0]===P.fit)||K.o[0],qr=R(-2,3)+(S.lv.bellows>=3?1:0);
+      delta({D:qr},qr>1?'Good quench':qr<0?'Rough quench':'Quenched');delta({...f[3]},f[1]);
+      let ok=true;
+      if(P.carve){const c=CV[P.carve];ok=Math.random()<Math.min(.95,.6+hammer().zone*.5+S.level*.01);const sc=ok?R(.7,1):R(.1,.4);delta({A:6*sc*c.a+R(-1,1),C:3*sc-1},ok?`${c.n} carving`:'The carving slipped')}
+      P.fo={ok,carve:P.carve};if(!ok)P.carve='';save();
+    }
+    const fo=P.fo;
     fv.innerHTML=`<div class="fv quenchv"><div class="qitem" id="qi">${itemSVG(P.item,mc)}</div><div class="barrel"></div></div>`;
-    ctrl('Finishing','Quenching, fitting the '+K.label.toLowerCase()+(P.carve?' and carving the '+CV[P.carve].n.toLowerCase():'')+'…','<div class="res-t" id="rt">Quenching…</div>');
+    ctrl('Finishing','Quenching, fitting the '+K.label.toLowerCase()+(fo.carve?' and carving the '+CV[fo.carve].n.toLowerCase():'')+'…','<div class="res-t" id="rt">Quenching…</div>');
     const q=$('qi');q.style.filter='drop-shadow(0 0 16px #ff8a2a) brightness(1.5) sepia(.6) saturate(2)';
-    setTimeout(()=>{if(!S.proj)return;noise(.9,'highpass',2500,.2,0,800);if(!RM){q.animate([{transform:'translateX(-50%) rotate(90deg)'},{transform:'translateX(-50%) translateY(150%) rotate(90deg)'}],{duration:400,fill:'forwards'});for(let k=0;k<10;k++){const st=document.createElement('i');st.className='steam';st.style.left=(40+Math.random()*20)+'%';st.style.top='55%';fv.appendChild(st);st.animate([{transform:'translateY(0) scale(.5)',opacity:.9},{transform:`translate(${(Math.random()-.5)*80}px,-160px) scale(2.5)`,opacity:0}],{duration:1300,delay:k*60,easing:'ease-out'}).onfinish=()=>st.remove()}}
-      const qr=R(-2,3)+(S.lv.bellows>=3?1:0);delta({D:qr},qr>1?'Good quench':qr<0?'Rough quench':'Quenched');},600);
-    setTimeout(()=>{if(!S.proj)return;fv.innerHTML=`<div class="fv benchv"><div class="bitem">${itemSVG(P.item,mc)}</div><svg class="trail" id="tr" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>`;
-      const f=K.o.find(x=>x[0]===P.fit)||K.o[0];delta({...f[3]},f[1]);resT(`Fitting the ${K.label.toLowerCase()}…`);osc(900,.06,'square',.03);osc(900,.06,'square',.03,.2);osc(900,.06,'square',.03,.4)},1800);
-    setTimeout(()=>{if(!S.proj)return;
-      if(P.carve){const c=CV[P.carve],ok=Math.random()<Math.min(.95,.6+hammer().zone*.5+S.level*.01),sc=ok?R(.7,1):R(.1,.4);
-        $('tr').innerHTML=`<polyline points="${c.pts.slice(0,ok?c.pts.length:3).map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ffe7b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 2px #ff9a3a)"/>`;
-        if(!ok)P.carve='';delta({A:6*sc*c.a+R(-1,1),C:3*sc-1},ok?`${c.n} carving`:'The carving slipped');resT(ok?'Carved!':'The carving slipped…',ok?'#9be07a':'#ff8a7a')}
-      next()},3000);
+    later(600,()=>{noise(.9,'highpass',2500,.2,0,800);if(!RM){q.animate([{transform:'translateX(-50%) rotate(90deg)'},{transform:'translateX(-50%) translateY(150%) rotate(90deg)'}],{duration:400,fill:'forwards'});for(let k=0;k<10;k++){const st=document.createElement('i');st.className='steam';st.style.left=(40+Math.random()*20)+'%';st.style.top='55%';fv.appendChild(st);st.animate([{transform:'translateY(0) scale(.5)',opacity:.9},{transform:`translate(${(Math.random()-.5)*80}px,-160px) scale(2.5)`,opacity:0}],{duration:1300,delay:k*60,easing:'ease-out'}).onfinish=()=>st.remove()}}});
+    later(1800,()=>{fv.innerHTML=`<div class="fv benchv"><div class="bitem">${itemSVG(P.item,mc)}</div><svg class="trail" id="tr" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>`;resT(`Fitting the ${K.label.toLowerCase()}…`);osc(900,.06,'square',.03);osc(900,.06,'square',.03,.2);osc(900,.06,'square',.03,.4)});
+    later(2600,()=>{
+      if(fo.carve){const c=CV[fo.carve];$('tr').innerHTML=`<polyline points="${c.pts.slice(0,fo.ok?c.pts.length:3).map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ffe7b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 2px #ff9a3a)"/>`;resT(fo.ok?'Carved!':'The carving slipped…',fo.ok?'#9be07a':'#ff8a7a')}});
+    later(fo.carve?3400:2700,next);
   }
   if(st==='done'){
     const base=statPct(P.base,''),now=statPct(P.st,''),r=now/base,gr=r>=1.2?['S','#ffd27a']:r>=1.08?['A','#9be07a']:r>=.97?['B','#4aa8ff']:r>=.86?['C','#d6c7b4']:['D','#ff8a7a'];
@@ -1672,6 +1678,7 @@ $('smelter').addEventListener('pointerdown',e=>{
   jobsStep(0);flush();updateBars();
 });
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeMenu()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeMenu()});
 let lastSwing=0,rockBusy=0;
 $('mine').addEventListener('pointerdown',()=>{
   const now=performance.now(),cd=swingCd();
@@ -1713,13 +1720,13 @@ document.addEventListener('click',e=>{
   if(a==='deliverNow'){finishProj('deliver');return}
   if(a==='abandon'){if(b.dataset.armed){abandonProj();return}b.dataset.armed=1;b.textContent='Tap again: materials are lost';return}
   if(a==='goMine'){show('mine');mark('veins')}
-  if(a==='tab'){show(b.dataset.go);mark(...ALL)}
+  if(a==='tab'){closeMenu();show(b.dataset.go);mark(...ALL)}
   if(a==='sellStone'&&S.mat.stone){const g=Math.round(S.mat.stone*gm());S.gold+=g;S.earned+=g;S.mat.stone=0;sfx.coin();coinFly(b,4);mark('hud','mine','ups')}
   if(a==='sellGem'&&S.gems[b.dataset.id]){const x=G[b.dataset.id],g=Math.round(x.sell*gm());S.gems[x.id]--;S.gold+=g;S.earned+=g;sfx.coin();coinFly(b,5);mark('hud','mine','ups','orders')}
   if(a==='goSmelt'){if(noteOpen)closeMenu();show('smelt');mark(...ALL);flush();openMenu(null,b.dataset.key,+b.dataset.n)}
   if(a==='openSmelt')openMenu(+b.dataset.slot);
   if(a==='buyTier')buyTier(b.dataset.kind,+b.dataset.i);
-  if(a==='mClose'&&noteOpen)closeMenu();
+  if(a==='mClose'){closeMenu();return}
   if(a==='goMine'&&noteOpen)closeMenu();
   if(menu){
     if(a==='mB'){menu.b=b.dataset.id;clampMenu();renderMenu()}
