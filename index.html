@@ -43,7 +43,7 @@ svg{overflow:visible}
 </defs></svg>
 
 <style>
-header{position:sticky;top:0;z-index:20;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:linear-gradient(#1c140fee,#140f0bee);backdrop-filter:blur(10px);border-bottom:1px solid #5a4330;box-shadow:0 6px 18px #0008}
+header{position:sticky;top:0;z-index:20;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:linear-gradient(#1c140f,#140f0b);border-bottom:1px solid #5a4330;box-shadow:0 6px 18px #0008}
 .top{max-width:688px;margin:0 auto;display:flex;align-items:center;gap:10px}
 .logo{width:46px;flex:none;filter:drop-shadow(0 0 8px #ff7a1a88)}
 .brand{flex:1;display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;text-align:left}
@@ -424,8 +424,9 @@ button *{pointer-events:none}
 .coalTag{display:inline-flex;align-items:center;gap:2px;font-weight:800;font-size:13px;color:#ffb054}.coalTag svg{width:20px;height:20px}
 .sheet{position:fixed;inset:0;z-index:35;background:#000b;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
-.panel{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:linear-gradient(#3a2b21,#1f1610);border:1px solid var(--brass);border-bottom:0;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px #000a;animation:up .25s ease-out}
-@keyframes up{from{transform:translateY(40%);opacity:0}}
+.panel{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:linear-gradient(#3a2b21,#1f1610);border:1px solid var(--brass);border-bottom:0;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px #000a;animation:up .16s ease-out}
+@keyframes up{from{transform:translateY(26px);opacity:0}}
+body.ovl main *{animation-play-state:paused!important}
 .ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .ph h3{font-size:30px;color:#ffd9a8}
 .lbl{font-weight:800;color:var(--mut);font-size:14px;margin:12px 0 6px}
@@ -1019,6 +1020,9 @@ body.ovl .toasts{top:calc(12px + env(safe-area-inset-top));bottom:auto}
 .golemV{position:absolute;z-index:4;left:3%;bottom:5%;width:min(23%,96px);pointer-events:none}.golemV svg{width:100%;display:block}.golemV.on .garm{animation:garm .42s ease-in-out infinite alternate}.garm{transform-origin:62px 46px;transform:rotate(-24deg)}@keyframes garm{from{transform:rotate(-46deg)}to{transform:rotate(12deg)}}
 .golemV:not([hidden])~.petz .p0{left:26%}
 .bufbar{max-width:688px;margin:7px auto 0;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}.bufbar[hidden]{display:none}.bfp{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:2px 11px 2px 5px;border-radius:99px;border:1px solid #c9a35a88;background:linear-gradient(#4a3414,#2e200c);font-size:14px;color:#ffe7b8}.bfp svg{width:20px;height:20px}.bfp i{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}.bfp.bad{border-color:#d9472f88;background:linear-gradient(#4a1c14,#2e100c)}
+#tipB{position:fixed;z-index:45;width:max-content;max-width:min(310px,calc(100vw - 20px));padding:12px 14px;border-radius:16px;border:1.5px solid var(--c);background:linear-gradient(#33251b,#1a120c);box-shadow:0 12px 34px #000d,0 0 18px color-mix(in srgb,var(--c) 30%,transparent);pointer-events:none;font-size:15.5px;line-height:1.3}
+#tipB[hidden]{display:none}.tph{display:flex;gap:11px;align-items:center;margin-bottom:7px}.tpi{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#0006;overflow:hidden}.tpi>svg{width:36px;height:36px}.tpi .pbx{width:44px;height:44px;border:0;border-radius:0}.tph b{display:block;font:400 22px/1.05 "Pirata One",serif;color:#ffe2b0}.tph small{font-weight:800;font-size:13.5px;color:var(--c)}#tipB p{margin:4px 0;color:#f1e4d0}#tipB .statl{margin-top:7px}
+[data-tip]{cursor:help}button,[data-tip],.scene{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
 <section id="v-world" hidden>
   <div class="scene wsc" id="world" aria-label="The valley"><div id="wart"></div><div class="wx" id="wxW"></div><div id="wspots"></div><div class="plaque" id="wLabel"></div></div>
@@ -1071,8 +1075,10 @@ body.treeopen .toasts{top:calc(74px + env(safe-area-inset-top));bottom:auto}
 .tsearch span{font-size:14px;color:var(--mut);white-space:nowrap}
 .tview{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background:#07050a}
 .tview:active{cursor:grabbing}
-.tcan{position:absolute;left:0;top:0;transform-origin:0 0}
-.tcan>svg{position:absolute;left:-1320px;top:-1320px;width:2640px;height:2640px;display:block}
+.tcan{position:absolute;inset:0;width:100%;height:100%;display:block}
+.treg{position:relative;z-index:3;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:7px 10px;background:#120c10;border-bottom:1px solid #3a2b21}.treg::-webkit-scrollbar{display:none}
+.treg button{flex:none;display:flex;align-items:center;gap:7px;min-height:46px;padding:4px 12px 4px 8px;border-radius:13px;text-align:left;color:var(--ink);border:1.5px solid color-mix(in srgb,var(--c) 55%,#1a1210);background:color-mix(in srgb,var(--c) 13%,#140d10)}
+.treg svg{width:24px;height:24px;color:var(--c)}.treg b{display:block;font-size:15px;line-height:1.05}.treg small{font-size:12.5px;color:#cdbba6;font-weight:700}
 .tzoom{position:absolute;right:12px;bottom:230px;z-index:3;display:flex;flex-direction:column;gap:8px;transition:bottom .2s}
 .tzoom .iconbtn{width:46px;height:46px;background:#1f1610e8;font-size:25px;font-weight:800;line-height:1;color:#ffd9a8;box-shadow:0 4px 10px #0009}
 .tzoom .iconbtn svg{width:24px;height:24px}
@@ -1082,11 +1088,11 @@ body.treeopen .toasts{top:calc(74px + env(safe-area-inset-top));bottom:auto}
 .tib{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#3a2a1e,#0c0806);border:2px solid var(--c,#c9a35a);box-shadow:0 0 14px color-mix(in srgb,var(--c,#ff7a1a) 45%,transparent)}
 .tib svg{width:34px;height:34px}.tib.s svg,.tib.m svg,.tib.f svg{width:28px;height:28px;color:#ffe7b8}
 .tib.k{border-radius:12px;transform:rotate(45deg);width:48px;height:48px;margin:2px}.tib.k svg{transform:rotate(-45deg)}
-.tib.m{border-radius:14px}
 .tih>div{flex:1;min-width:0}
 .tih b{display:block;font:400 24px/1.05 "Pirata One",serif;letter-spacing:.4px;color:#ffe2b0}
 .tih small{display:block;margin-top:2px;font-size:14px;color:var(--mut);font-weight:700}
 .ton{color:#9be07a}
+.tib.s svg,.tib.f svg{color:var(--c)}
 .tih .tx{width:42px;height:42px;align-self:flex-start}
 .til{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
 .til li{padding-left:18px;position:relative;font-size:16.5px;line-height:1.3;color:#f6ecdc}
@@ -1094,43 +1100,8 @@ body.treeopen .toasts{top:calc(74px + env(safe-area-inset-top));bottom:auto}
 .til li.dn{color:#ff9a8a}.til li.dn::before{background:#d9472f}
 .til small{color:var(--mut);font-weight:700}
 .tia{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tia .btn{flex:1 1 140px}
-.tmo{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.tmo .opt{min-height:46px;text-align:left;padding:8px 14px;justify-content:flex-start}
-.tmo .opt.on{border-color:var(--ember);background:linear-gradient(#5a2e14,#3a1d0c);box-shadow:0 0 0 1px var(--ember)}
 .tcost{margin:8px 0 0;font-size:14.5px;color:var(--mut)}
-.tihint{margin:8px 0 0;font-size:15px;color:#e6cfb4}
-.tlab{font:400 54px "Pirata One",serif;letter-spacing:2px;opacity:.85}
-.tlab2{font:700 21px "Alegreya Sans",sans-serif;letter-spacing:.5px;fill:#bba893;opacity:.75}
-.te{fill:none;stroke:#2e231a;stroke-width:6;stroke-linecap:round}
-.te.av{stroke:#5e4632}
-.te.on{stroke:#ffc46a;stroke-width:5}
-.tglow{fill:none;stroke:#ff8a2a;stroke-width:16;stroke-opacity:.22;stroke-linecap:round;stroke-linejoin:round}
-.tplan{fill:none;stroke:#fff1c8;stroke-width:3.4;stroke-dasharray:9 8;stroke-linecap:round;animation:tdash .9s linear infinite}
-@keyframes tdash{to{stroke-dashoffset:-34}}
-.tn .hl{opacity:0;transition:opacity .3s}
-.tn .fr{fill:url(#tBg);stroke:#4a3828;stroke-width:3}
-.tn .fo{fill:#140e0a;stroke:url(#tBr);stroke-width:4}
-.tn .fx{fill:none;stroke:#c9a35a;stroke-opacity:.45;stroke-width:3}
-.tn .ic{color:#6a5848}
-.tn .dim{fill:#0a0705;opacity:.55;transition:opacity .3s}
-.tn.av .fr{stroke:#b08c62}.tn.av .ic{color:#d6b890}.tn.av .hl{opacity:.38}.tn.av .dim{opacity:.28}
-.tn.adj .fr{stroke:#6a5038}.tn.adj .ic{color:#8a7560}.tn.adj .dim{opacity:.42}
-.tn.on .fr{stroke:url(#tAu);stroke-width:3.6}.tn.on .fo{stroke:url(#tAu)}.tn.on .fx{stroke:#fff1a8;stroke-opacity:.9}.tn.on .ic{color:#fff0cc}.tn.on .hl{opacity:.75}.tn.on .dim{opacity:0}
-.tn.pl .fr{stroke:#fff1c8}.tn.pl .hl{opacity:.5}
-.tn.hit .fr{stroke:#5fe0d8;stroke-width:5}.tn.hit .hl{opacity:.65}
-.tn.k .ks{fill:#1a120c;stroke:url(#tBr);stroke-width:3;stroke-linejoin:round}.tn.k .ks2{fill:none;stroke:#c9a35a;stroke-opacity:.3;stroke-width:2;stroke-linejoin:round}
-.tn.k.on .ks{stroke:url(#tAu);fill:#2e1c0c}.tn.k.on .ks2{stroke:#fff1a8;stroke-opacity:.85}
-.tn.k.av .ks{stroke:#b08c62}
-.tn.m .fr{stroke-width:3.2;stroke-linejoin:round}.tn.m .fx2{fill:none;stroke:#c9a35a;stroke-opacity:.25;stroke-width:1.5}.tn.m.on .fx2{stroke:#fff1a8;stroke-opacity:.8}
-.tn.f .fs{fill:#1a120c;stroke:var(--fc);stroke-opacity:.55;stroke-width:2.4;stroke-linejoin:round}.tn.f .fs2{fill:none;stroke:var(--fc);stroke-opacity:.3;stroke-width:1.5}
-.tn.f.av .fs{stroke-opacity:.95}
-.tn.f.on .fs{fill:color-mix(in srgb,var(--fc) 30%,#1a120c);stroke-opacity:1}.tn.f.on .fs2{stroke-opacity:.9}.tn.f.on .ic{color:var(--fc)}
-.tn.p .fo{fill:#1a0e08;stroke:#8a4a1c}.tn.p.on .fo{stroke:url(#tAu)}
-.tn.h .hring{animation:tspin 80s linear infinite}
-.tn.h .hfl{transform-origin:0px -31px;animation:tfl 2.2s ease-in-out infinite alternate}
-@keyframes tspin{to{transform:rotate(360deg)}}
-@keyframes tfl{to{transform:scale(1.08,1.14)}}
-.tselr{pointer-events:none}.tselr circle{animation:tspin 7s linear infinite}
+.tihint{margin:0;font-size:15px;color:#e6cfb4}
 .tcard{position:relative;display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;padding:14px;margin:14px 0 10px;border-radius:20px;background:radial-gradient(ellipse at 18% 40%,#ff7a1a30,transparent 60%),linear-gradient(135deg,#2a1a10,#140d09);border:1px solid #8a4a1c;box-shadow:0 10px 24px #000a}
 .tcard .tmini{border:0;padding:0;cursor:pointer;width:128px;height:128px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #c9a35a55,0 0 24px #ff7a1a33;background:#07050a}
 .tcard .tmini svg{width:100%;height:100%;display:block}
@@ -1151,7 +1122,8 @@ body.treeopen .toasts{top:calc(74px + env(safe-area-inset-top));bottom:auto}
     <button class="iconbtn" data-act="tFind" aria-label="Search the tree"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#ffd9a8" stroke-width="2.4"/><path d="M15.4 15.4L21 21" stroke="#ffd9a8" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <button class="iconbtn" data-act="tClose" aria-label="Close the tree">✕</button></div>
   <div class="tsearch" id="tSearch" hidden><input id="tQ" type="search" placeholder="Search: gold, luck, miners…" autocomplete="off" enterkeyhint="search" aria-label="Search the tree"><span id="tQn"></span></div>
-  <div class="tview" id="tView"><div class="tcan" id="tCan"></div></div>
+  <div class="treg" id="tReg" role="group" aria-label="Branches"></div>
+  <div class="tview" id="tView"><canvas class="tcan" id="tCan"></canvas></div>
   <div class="tzoom" id="tZoom"><button class="iconbtn" data-act="tZoom" data-id="1" aria-label="Zoom in">+</button><button class="iconbtn" data-act="tZoom" data-id="-1" aria-label="Zoom out">−</button><button class="iconbtn" data-act="tHome" aria-label="Back to the heart"><svg viewBox="0 0 24 24"><path d="M12 3Q18 9 17 14Q16 20 12 20Q8 20 7 14Q6 9 10 6Q10 10 12.4 10.8Q13.6 7 12 3Z" fill="url(#gFire)"/></svg></button></div>
   <div class="tinfo" id="tInfo"></div>
 </div>
@@ -1185,8 +1157,9 @@ body[data-fx="0"] *,body[data-fx="0"] *::before,body[data-fx="0"] *::after{anima
 .mgrid .mbd[hidden]{display:none}.mgrid .mcn{font-size:12px;color:var(--mut);font-weight:700}
 .mver{display:block;margin-top:12px;text-align:center;color:#b8a48c;font-size:13.5px}
 .mstat{position:relative}.mstat::before{content:"";position:absolute;z-index:-1;inset:-16px -4%;background:radial-gradient(ellipse,#0a0604c4,transparent 70%)}
-@media (max-width:380px){.mgrid button{font-size:13px}.mgrid button[data-id=ach]{font-size:11.8px}}
-@media (max-height:700px){.mlogo svg{width:60px}.mlogo h1{font-size:64px}.mgrid button{min-height:66px}.mbox{padding-top:10px}}
+@media (max-width:405px){.mgrid button{font-size:13px}.mgrid button[data-id=ach]{font-size:11.8px}}
+@media (max-height:800px){.mlogo{margin-top:-34px}.mlogo svg{width:58px}.mlogo h1{font-size:66px}.mlogo p{font-size:13px}.mgrid{margin-top:12px;gap:8px}.mgrid button{min-height:66px}.mbox{padding-top:8px;padding-bottom:12px}.mgo{min-height:56px!important}.mver{margin-top:8px}.mstat{margin-bottom:9px}}
+@media (max-height:700px){.mver{display:none}.mlogo svg{width:46px}.mlogo h1{font-size:56px}.mstat b{font-size:17px}.mstat small{font-size:14px}.mgrid button{min-height:60px}}
 /* settings */
 .srow{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid #ffffff10}.srow>div:first-child{flex:1;min-width:0}.srow b{font-size:17px}.srow small{display:block;color:var(--mut);font-size:14px;line-height:1.25}
 .srow.col{display:block}.srow.col>div:first-child{margin-bottom:8px}.shd{display:flex;justify-content:space-between}.shd em{font-style:normal;font-weight:800;color:#ffb054}
@@ -1483,7 +1456,7 @@ const repMult=()=>0.7+Math.min(S.rep,80)*0.01+Math.max(0,Math.min(S.rep-80,320))
 const statPct=(st,pref)=>Math.max(.3,1+['D','C','A'].reduce((a,s)=>a+(s===pref?1:.5)*(st[s]-50)/100,0));
 const ingotK=(k,cls='')=>ingot({c:matColor(k)},cls);
 const sbar=(v,c)=>`<span class="sb"><i style="width:${Math.min(100,v)}%;background:${c}"></i>${v>100?`<i class="ov" style="width:${Math.min(100,(v-100)/2)}%"></i>`:''}</span>`;
-const statBars=st=>`<div class="statl">${['D','C','A'].map(s=>`<div class="sr"><span>${STN[s][0]}</span>${sbar(st[s],STN[s][1])}<span>${st[s]}</span></div>`).join('')}</div>`;
+const statBars=st=>`<div class="statl">${['D','C','A'].map(s=>`<div class="sr" data-tip="st:${s}"><span>${STN[s][0]}</span>${sbar(st[s],STN[s][1])}<span>${st[s]}</span></div>`).join('')}</div>`;
 const compIcons=k=>{const{b,a,g}=parseKey(k);return gem(O[b])+(a?matIcon(a):'')+(g?gemIcon(G[g]):'')};
 const PICKS=[
   {n:'Copper pickaxe',cost:0,lv:1,dmg:1,crit:0,luck:0,c:'#d8823f'},
@@ -2150,7 +2123,7 @@ function denyOrder(id){
   const o=S.orders.find(x=>x.id===id);if(!o||S.proj&&S.proj.oid===id)return;
   const loss=o.special?5:2;S.rep=Math.max(0,S.rep-loss);
   const el=$('n'+id);
-  if(el&&!RM)el.animate([{transform:`rotate(${o.r||0}deg) scale(1)`,opacity:1},{transform:'rotate(40deg) scale(.4) translateY(-40px)',opacity:0}],{duration:450,easing:'ease-in'});
+  if(el&&!RM)el.animate([{transform:`rotate(${o.r||0}deg) scale(1)`,opacity:1},{transform:'rotate(40deg) scale(.4) translateY(-40px)',opacity:0}],{duration:450,easing:'ease-in',fill:'forwards'});
   setTimeout(()=>{S.orders=S.orders.filter(x=>x!==o);mark('orders','counter','hud');flush();save()},RM?0:430);
   noise(.3,'bandpass',900,.15);toast(`You turned the order down. Reputation -${loss}`,STAR);
 }
@@ -2218,7 +2191,7 @@ function jobsStep(dt){
 let menu=null,away=null;
 function setSheet(html){
   const sh=$('sheet'),old=sh.querySelector('.panel');
-  if(!old||sh.hidden){sh.innerHTML=html;return}
+  if(!old||sh.hidden){const n=sh.cloneNode(false);n.innerHTML=html;sh.replaceWith(n);return} // a brand new window every time, so the phone has no old picture of it to show
   const t=document.createElement('div');t.innerHTML=html;const nw=t.firstElementChild;
   const q='.pick,.chs,.tabs',scr=[...old.querySelectorAll(q)].map(e=>e.scrollLeft),top=old.scrollTop;
   old.className=nw.className;old.setAttribute('aria-label',nw.getAttribute('aria-label')||'');old.replaceChildren(...nw.childNodes);
@@ -2247,7 +2220,7 @@ function openMenu(slot,key,n){
   if(!n)menu.n=maxN();
   clampMenu();renderMenu();$('sheet').hidden=false;sfx.click();
 }
-function closeMenu(quiet){const fin=sh&&sh.fin;if(fin){sh.fin=null;fin()}menu=null;noteOpen=null;free=null;sh=null;$('sheet').hidden=true;if(away&&!quiet)setTimeout(showAway,250)}
+function closeMenu(quiet){const fin=sh&&sh.fin;if(fin){sh.fin=null;fin()}menu=null;noteOpen=null;free=null;sh=null;$('sheet').hidden=true;$('sheet').innerHTML='';if(away&&!quiet)setTimeout(showAway,250)}
 function sumTxt(){const key=mkKey(menu.b,menu.a,menu.g);return `${menu.n*2} ${oreN(O[menu.b],2).toLowerCase()}${menu.a?` + ${menu.n} ${(MATS[menu.a]?MATS[menu.a].n:O[menu.a].n).toLowerCase()}`:''}${menu.g?` + ${Math.ceil(menu.n/2)} ${G[menu.g].n.toLowerCase()}`:''} · about ${fmtT(menu.n*barTime(key))}`}
 document.addEventListener('input',e=>{if(e.target.id!=='mR'||!menu)return;const r=e.target,mx=+r.max;menu.n=+r.value;r.style.setProperty('--f',mx>1?(menu.n-1)/(mx-1)*100+'%':'100%');$('mN').textContent=menu.n;$('mSum').innerHTML=sumTxt();if(menu.n%2===0)osc(500+Math.min(60,menu.n)*4,.02,'triangle',.015)});
 function renderMenu(){
@@ -2350,7 +2323,15 @@ function addDrop(id,n=1){
 const dropXP=id=>O[id]?O[id].x:G[id]?3+3*G[id].r:id==='geode'?4+S.unlocked*2:ck(id)?10+S.unlocked*5:id==='nugget'?5+S.unlocked*2:1;
 function hit(dmg,auto,crit){ // miners bring less experience than your own swings
   if(S.boss.f){bossHit(dmg,auto,crit);return[]}
-  S.rockHp-=dmg;const got=[];
+  const got=[],many=dmg/rockMax();
+  if(auto&&many>4000){ // thousands of rocks at once (hours away with strong miners): roll 2000 of them and scale the result up
+    const k=many/2000,n={};let xp=0;const g0=S.gold,r0=S.st.rocks||0;hush=(hush||0)+1;
+    for(let i=0;i<2000;i++)for(const id of breakRock(1)){n[id]=(n[id]||0)+1;xp+=dropXP(id)}
+    const ng=S.gold-g0;if(ng>0)earn(ng*(k-1));track('rocks',Math.max(0,Math.round(many-((S.st.rocks||0)-r0))));
+    for(const id in n){const sp=id==='geode'||ck(id),c=sp?n[id]:Math.round(n[id]*k);addDrop(id,c);got.push(id);(got.cnt=got.cnt||{})[id]=c} // treasure has its own limit, so it is not scaled
+    hush--;mark('hud','orders','mine','smelt');gainXP(xp*k*.3);return got;
+  }
+  S.rockHp-=dmg;
   while(S.rockHp<=0){const g=breakRock(auto);g.forEach(id=>addDrop(id));got.push(...g);S.rockHp+=rockMax()}
   if(got.length){mark('hud','orders','mine','smelt');gainXP(got.reduce((a,id)=>a+dropXP(id),0)*(auto?.3:1))}
   return got;
@@ -2399,7 +2380,7 @@ function catchUp(sec){
   hush=sec>90?1:0;
   {let t=sec;while(S.orders.length<cap()&&t>=S.next){t-=S.next;spawn();a.notes++;S.next=nextGap()}if(S.orders.length<cap())S.next=Math.max(1,S.next-t)}
   S.tok=Math.min(60,(S.tok||0)+sec/50);
-  if(S.lv.miners)for(const id of hit(minerDps()*sec,1))a.finds[id]=(a.finds[id]||0)+1;
+  if(S.lv.miners){const got=hit(minerDps()*sec,1);if(got.cnt)Object.assign(a.finds,got.cnt);else for(const id of got)a.finds[id]=(a.finds[id]||0)+1}
   a.bars=jobsStep(sec);a.made=appStep(sec);bufStep(sec);nestStep(sec);questStep(sec);arenaStep(sec);encStep(Math.min(sec,600));
   a.back=S.hero.q.filter(r=>r.st==='back').length;a.egg=S.pets.inc&&S.pets.inc.w>=eggNeed(S.pets.inc.r)?1:0;
   offerStep(sec);marketStep(Math.min(sec,1800));merStep(sec);
@@ -2412,8 +2393,8 @@ let fxRAF=0,free=null,stT=0;
 function runFx(fn){cancelAnimationFrame(fxRAF);let last=performance.now();const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;if(fn(dt)!==false)fxRAF=requestAnimationFrame(loop)};fxRAF=requestAnimationFrame(loop)}
 function stopFx(){cancelAnimationFrame(fxRAF)}
 function heatCol(t){const st=[[0,[90,90,95]],[.35,[150,30,20]],[.6,[230,90,20]],[.8,[255,170,40]],[1,[255,240,190]]];for(let i=1;i<st.length;i++)if(t<=st[i][0]){const[a,ca]=st[i-1],[b,cb]=st[i],k=(t-a)/(b-a);return`rgb(${ca.map((v,j)=>Math.round(v+(cb[j]-v)*k)).join(',')})`}return'rgb(255,240,190)'}
-const oddsUI=(L,min=0)=>{const o=rarOdds(L,min);return `<div class="rb">${o.map((p,i)=>p?`<i style="flex:${Math.max(p,.014)};background:${RAR[i][1]}"></i>`:'').join('')}</div><div class="rl">${o.map((p,i)=>p?`<span style="color:${RAR[i][1]}">${RAR[i][0]} <b>${pct(p)}</b></span>`:'').join('')}</div>`};
-const luckUI=P=>{const L=forgeLuck(P),ins=inspired();return `<div class="rodds" id="rodds"><div class="rh"><b>Rarity chances</b><span>luck ×${L.toFixed(1)}${ev('moon')?' · full moon':P.stage===0?', more with clean hammering':''}</span></div>${oddsUI(L,ins?3:0)}<div class="insp${ins?' full':''}"><span>${ins?'Inspired! This piece will be at least Epic':'Inspiration'}</span><i><s style="width:${Math.min(100,S.insp)}%"></s></i></div></div>`};
+const oddsUI=(L,min=0)=>{const o=rarOdds(L,min);return `<div class="rb" data-tip="help:luck">${o.map((p,i)=>p?`<i style="flex:${Math.max(p,.014)};background:${RAR[i][1]}"></i>`:'').join('')}</div><div class="rl">${o.map((p,i)=>p?`<span data-tip="rar:${i}" style="color:${RAR[i][1]}">${RAR[i][0]} <b>${pct(p)}</b></span>`:'').join('')}</div>`};
+const luckUI=P=>{const L=forgeLuck(P),ins=inspired();return `<div class="rodds" id="rodds"><div class="rh" data-tip="help:luck"><b>Rarity chances</b><span>luck ×${L.toFixed(1)}${ev('moon')?' · full moon':P.stage===0?', more with clean hammering':''}</span></div>${oddsUI(L,ins?3:0)}<div data-tip="help:insp" class="insp${ins?' full':''}"><span>${ins?'Inspired! This piece will be at least Epic':'Inspiration'}</span><i><s style="width:${Math.min(100,S.insp)}%"></s></i></div></div>`};
 function drawLuck(){const e=$('rodds');if(e&&S.proj)e.outerHTML=luckUI(S.proj)}
 const batchMax=()=>!feat('batch')?1:S.level>=32?10:S.level>=20?5:3;
 const golemMs=l=>[0,620,480,360,260,170][l]||170;
@@ -2435,7 +2416,7 @@ function delta(d,label){
   if(label)P.log.push(label);
   const sb=$('pst');if(sb)sb.outerHTML=liveStats();
 }
-const liveStats=()=>{const P=S.proj;return `<div class="statl" id="pst">${['D','C','A'].map(s=>`<div class="sr"><span>${STN[s][0]}<em id="pd${s}"></em></span>${sbar(P.st[s],STN[s][1])}<span>${P.st[s]}</span></div>`).join('')}</div>`};
+const liveStats=()=>{const P=S.proj;return `<div class="statl" id="pst">${['D','C','A'].map(s=>`<div class="sr" data-tip="st:${s}"><span>${STN[s][0]}<em id="pd${s}"></em></span>${sbar(P.st[s],STN[s][1])}<span>${P.st[s]}</span></div>`).join('')}</div>`};
 function ctrl(title,inst,body,o={}){
   const P=S.proj,c=$('fctrl'),scr=[...c.querySelectorAll('.chs')].map(e=>e.scrollLeft);
   c.innerHTML=`<div class="steps">${STAGES.map((x,i)=>`<span class="${i===P.stage?'on':i<P.stage?'ok':''}">${x[1]}</span>`).join('')}</div>
@@ -2552,7 +2533,7 @@ function enterStage(i,resume){
 const GC={S:'#ffd27a',A:'#9be07a',B:'#4aa8ff',C:'#d6c7b4',D:'#ff8a7a'};
 const projGood=P=>({item:P.item,mat:P.mat,stats:P.st,carve:P.carve,fit:P.fit,grade:P.grade||'B',rar:P.rar||0,tr:P.tr||[],nm:P.nm||''});
 const trTxt=t=>[...['D','C','A'].filter(s=>t[s]).map(s=>`${t[s]>0?'+':''}${t[s]} ${STN[s][0].toLowerCase()}`),`+${Math.round(t.v*100)}% value`].join(', ');
-const traitList=g=>(g.tr||[]).length?`<div class="trs">${g.tr.map(id=>T[id]).filter(Boolean).map(t=>`<div class="trt${t.v>=.2?' hi':''}"><b>${t.n.charAt(0).toUpperCase()+t.n.slice(1)}</b><span>${trTxt(t)}</span></div>`).join('')}</div>`:'';
+const traitList=g=>(g.tr||[]).length?`<div class="trs">${g.tr.map(id=>T[id]).filter(Boolean).map(t=>`<div data-tip="tr:${t.id}" class="trt${t.v>=.2?' hi':''}"><b>${t.n.charAt(0).toUpperCase()+t.n.slice(1)}</b><span>${trTxt(t)}</span></div>`).join('')}</div>`:'';
 function burst(box,x,y,n,c){
   if(RM)return;
   for(let i=0;i<n;i++){const s=document.createElement('i');s.className='bst';const z=4+Math.random()*5;s.style.cssText=`left:${x}px;top:${y}px;width:${z}px;height:${z}px;background:${i%3?c:'#fff'};box-shadow:0 0 8px ${c}`;box.appendChild(s);
@@ -2872,7 +2853,7 @@ SHEETS.offer=s=>{const o=S.offers.find(x=>x.id===s.id),g=o&&good(o.gid);if(!g)re
     ${o.tr?'':`<p class="mut sm" style="margin:10px 0 0">If haggling fails, they either stay at this price or leave.</p><button class="btn deny" style="width:100%;margin-top:10px" data-act="offNo" data-id="${o.id}">No, thanks</button>`}`,{cls:'dk',label:'Offer from '+o.name})};
 SHEETS.item=s=>{const g=good(s.id);if(!g)return '';const r=g.rar||0,c=RAR[r][1],st=S.stands.includes(g.id),of=S.offers.filter(o=>o.gid===g.id),m=meltBack(g),a=ASC[r],fx=s.fx;s.fx='';
   if(fx)setTimeout(()=>{const e=document.querySelector('.ihero .hi');if(e&&!RM)e.animate(fx==='ok'?[{filter:`brightness(3) drop-shadow(0 0 20px ${c})`,transform:'scale(1.25)'},{filter:'none',transform:'scale(1)'}]:[{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(-5px)'},{transform:'translateX(0)'}],{duration:fx==='ok'?700:320})},10);
-  return panel(g.nm||baseName(g),`<div class="ihero r${r}" style="--rc:${c}"><div class="rays"></div><div class="hi">${itemG(g)}</div><span class="rtag">${RAR[r][0]}</span><span class="grade sm" style="--g:${GC[g.grade]||'#d6c7b4'}">${g.grade}</span></div>
+  return panel(g.nm||baseName(g),`<div class="ihero r${r}" style="--rc:${c}"><div class="rays"></div><div class="hi">${itemG(g)}</div><span class="rtag" data-tip="rar:${r}">${RAR[r][0]}</span><span class="grade sm" data-tip="grade:${g.grade}" style="--g:${GC[g.grade]||'#d6c7b4'}">${g.grade}</span></div>
     <p class="lname">${longName(g)}</p>${g.ren?`<p class="deeds">${STAR}<b>Renown ${g.ren}</b> +${Math.min(100,g.ren)}% value${(g.deeds||[]).length?' · '+g.deeds.join(' · '):''}</p>`:''}${traitList(g)}${statBars(full(g))}
     <div class="worthl">${COIN}<b>${fmt(worth(g))}</b> <span class="mut">value${g.carve?` · ${CV[g.carve].n.toLowerCase()} carving`:''}${g.by!=null?` · made by ${APPN[g.by]}`:''}</span></div>
     ${of.map(o=>`<div class="minio"><span>${o.name}</span>${offLine(o)}<button class="btn" data-act="offYes" data-id="${o.id}">${o.tr?'Trade':'Sell'}</button></div>`).join('')}
@@ -2892,8 +2873,8 @@ SHEETS.bulk=s=>{const l=bulkList(s),sum=l.reduce((a,g)=>a+priceMarket(g),0);
     <button class="btn big" style="margin-top:14px" data-act="bulkGo" ${l.length?'':'disabled'}>${l.length?`Sell ${l.length} for about ${fmt(sum)}`:'Nothing to sell'}</button>`)};
 SHEETS.cat=()=>{const n=Object.values(S.cat).reduce((a,c)=>a+c.length,0),B=S.best;
   return panel('Collection book',`<div class="sm mut">Every new item and rarity gives you more gold forever, even after a rebirth. Now: <b style="color:var(--gold)">+${(catBonus()*100).toFixed(1)}%</b></div>
-    <div class="catg">${ITEMS.map(it=>{const c=S.cat[it.id]||[];return `<div class="catr${c.length?'':' un'}">${itemSVG(it.id,c.length?RAR[Math.max(...c)][1]:'#777')}<b>${it.n}${it.bp&&!S.bp[it.id]&&!c.length?'<small>blueprint needed</small>':''}</b><span class="pips">${RAR.map((r,i)=>`<i class="${c.includes(i)?'on':''}" style="--c:${r[1]}" title="${r[0]}"></i>`).join('')}</span></div>`}).join('')}</div>
-    <div class="rl" style="margin:10px 0">${RAR.map((r,i)=>`<span style="color:${r[1]}">${r[0]} <b>+${CATV[i]}%</b></span>`).join('')}</div>
+    <div class="catg">${ITEMS.map(it=>{const c=S.cat[it.id]||[];return `<div data-tip="it:${it.id}" class="catr${c.length?'':' un'}">${itemSVG(it.id,c.length?RAR[Math.max(...c)][1]:'#777')}<b>${it.n}${it.bp&&!S.bp[it.id]&&!c.length?'<small>blueprint needed</small>':''}</b><span class="pips">${RAR.map((r,i)=>`<i class="${c.includes(i)?'on':''}" style="--c:${r[1]}" title="${r[0]}"></i>`).join('')}</span></div>`}).join('')}</div>
+    <div class="rl" style="margin:10px 0">${RAR.map((r,i)=>`<span data-tip="rar:${i}" style="color:${r[1]}">${r[0]} <b>+${CATV[i]}%</b></span>`).join('')}</div>
     <div class="lbl">Records · ${n} of ${ITEMS.length*7} found</div><div class="recs">${[['Best piece','worth'],['Best collector offer','offer'],['Best auction','auction'],['Best market sale','sale']].map(([l,k])=>`<div><span class="mut">${l}</span><b>${B[k]?`${COIN}${fmt(B[k].v)}`:'·'}</b><small>${B[k]?B[k].n:'nothing yet'}</small></div>`).join('')}</div>`)};
 
 // ================= market =================
@@ -3045,7 +3026,7 @@ function renderMkt(){
   if(seg==='prices'){
     const its=ITEMS.filter(i=>canMake(i)||S.goods.some(g=>g.item===i.id)).sort((a,b)=>askMult(b.id)-askMult(a.id));
     el.innerHTML=`<div class="hotb">${itemSVG(S.hot.it,'#cfd6de')}<div><b>Everyone wants ${plural(I[S.hot.it],2)}</b><small>The market pays ×${S.hot.m} · <span id="hotT"></span></small></div></div>
-      ${its.map(i=>{const m=askMult(i.id)*.9,h=S.mkH[i.id],up=h&&h.length>1?h[h.length-1]>=h[h.length-2]:m>=.9,n=S.goods.filter(g=>g.item===i.id&&spare(g)).length;return `<div class="prow${S.hot.it===i.id?' hot':''}">${itemSVG(i.id,'#b8c2cc')}<b>${i.n}</b>${spark(h,up)}<span class="${m>=1?'gain':m<.75?'loss':''}">${Math.round(m*100)}%</span><button class="btn alt" data-act="bulkI" data-id="${i.id}" ${n?'':'disabled'}>${n?`Sell ${n}`:'None'}</button></div>`}).join('')}
+      ${its.map(i=>{const m=askMult(i.id)*.9,h=S.mkH[i.id],up=h&&h.length>1?h[h.length-1]>=h[h.length-2]:m>=.9,n=S.goods.filter(g=>g.item===i.id&&spare(g)).length;return `<div data-tip="it:${i.id}" class="prow${S.hot.it===i.id?' hot':''}">${itemSVG(i.id,'#b8c2cc')}<b>${i.n}</b>${spark(h,up)}<span class="${m>=1?'gain':m<.75?'loss':''}">${Math.round(m*100)}%</span><button class="btn alt" data-act="bulkI" data-id="${i.id}" ${n?'':'disabled'}>${n?`Sell ${n}`:'None'}</button></div>`}).join('')}
       <p class="mut sm">100% means you get exactly what a piece is worth. Selling many of the same kind pushes its price down for a while.</p>`;
   }else if(seg==='buy'){
     el.innerHTML=`<div class="stk">${S.stock.map((g,i)=>{const d=Math.round((g.f-1)*100);return `<div class="stc${g.n?'':' out'}">${d<=-12?`<span class="sale">${d}%</span>`:''}<span class="mi" style="--rc:${RAR[g.k==='ess'?2:Math.min(6,rarOf(g.id))][1]}">${stockIcon(g)}</span><b>${stockName(g)}</b><small>${g.n?g.n+' left':'sold out'}</small><button class="btn" data-act="bS" data-id="${i}" ${g.n&&S.gold>=g.p?'':'disabled'}>${COIN}${fmt(g.p)}</button>${g.n>1?`<button class="btn alt" data-act="bSA" data-id="${i}" ${S.gold>=g.p*2?'':'disabled'}>${S.gold>=g.p*g.n?`All · ${fmt(g.p*g.n)}`:`Buy ${Math.max(1,Math.floor(S.gold/g.p))}`}</button>`:''}</div>`}).join('')}</div>
@@ -3138,7 +3119,7 @@ SHEETS.bag=s=>{
   const list=[...S.charms].sort((a,b)=>S.worn.includes(b.id)-S.worn.includes(a.id)||b.r-a.r||b.v-a.v),sel=S.charms.find(c=>c.id===s.id);
   return panel('Your bag',`<div class="tabs"><button class="opt" data-act="bagT" data-id="loot" aria-pressed="${s.t==='loot'}">Treasure <small>${bagN()}</small></button><button class="opt" data-act="bagT" data-id="charm" aria-pressed="${s.t==='charm'}">Charms <small>${S.charms.length}</small></button></div>
   ${s.t==='loot'?`${loot.map(([id,nm,k,d])=>`<div class="mrow${k?'':' none'}"><span class="mi" style="--rc:${id==='geode'?'#8a6cb0':RAR[CH$[id].r+1][1]}">${id==='geode'?GEODE():CHEST(id)}</span><div><b>${nm} <span class="mut">×${k}</span></b><small>${d}</small></div><div class="b2"><button class="btn" data-act="openT" data-id="${id}" data-n="1" ${k?'':'disabled'}>Open</button>${k>1?`<button class="btn alt" data-act="openT" data-id="${id}" data-n="${k}">All</button>`:''}</div></div>`).join('')}<p class="mut sm">Geodes and chests drop from rocks. Ancient rocks always hide a chest.</p>`
-  :`<div class="lbl">Wearing ${w.length} of ${n} · one of each kind</div><div class="cslots">${SLOTLV.map((l,i)=>i<n?w[i]?`<button class="cs" style="--rc:${RAR[w[i].r][1]}" data-act="cSel" data-id="${w[i].id}">${charmIcon(w[i].t)}<small>+${w[i].v}%</small></button>`:'<span class="cs em">+</span>':`<span class="cs em lk">${LOCK}<small>Lv ${l}</small></span>`).join('')}</div>
+  :`<div class="lbl">Wearing ${w.length} of ${n} · one of each kind</div><div class="cslots">${SLOTLV.map((l,i)=>i<n?w[i]?`<button class="cs" style="--rc:${RAR[w[i].r][1]}" data-act="cSel" data-id="${w[i].id}">${charmIcon(w[i].t)}<small>+${w[i].v}%</small></button>`:`<span class="cs em" data-tip="slot:${l}">+</span>`:`<span class="cs em lk" data-tip="slot:${l}">${LOCK}<small>Lv ${l}</small></span>`).join('')}</div>
     ${sel?`<div class="prev"><div class="pn">${charmIcon(sel.t)}<span>${CM[sel.t].n}<small style="display:block;color:${RAR[sel.r][1]}">${RAR[sel.r][0]} · +${sel.v}% ${CM[sel.t].d}</small></span></div><div class="nact"><button class="btn" data-act="cWear" data-id="${sel.id}" ${n?'':'disabled'}>${S.worn.includes(sel.id)?'Take off':n?'Wear it':'Slot at level '+SLOTLV[0]}</button><button class="btn deny" data-act="cMelt" data-id="${sel.id}" ${S.worn.includes(sel.id)?'disabled':''}>Dissolve · ${[2,4,10,25,70,220,900][sel.r]} essence</button></div></div>`:''}
     <div class="cgrid">${list.map(c=>`<button class="cc${S.worn.includes(c.id)?' on':''}${s.id===c.id?' sel':''}" style="--rc:${RAR[c.r][1]}" data-act="cSel" data-id="${c.id}" aria-label="${RAR[c.r][0]} ${CM[c.t].n}">${charmIcon(c.t)}<small>+${c.v}%</small></button>`).join('')||'<div class="empty" style="grid-column:1/-1">No charms yet. They hide in chests, geodes and with the travelling merchant.</div>'}</div>
     ${S.charms.length>2?`<div class="lbl">Fuse three into a better one</div><div class="chs">${RAR.slice(0,6).map((r,i)=>{const k=fuseR(i).length;return k?`<button class="opt" data-act="fuse" data-id="${i}" ${k<3?'disabled':''} style="color:${r[1]}">3 ${r[0]} <small>${k} spare</small></button>`:''}).join('')}</div><p class="mut sm" style="margin:0">The kind is random. One in eight fusions jumps two rarities.</p>`:''}`}`,{cls:'dk'})};
@@ -3195,7 +3176,7 @@ function evStep(dt){
     const e=rnd(EVENTS.filter(x=>x.id!==S.lastEv&&(x.id!=='crowd'||S.goods.length)&&(x.id!=='dragon'||S.level>=4)));
     S.ev={id:e.id,t:e.s*(1+tp('evd'))};sfx.bell();sfx.fanfare();toast(`${e.n}! ${e.d}`,evIcon(e.id),'gold');mark(...ALL);if(S.tab==='forge'&&S.proj)drawLuck();
   }
-  const b=$('evbar');b.hidden=!S.ev;if(S.ev){const e=EV[S.ev.id];if(b.dataset.id!==e.id){b.dataset.id=e.id;b.style.setProperty('--c',e.c);b.innerHTML=`${evIcon(e.id)}<b>${e.n}</b><span>${e.d}</span><i id="evt"></i>`}const x=$('evt'),t=fmtT(S.ev.t);if(x.textContent!==t)x.textContent=t}
+  const b=$('evbar');b.hidden=!S.ev;if(S.ev){const e=EV[S.ev.id];if(b.dataset.id!==e.id){b.dataset.id=e.id;b.dataset.tip='ev:'+e.id;b.style.setProperty('--c',e.c);b.innerHTML=`${evIcon(e.id)}<b>${e.n}</b><span>${e.d}</span><i id="evt"></i>`}const x=$('evt'),t=fmtT(S.ev.t);if(x.textContent!==t)x.textContent=t}
   document.body.dataset.ev=S.ev?S.ev.id:'';
 }
 // ---- talents and legacy ----
@@ -3219,7 +3200,7 @@ function renderUps(force){
   const a=afford(),tot=Object.values(a).reduce((x,y)=>x+y,0),dot=$('dotU');dot.hidden=!tot||S.tab==='ups';dot.textContent=tot>99?'99':tot;
   if(S.tab!=='ups'||$('ups').querySelector('[data-armed]')&&!force)return;
   S.useg=usegs().some(x=>x[0]===S.useg)?S.useg:'mine';
-  const sig=[S.useg,cfg('num'),S.origin?S.origin.id+S.origin.r:'',S.embers,treeSpent(),TA.size,JSON.stringify(S.tree.m),Object.values(S.tree.f).map(f=>f.k+f.r).join(),S.rebirths,fmt(S.earned),emberGain(),S.level,S.oven,S.pickT,S.hammerT,talFree(),JSON.stringify(a),JSON.stringify(S.lv)].join(',');
+  const sig=[S.useg,cfg('num'),S.origin?S.origin.id+S.origin.r:'',S.embers,treeSpent(),TA.size,Object.values(S.tree.f).map(f=>f.k+f.r).join(),S.rebirths,fmt(S.earned),emberGain(),S.level,S.oven,S.pickT,S.hammerT,talFree(),JSON.stringify(a),JSON.stringify(S.lv)].join(',');
   if(sig===uSig&&!force)return;uSig=sig;
   const seg=$('useg'),sl=seg.scrollLeft;seg.innerHTML=usegs().map(([k,n])=>`<button class="opt" data-act="useg" data-id="${k}" aria-pressed="${S.useg===k}">${n}${a[k]?` <span class="bdg">${a[k]}</span>`:''}</button>`).join('');seg.scrollLeft=sl;{const c=seg.querySelector('[aria-pressed=true]');if(c&&(c.offsetLeft<sl||c.offsetLeft+c.offsetWidth>sl+seg.clientWidth))seg.scrollLeft=c.offsetLeft-60}
   const tierCard=(kind,t,i)=>{
@@ -3235,13 +3216,13 @@ function renderUps(force){
   const tiers=k=>`<div class="tiers" data-cur="${tierCur(k)}">${tierList(k).map((t,i)=>tierCard(k,t,i)).join('')}</div>`;
   const card=u=>{
     const l=lvl(u),maxed=u.max&&u.max(l),c=maxed?0:Math.round(u.c(l)),gate=!maxed&&u.gate&&u.gate(l),gated=gate&&S.level<gate;
-    return `<div class="up">${upIcon(u)}<div><b>${u.n}</b><span class="lv">Level ${l}</span><div class="d">${maxed?u.d(l).split(' → ')[0]:u.d(l)}</div></div>
+    return `<div class="up" data-tip="up:${u.id}">${upIcon(u)}<div><b>${u.n}</b><span class="lv">Level ${l}</span><div class="d">${maxed?u.d(l).split(' → ')[0]:u.d(l)}</div></div>
       <button class="btn${gated?' alt':''}" data-act="buy" data-id="${u.id}" ${maxed||gated||S.gold<c?'disabled':''}>${maxed?'Max':gated?'Level '+gate:COIN+fmt(c)}</button></div>`};
   const grp=g=>`<div class="ugrid">${UPS.filter(u=>u.g===g).map(card).join('')}</div>`;
   const HD={mine:['Mining','Better pickaxes hit harder, find rarer materials and land critical hits.'],smelt:['Smelting','Bigger ovens smelt several batches at once, faster and with bonus bars.'],forge:['Forging','Better hammers need fewer strikes and bring much more luck.'],shop:['Counter','More customers, more room and more royal visitors.'],gal:['Gallery','More stands, more room and richer collectors.'],mkt:['Market','Better prices and more traders.'],wld:['The valley','More heroes, faster quests and a warmer nest.']};
   let h='';
   if(S.useg==='tal'){const f=talFree();
-    h=`<h2>Talents <small>${f} point${f===1?'':'s'} left</small></h2><p class="catd">You get one point with every Smith level.</p>`+[['mine','Miner'],['forge','Smith'],['trade','Trader']].map(([b,n])=>`<div class="lbl tb">${n}</div>${TALENTS.filter(t=>t.b===b).map(t=>{const l=tal(t.id),mx=l>=t.m;return `<div class="up tal"><svg class="ic" viewBox="0 0 48 48">${TI[t.id]}</svg><div><b>${t.n}</b>${pips(l,t.m)}<div class="d">${mx?t.d(l):l?`${t.d(l)} → ${t.d(l+1).match(/\d+(ms|%)?/)[0]}`:t.d(1)}</div></div><button class="btn" data-act="talent" data-id="${t.id}" ${mx||!f?'disabled':''} aria-label="Learn ${t.n}">${mx?'Max':'+1'}</button></div>`}).join('')}`).join('')
+    h=`<h2>Talents <small>${f} point${f===1?'':'s'} left</small></h2><p class="catd">You get one point with every Smith level.</p>`+[['mine','Miner'],['forge','Smith'],['trade','Trader']].map(([b,n])=>`<div class="lbl tb">${n}</div>${TALENTS.filter(t=>t.b===b).map(t=>{const l=tal(t.id),mx=l>=t.m;return `<div class="up tal" data-tip="tal:${t.id}"><svg class="ic" viewBox="0 0 48 48">${TI[t.id]}</svg><div><b>${t.n}</b>${pips(l,t.m)}<div class="d">${mx?t.d(l):l?`${t.d(l)} → ${t.d(l+1).match(/\d+(ms|%)?/)[0]}`:t.d(1)}</div></div><button class="btn" data-act="talent" data-id="${t.id}" ${mx||!f?'disabled':''} aria-label="Learn ${t.n}">${mx?'Max':'+1'}</button></div>`}).join('')}`).join('')
       +(Object.keys(S.tal).length?`<button class="btn alt wide" data-act="talReset" ${S.ess>=15?'':'disabled'}>Unlearn everything · ${ESS('ei')} 15 essence</button>`:'');
   }else if(S.useg==='leg'){
     const g=emberGain(),ready=S.earned>=REB,f=treeFree(),nh=Math.min(6,1+tv('heir')),ks=TREG.filter(r=>tk(r.k));
@@ -3251,9 +3232,9 @@ function renderUps(force){
     ${S.origin&&OR[S.origin.id]?`<p class="sm orl">In this life you are: <b style="color:${RAR[S.origin.r][1]}">${OR[S.origin.id].n}</b>. ${[...stLines(orSt(S.origin.id,S.origin.r)),...stLines(OR[S.origin.id].dn)].join(' · ')}</p>`:''}
     <button class="btn" id="reb" data-act="rebirth" ${ready?'':'disabled'}>${ready?`Rebirth for +${fmt(g)} embers`:'Not ready yet'}</button>
     <p class="sm" style="max-width:none;margin:10px 0 0"><b>You keep:</b> your Ember Tree, story, heroes and their gear, companions, valley upgrades, guardian cores, great works, contest league, collection book, charms, chests, geodes, essence, blueprints, known alloys and the piece${nh>1?'s':''} on your first ${nh>1?nh+' stands':'stand'}.</p></div>
-    <div class="tcard"><button class="tmini" data-act="treeOpen" aria-label="Open the Ember Tree">${treeMini()}</button><div><h3>Ember Tree</h3><p>${TA.size?`${TA.size} of ${TN.length-1} nodes taken`:`${TN.length-1} nodes, keystones and fate stars`} · <b style="color:#ffb054">${fmt(f)} point${f===1?'':'s'}</b> to spend</p><button class="btn" data-act="treeOpen">Open the tree</button></div>
+    <div class="tcard"><button class="tmini" data-act="treeOpen" aria-label="Open the Ember Tree">${treeMini()}</button><div><h3>Ember Tree</h3><p>${TA.size?`${TA.size} of ${TN.length-1} skills taken`:`${TN.length-1} skills in 8 branches`} · <b style="color:#ffb054">${fmt(f)} point${f===1?'':'s'}</b> to spend</p><button class="btn" data-act="treeOpen">Open the tree</button></div>
       ${ks.length?`<div class="tkl">${ks.map(r=>`<span class="kchip" style="--c:${r.c}">${TM[r.k+'k'].nm}</span>`).join('')}</div>`:''}</div>
-    ${TA.size?'<button class="btn alt wide" data-act="tSum">See all your tree bonuses</button>':`<p class="catd">Every ember is one point. Points are never used up: you can refund any node for free and plan again.</p>`}`;
+    ${TA.size?'<button class="btn alt wide" data-act="tSum">See all your tree bonuses</button>':`<p class="catd">Every ember is one point. Points are never used up: you can take back any skill for free and plan again.</p>`}`;
   }else{const[t,d]=HD[S.useg];h=`<h2>${t}</h2><p class="catd">${d}</p>${{mine:tiers('pick'),smelt:tiers('oven'),forge:tiers('hammer')}[S.useg]||''}${grp(S.useg)}`}
   const el=$('ups'),old=el.querySelector('.tiers'),os=old?old.scrollLeft:-1,oc=old?old.dataset.cur+S.useg:'';el.innerHTML=h;
   const tn=el.querySelector('.tiers');if(tn){if(oc===tn.dataset.cur+S.useg)tn.scrollLeft=os;else{const c=tn.querySelector('.cur');if(c)tn.scrollLeft=Math.max(0,c.offsetLeft-tn.offsetLeft-20)}}
@@ -3305,164 +3286,134 @@ const TINT=new Set(['sand','sgold','stools','smaps','screw','heir','askl','stock
 const TB={gold:6,xp:10,emb:5,spd:6,sand:2,luck:12,insp:10,msk:1.5,hand:6,cool:6,trait:3,twin:1.5,rarv:10,aspd:15,aluck:12,askl:1,mkt:8,drop:10,hot:15,auc:6,con:12,cheap:4,
   pay:10,cust:6,tip:3,gift:1.5,rep:10,royal:1.5,off:8,coll:6,hag:3,fame:12,store:4,asc:6,essr:5,geo:12,chest:2,charm:6,ess:8,evf:8,evd:10,vein:8,dmg:15,mdps:15,find:8,crit:1.5,dbl:1.5,
   smelt:15,flaw:1,bbar:1.5,barq:1,slag:25,alloy:4};
-const RMUL=[1.2,1.2,1.6,2.2];
+Object.assign(TB,{hpow:8,hxp:10,judge:3,qloot:8,qspd:4,egg:10,bdmg:10,pet:6,store:2.5});
+const RMUL=[1.2,1.4,1.6,2];
 const tval=(k,ring)=>{const v=TB[k]*RMUL[ring];if(TINT.has(k))return k==='store'?Math.round(v):TB[k];return v>=5?Math.round(v):Math.round(v*2)/2};
-// regions, clockwise from the top. A faces the next region, B the one before.
+// Eight branches, clockwise from the top. Every branch is built the same way: a main road straight up (p),
+// and six side paths (w), two at a time. Each side path has one theme and ends in one big skill.
 const TREG=[
-  {k:'anv',n:'The Anvil',c:'#ff8a2a',d:'Forging luck, masterstrikes, traits',p:'luck',A:'insp',B:'msk',ax:['hand','rarv'],C:['trait'],
-    n1:['Steady Rhythm',{luck:30,hand:10},'U.hammer'],nA:['Muse of the Forge',{insp:35,luck:20},'T.insp'],nB:['Thunder Strikes',{msk:5,cool:15},'C.crit'],n3:['Twin Souls',{twin:6,trait:8,emb:5},'T.twin'],
-    m1:[{luck:35},{insp:40},{msk:3}],m3:[{luck:80},{twin:8},{rarv:50}],
-    ks:["Gambler's Anvil",['Forging luck ×1.8'],['Common and Uncommon pieces are worth 40% less'],'C.dice'],ph:['Family Tools',{stools:1},'X.anvil']},
-  {k:'wrk',n:'The Workshop',c:'#d9a868',d:'Apprentices and time away',p:'aspd',A:'aluck',B:'spd',ax:['askl','sand'],C:['spd'],
-    n1:['Good Teacher',{askl:1,aspd:25},'U.app'],nA:['Prodigy',{aluck:40,askl:1},'U.bless'],nB:['Clockwork',{spd:20},'X.gear'],n3:['Heirloom Tools',{stools:1,sand:4,emb:5},'U.bellows'],
-    m1:[{aspd:50},{aluck:40},{sand:3}],m3:[{stools:1},{sand:8},{askl:2}],
-    ks:['Guild Master',['Apprentices work twice as fast','Apprentice luck +50%'],['Your own forging luck −20%'],'X.guild'],ph:['Night Shift',{sand:4},'C.time']},
-  {k:'baz',n:'The Bazaar',c:'#3fbf7f',d:'Market prices, contracts, auctions',p:'mkt',A:'con',B:'cheap',ax:['hot','drop'],C:['auc'],
-    n1:['Silver Scales',{mkt:20,drop:25},'X.scale'],nA:['Guild Contracts',{con:40,sgold:25000},'X.scroll'],nB:['Trade Empire',{stock:2,cheap:12},'U.route'],n3:["Auctioneer's Gavel",{auc:25,emb:5},'X.gavel'],
-    m1:[{mkt:25},{hot:60},{cheap:15}],m3:[{auc:20},{mkt:40},{sgold:2000000}],
-    ks:['Merchant Prince',['Market prices +50%','Selling never lowers market prices'],['Collectors offer 30% less'],'U.stall'],ph:['Inheritance',{sgold:2000},'C.gold']},
-  {k:'ctr',n:'The Counter',c:'#f2c230',d:'Customers, orders, reputation',p:'pay',A:'rep',B:'cust',ax:['tip','gift'],C:['royal'],
-    n1:['Warm Welcome',{cust:20,pay:15},'U.sign'],nA:['Famous Smith',{rep:35,xp:15},'T.word'],nB:['Busy Street',{cust:20,cap:1},'U.stalls'],n3:['By Royal Appointment',{royal:5,pay:25,emb:5},'X.crown'],
-    m1:[{pay:30},{cap:1},{tip:10}],m3:[{royal:8},{pay:50},{gift:5}],
-    ks:['Royal Warrant',['Orders pay twice as much','Royal visitors come 3× as often'],['Customers arrive 35% slower'],'U.charter'],ph:['Quick Learner',{xp:20},'X.book']},
-  {k:'hal',n:'The Hall',c:'#c86bff',d:'Collectors, fame, reforging',p:'off',A:'asc',B:'coll',ax:['hag','store'],C:['fame'],
-    n1:['Velvet Ropes',{off:20,coll:15},'U.carpet'],nA:['Master Reforger',{asc:25,essr:20},'X.reforge'],nB:['Talk of the Town',{coll:20,fame:30},'U.tongue'],n3:['Living Legend',{fame:50,ocap:1,emb:5},'X.laurel'],
-    m1:[{off:25},{hag:12},{ocap:1}],m3:[{off:40},{heir:2},{store:12}],
-    ks:['Grand Curator',['Collectors offer 50% more','Failed haggling never makes them leave'],['Market prices −25%'],'U.niche'],ph:['Heirlooms',{heir:1},'X.key']},
-  {k:'for',n:'Fortune',c:'#4ad0c8',d:'Geodes, chests, charms, events',p:'geo',A:'vein',B:'ess',ax:['chest','charm'],C:['evf','evd'],
-    n1:['Treasure Hunter',{geo:30,chest:3},'U.vault'],nA:['Motherlode',{vein:30},'X.crystal'],nB:['Essence Well',{ess:30},'X.flask'],n3:['Festival Season',{evf:25,evd:30,emb:5},'E.fest'],
-    m1:[{geo:40},{ess:25},{charm:15}],m3:[{evd:50},{charm:30},{chest:6}],
-    ks:["Dragon's Greed",['Twice as many geodes and chests from rocks','+10% chance that a chest is one size bigger'],['Orders pay 20% less'],'E.dragon'],ph:['Loyal Crew',{screw:3},'U.crew']},
-  {k:'dep',n:'The Deep',c:'#6f9ad0',d:'Pickaxe, miners, rare finds',p:'dmg',A:'mdps',B:'find',ax:['crit','dbl'],C:['dmg'],
-    n1:['Iron Arms',{dmg:40,crit:3},'U.pick'],nA:['Dwarven Crew',{mdps:40,screw:3},'U.crew'],nB:["Prospector's Eye",{find:30,dbl:3},'U.luck'],n3:['Lost Tunnels',{smaps:1,dmg:30,emb:5},'X.map'],
-    m1:[{dmg:50},{mdps:40},{crit:5}],m3:[{smaps:1},{mdps:80},{dbl:5}],
-    ks:['Mountain Breaker',['Your own swings deal triple damage'],['Miners dig 40% less'],'C.pick'],ph:['Old Maps',{smaps:1},'X.map']},
-  {k:'cru',n:'The Crucible',c:'#ff5a3c',d:'Smelting speed, purity, alloys',p:'smelt',A:'barq',B:'bbar',ax:['flaw','alloy'],C:['alloy'],
-    n1:['White Heat',{smelt:40,flaw:2},'U.furnace'],nA:['Purity',{barq:4},'T.pure'],nB:['Overflowing Crucible',{bbar:6,slag:100},'X.bars'],n3:['Secret Recipes',{alloy:15,ess:15,emb:5},'X.alloy'],
-    m1:[{smelt:50},{flaw:4},{bbar:5}],m3:[{barq:6},{alloy:20},{smelt:80}],
-    ks:["Alchemist's Secret",['Every batch is flawless'],['Smelting takes 40% longer'],'X.alembic'],ph:['Kindling',{emb:15},'X.ember']}];
+  {k:'anv',n:'The Anvil',c:'#ff8a2a',d:'Better luck when you forge',g:'hammer',p:'luck',ph:['Family Tools',{stools:1},'X.anvil'],
+    b:[['Steady Rhythm',{luck:30,hand:10},'U.hammer'],['Molten Core',{luck:50,cool:25},'U.furnace'],['Hand of Fate',{luck:80,rarv:30},'U.luck']],
+    w:[['insp','Muse of the Forge',{insp:35,luck:20},'T.insp'],['msk','Thunder Strikes',{msk:5,cool:15},'C.crit'],['hand','Perfect Aim',{hand:15,msk:3},'C.pick'],['rarv',"Collector's Dream",{rarv:40,luck:25},'U.niche'],['trait','Rune Carver',{trait:12,emb:5},'T.word'],['twin','Twin Souls',{twin:6,luck:40},'T.twin']],
+    ks:["Gambler's Anvil",['Forging luck ×1.8'],['Common and Uncommon pieces are worth 40% less'],'C.dice']},
+  {k:'wrk',n:'The Workshop',c:'#e0b070',d:'Apprentices and time away',g:'appr',p:'aspd',ph:['Night Shift',{sand:4},'C.time'],
+    b:[['Good Teacher',{askl:1,aspd:25},'U.app'],['Second Shift',{aspd:40,sand:3},'U.crew'],['Heirloom Tools',{stools:1,sand:4},'U.bellows']],
+    w:[['aluck','Prodigy',{aluck:40,askl:1},'U.bless'],['spd','Clockwork',{spd:20},'X.gear'],['askl','Master Class',{askl:2,aspd:30},'X.book'],['sand','Always Open',{sand:6,emb:5},'C.time'],['hxp','Drill Yard',{hxp:30,hpow:15},'X.guild'],['judge','Show Pieces',{judge:10,xp:20},'X.laurel']],
+    ks:['Guild Master',['Apprentices work twice as fast','Apprentice luck +50%'],['Your own forging luck −20%'],'X.guild']},
+  {k:'baz',n:'The Bazaar',c:'#3fcf87',d:'Market, contracts, auctions',g:'scale',p:'mkt',ph:['Inheritance',{sgold:2000},'C.gold'],
+    b:[['Silver Scales',{mkt:20,drop:25},'X.scale'],['Trade Empire',{stock:2,mkt:25},'U.route'],['Rich Family',{sgold:2000000,mkt:35},'C.gold']],
+    w:[['con','Guild Contracts',{con:40,sgold:25000},'X.scroll'],['cheap','Hard Bargain',{cheap:10,stock:1},'U.tongue'],['hot','Talk of the Market',{hot:50,mkt:20},'U.stall'],['drop','Steady Hand',{drop:20,gold:15},'X.scale'],['auc',"Auctioneer's Gavel",{auc:20,emb:5},'X.gavel'],['qloot','Fair Share',{qloot:25,gold:15},'U.vault']],
+    ks:['Merchant Prince',['Market prices +50%','Selling never lowers market prices'],['Collectors offer 30% less'],'U.stall']},
+  {k:'ctr',n:'The Counter',c:'#ffd23e',d:'Customers, orders, reputation',g:'bell',p:'pay',ph:['Quick Learner',{xp:20},'X.book'],
+    b:[['Warm Welcome',{cust:20,pay:15},'U.sign'],['Full House',{pay:30,cap:1},'U.stalls'],['Fine Clients',{pay:50,royal:3},'U.charter']],
+    w:[['rep','Famous Smith',{rep:35,xp:15},'T.word'],['cust','Busy Street',{cust:15,cap:1},'U.stalls'],['tip','Generous Folk',{tip:10,pay:20},'C.gold'],['gift','Beloved Smith',{gift:4,rep:25},'U.vault'],['royal','By Royal Appointment',{royal:5,emb:5},'X.crown'],['qspd','Friends on the Road',{qspd:12,hpow:20},'X.map']],
+    ks:['Royal Warrant',['Orders pay twice as much','Royal visitors come 3× as often'],['Customers arrive 35% slower'],'U.charter']},
+  {k:'hal',n:'The Hall',c:'#d07bff',d:'Collectors, fame, reforging',g:'frame',p:'off',ph:['Heirlooms',{heir:1},'X.key'],
+    b:[['Velvet Ropes',{off:20,coll:15},'U.carpet'],['Private Rooms',{off:25,store:10},'U.niche'],['Family Treasures',{heir:2,off:35},'X.key']],
+    w:[['asc','Master Reforger',{asc:20,essr:20},'X.reforge'],['coll','Talk of the Town',{coll:20,fame:30},'U.sign'],['hag','Silver Tongue',{hag:10,off:20},'U.tongue'],['store','Deep Cellar',{store:12,ocap:1},'U.vault'],['fame','Living Legend',{fame:50,emb:5},'X.laurel'],['hpow','Heroes of the Hall',{hpow:25,qloot:10},'X.guild']],
+    ks:['Grand Curator',['Collectors offer 50% more','Failed haggling never makes them leave'],['Market prices −25%'],'U.niche']},
+  {k:'for',n:'Fortune',c:'#4fe0d6',d:'Treasure, charms, events',g:'geode',p:'geo',ph:['Loyal Crew',{screw:3},'U.crew'],
+    b:[['Treasure Hunter',{geo:30,chest:3},'U.vault'],['Lucky Star',{geo:40,charm:15},'U.luck'],['Golden Horizon',{geo:60,chest:6},'C.gold']],
+    w:[['vein','Motherlode',{vein:30},'X.crystal'],['ess','Essence Well',{ess:30},'X.flask'],['chest','Bigger Boxes',{chest:4,geo:25},'U.vault'],['charm','Charmed Life',{charm:20,emb:5},'U.bless'],['evf','Festival Season',{evf:20,evd:40},'E.fest'],['egg','Warm Nest',{egg:30,pet:15},'E.dragon']],
+    ks:["Dragon's Greed",['Twice as many geodes and chests from rocks','+10% chance that a chest is one size bigger'],['Orders pay 20% less'],'E.dragon']},
+  {k:'dep',n:'The Deep',c:'#7fb0ff',d:'Pickaxe, miners, rare finds',g:'pick',p:'dmg',ph:['Old Maps',{smaps:1},'X.map'],
+    b:[['Iron Arms',{dmg:40,crit:3},'U.pick'],['Stone Breaker',{dmg:60,crit:4},'C.pick'],['Lost Tunnels',{smaps:1,dmg:80},'X.map']],
+    w:[['mdps','Dwarven Crew',{mdps:40,screw:3},'U.crew'],['find',"Prospector's Eye",{find:30,dbl:3},'U.luck'],['crit','Weak Spots',{crit:4,dmg:40},'C.crit'],['dbl','Two Hands Full',{dbl:4,find:25},'C.dice'],['bdmg','Giant Slayer',{bdmg:40,emb:5},'C.pick'],['spd','Restless Mountain',{spd:20,mdps:60},'X.gear']],
+    ks:['Mountain Breaker',['Your own swings deal triple damage'],['Miners dig 40% less'],'C.pick']},
+  {k:'cru',n:'The Crucible',c:'#ff6a50',d:'Smelting, purity, alloys',g:'flame',p:'smelt',ph:['Kindling',{emb:15},'X.ember'],
+    b:[['White Heat',{smelt:40,flaw:2},'U.furnace'],['Roaring Fire',{smelt:60,bbar:3},'U.bellows'],['Heart of the Sun',{smelt:100,barq:3},'X.ember']],
+    w:[['barq','Purity',{barq:4},'T.pure'],['bbar','Overflowing Crucible',{bbar:6,slag:60},'X.bars'],['flaw','Clean Pour',{flaw:3,smelt:40},'T.pure'],['alloy','Secret Recipes',{alloy:12,ess:15},'X.alloy'],['slag','Lucky Slag',{slag:80,emb:5},'C.dice'],['pet','Salamander Friend',{pet:20,smelt:60},'E.dragon']],
+    ks:["Alchemist's Secret",['Every batch is flawless'],['Smelting takes 40% longer'],'X.alembic']}];
 const TRI=Object.fromEntries(TREG.map((r,i)=>[r.k,i]));
 const TGRP={life:'Every life',...Object.fromEntries(TREG.map(r=>[r.k,r.n])),wld:'The valley'};
-const TKIND={h:'The heart',s:'Small node',p:'Rebirth node',nt:'Notable',k:'Keystone',m:'Mastery',f:'Fate star'};
+const TKIND={h:'The heart',s:'Small skill',p:'Head start',nt:'Big skill',k:'Master skill',f:'Fate star'};
+const TCAP={cheap:60,essr:75,cool:80,qspd:60,drop:95,hand:95}; // savings can never reach 100%
 // fate stars roll one of these when you take them; the rarity sets the size
 const FATE=[['gold',8],['xp',12],['emb',5],['luck',20],['dmg',25],['smelt',25],['off',12],['mkt',12],['pay',15],['geo',20],['aspd',25],['spd',8],['ess',15],['find',12],['hpow',18],['pet',12],['bdmg',22],['qloot',15],['egg',20]];
 const FMUL=[1,1.6,2.4,3.6,5.5,8.5,14];
+
 let TN=[],TM={},TE=[];
+const TROWS=18,TST=165,TU0=250,TLANE=272;            // rows per branch, distance between rows, first row, side paths
+const TCT=[1,1,1,1,3,2,4,2,3,8,4,5,8,6,14,8,9,40],TCS=[1,2,2,2,5,3,4,4,5,10,6,7,8,9,16]; // points: main road, side paths
+const rowR=r=>r<4?0:r<8?1:r<13?2:3,tU=r=>TU0+TST*r+(r===TROWS-1?46:0);
+const tXY=(i,u,v)=>{const a=(-90+45*i)*Math.PI/180;return[u*Math.cos(a)-v*Math.sin(a),u*Math.sin(a)+v*Math.cos(a)]};
 function buildTree(){
   TN=[];TM={};TE=[];
-  const D=Math.PI/180,node=(id,o)=>{const n={id,adj:[],...o};TN.push(n);TM[id]=n;return n};
-  const link=(a,b,arc)=>{TE.push({a,b,arc});TM[a].adj.push(b);TM[b].adj.push(a)};
-  node('h',{t:'h',x:0,y:0,c:0,ri:-1,R:52,nm:'Heart of the Forge'});
-  const N=TREG.length,RING=170;
+  const node=(id,o)=>{const n={id,adj:[],...o};TN.push(n);TM[id]=n;return n},link=(a,b)=>{TE.push([a,b]);TM[a].adj.push(b);TM[b].adj.push(a)};
+  node('h',{t:'h',x:0,y:0,c:0,ri:-1,R:92,nm:'Heart of the Forge'});
   TREG.forEach((G,i)=>{
-    const th=(-90+360/N*i)*D,P=(r,off=0)=>[r*Math.cos(th+off*D),r*Math.sin(th+off*D)],id=s=>G.k+s;
-    const small=(sid,[x,y],k,ring,c)=>node(id(sid),{t:'s',x,y,ri:i,s:{[k]:tval(k,ring)},c,R:15});
-    const orb=(cx,cy,rho,a0,n)=>Array.from({length:n},(_,j)=>{const a=a0+j*2*Math.PI/n;return[cx+rho*Math.cos(a),cy+rho*Math.sin(a)]});
-    // inner ring: the gate and the rebirth node after it
-    small('g',P(RING),G.p,0,1);link('h',id('g'));
-    const[px,py]=P(RING,180/N);node(id('p'),{t:'p',x:px,y:py,ri:i,nm:G.ph[0],s:G.ph[1],ic:G.ph[2],c:2,R:19});
-    small('s1',P(275),G.p,1,2);link(id('g'),id('s1'));
-    // first wheel, with a mastery in the middle
-    const[c1x,c1y]=P(430),o1=orb(c1x,c1y,82,th+Math.PI,6),c1=o1.map((q,j)=>j===3?node(id('c1n'),{t:'nt',x:q[0],y:q[1],ri:i,nm:G.n1[0],s:G.n1[1],ic:G.n1[2],c:5,R:24}):small('c1'+j,q,G.p,1,2));
-    c1.forEach((n,j)=>link(n.id,c1[(j+1)%6].id,{cx:c1x,cy:c1y,r:82}));link(id('s1'),c1[0].id);
-    node(id('m1'),{t:'m',x:c1x,y:c1y,ri:i,nm:G.n+' mastery',o:G.m1,cl:c1.map(n=>n.id),c:4,R:22});
-    // two side wheels
-    const side=(sg,off,from,st,nt)=>{
-      const[cx,cy]=P(700,off),q=[from.x,from.y],a0=Math.atan2(q[1]-cy,q[0]-cx),o=orb(cx,cy,66,a0,6);
-      const e=[q[0]+(o[0][0]-q[0])/3,q[1]+(o[0][1]-q[1])/3],f=[q[0]+(o[0][0]-q[0])*2/3,q[1]+(o[0][1]-q[1])*2/3];
-      small(sg+'1',e,st,2,4);small(sg+'2',f,st,2,4);link(from.id,id(sg+'1'));link(id(sg+'1'),id(sg+'2'));
-      const w=o.map((p,j)=>j===3?node(id(sg+'n'),{t:'nt',x:p[0],y:p[1],ri:i,nm:nt[0],s:nt[1],ic:nt[2],c:12,R:24}):small(sg+'w'+j,p,st,2,5));
-      w.forEach((n,j)=>link(n.id,w[(j+1)%6].id,{cx,cy,r:66}));link(id(sg+'2'),w[0].id);
-      return w[3];
-    };
-    const nA=side('a',13,c1[4],G.A,G.nA),nB=side('b',-13,c1[2],G.B,G.nB);
-    // the spine: through the fate star to the outer wheel and the keystone
-    small('x2',P(600),G.ax[0],2,5);link(c1[3].id,id('x2'));
-    const[fx,fy]=P(688);node(id('f'),{t:'f',x:fx,y:fy,ri:i,nm:'Fate star',c:10,R:22});link(id('x2'),id('f'));
-    small('x3',P(772),G.ax[1],3,12);link(id('f'),id('x3'));
-    const[c3x,c3y]=P(910),o3=orb(c3x,c3y,72,th+Math.PI,4),c3=o3.map((q,j)=>j===2?node(id('c3n'),{t:'nt',x:q[0],y:q[1],ri:i,nm:G.n3[0],s:G.n3[1],ic:G.n3[2],c:35,R:24}):small('c3'+j,q,G.C[j%G.C.length],3,15));
-    c3.forEach((n,j)=>link(n.id,c3[(j+1)%4].id,{cx:c3x,cy:c3y,r:72}));link(id('x3'),c3[0].id);
-    node(id('m3'),{t:'m',x:c3x,y:c3y,ri:i,nm:G.n+' mastery',o:G.m3,cl:c3.map(n=>n.id),c:30,R:22});
-    const lk=(from,to,sid)=>{small(sid,[(from.x+to.x)/2,(from.y+to.y)/2],G.p,3,12);link(from.id,id(sid));link(id(sid),to.id)};
-    lk(nA,c3[3],'a3');lk(nB,c3[1],'b3');
-    const[kx,ky]=P(1085);node(id('k'),{t:'k',x:kx,y:ky,ri:i,nm:G.ks[0],up:G.ks[1],dn:G.ks[2],ic:G.ks[3],c:90,R:36});link(c3[2].id,id('k'));
-  });
-  TREG.forEach((G,i)=>{ // the ring arcs and the bridges between neighbours
-    const H=TREG[(i+1)%N],ar={cx:0,cy:0,r:RING};
-    link(G.k+'g',G.k+'p',ar);link(G.k+'p',H.k+'g',ar);
-    const a=TM[G.k+'a2'],b=TM[H.k+'b2'],th=(-90+360/N*(i+.5))*D,r=Math.hypot(a.x,a.y)*.96;
-    node(G.k+'br',{t:'s',x:r*Math.cos(th),y:r*Math.sin(th),ri:i,s:{gold:tval('gold',2)},c:4,R:15,br:1});link(a.id,G.k+'br');link(G.k+'br',b.id);
+    const at=(r,v,o)=>{const[x,y]=tXY(i,tU(r),v);return{x,y,ri:i,row:r,...o}},sm=(k,r)=>({t:'s',R:38,s:{[k]:tval(k,rowR(r))}});
+    let prev='h',B=0;
+    for(let r=0;r<TROWS;r++){ // the main road
+      const id=G.k+(r===TROWS-1?'k':'t'+(r+1)),c=TCT[r],ln={nm:'Main road',i:r+1,n:TROWS,end:G.k+'k'};
+      const o=r===1?{t:'p',R:46,nm:G.ph[0],s:G.ph[1],ic:G.ph[2]}:r===4||r===9||r===14?{t:'nt',R:58,nm:G.b[B][0],s:G.b[B][1],ic:G.b[B++][2]}:r===6||r===12?{t:'f',R:46,nm:'Fate star'}:r===TROWS-1?{t:'k',R:92,nm:G.ks[0],up:G.ks[1],dn:G.ks[2],ic:G.ks[3]}:sm(r===5||r===10||r===15?'gold':G.p,r);
+      node(id,at(r,0,{c,ln,...o}));link(prev,id);prev=id;
+    }
+    G.w.forEach(([k,nm,s,ic],j)=>{ // six side paths of five
+      const set=j>>1,sg=j%2?1:-1,r0=3+5*set,from=G.k+'t'+r0;let p=from;
+      for(let q=0;q<5;q++){const r=r0+q,v=sg*Math.min(TLANE,.3*tU(r)),id=`${G.k}w${j}${q}`,ln={nm:TSN[k],i:q+1,n:5,end:`${G.k}w${j}4`,w:1};
+        node(id,at(r,v,{c:TCS[set*5+q],ln,...(q===4?{t:'nt',R:58,nm,s,ic}:sm(k,r))}));link(p,id);p=id}
+    });
   });
 }
 buildTree();
 
 // ---- state ----
 let tvC=null,tkC=null,TA=new Set();
-function treeLoad(){const t=S.tree=S.tree&&typeof S.tree==='object'?S.tree:{};t.a=Array.isArray(t.a)?t.a.filter(id=>TM[id]&&id!=='h'):[];t.m=t.m||{};t.f=t.f||{};TA=new Set(t.a);tvC=null}
+let treeNew=0; // points that came back because the tree was rebuilt
+function treeLoad(){const t=S.tree=S.tree&&typeof S.tree==='object'?S.tree:{};
+  if(t.v!==2){treeNew=Array.isArray(t.a)&&t.a.length||0;t.v=2;t.a=[];t.m={};t.f={}} // version 9 has a new tree: every point comes back
+  t.a=Array.isArray(t.a)?t.a.filter(id=>TM[id]&&id!=='h'):[];t.m=t.m||{};t.f=t.f||{};TA=new Set(t.a);tvC=null}
 const treeSave=()=>{S.tree.a=[...TA];tvC=null;catC=null};
 const BONUS=[]; // everything else that gives bonuses: companions, cores, great works, origins, blessings, festivals
 function treeCalc(){
   tvC={};tkC={};treeStats(tvC,1);
   for(const f of BONUS.last?[...BONUS,BONUS.last]:BONUS){const o=f(tvC);if(o)for(const k in o)tvC[k]=(tvC[k]||0)+o[k]}
+  for(const k in TCAP)if(tvC[k]>TCAP[k])tvC[k]=TCAP[k];
 }
 function treeStats(t,keys){
   const add=o=>{for(const k in o)t[k]=(t[k]||0)+o[k]};
+  if(S.tree.h)for(const k in HEARTB)add({[k]:HEARTB[k]*S.tree.h});
   for(const id of TA){const n=TM[id];if(!n)continue;if(n.t==='k'&&keys)tkC[TREG[n.ri].k]=1;if(n.s)add(n.s);
-    if(n.t==='m'){const o=n.o[S.tree.m[id]||0];if(o)add(o)}if(n.t==='f'){const f=S.tree.f[id];if(f)add({[f.k]:f.v})}}
+    if(n.t==='f'){const f=S.tree.f[id];if(f)add({[f.k]:f.v})}}
 }
 const tv=k=>{if(!tvC)treeCalc();return tvC[k]||0},tp=k=>tv(k)/100,tk=r=>{if(!tvC)treeCalc();return !!tkC[r]};
-const treeSpent=()=>{let s=0;for(const id of TA)s+=TM[id].c;return s};
+const hCost=l=>5+5*l,heartL=()=>S.tree.h||0,heartOn=()=>TREG.some(r=>TA.has(r.k+'k')); // the heart opens with the first master skill and never ends
+const HEARTB={gold:3,luck:3,dmg:3,smelt:3};
+const treeSpent=()=>{const h=heartL();let s=h*5+5*h*(h-1)/2;for(const id of TA)s+=TM[id].c;return s};
 const treeFree=()=>Math.max(0,Math.floor(S.embers)-treeSpent());
 const isOn=id=>id==='h'||TA.has(id);
-const reachable=n=>n.t==='m'?n.cl.some(isOn):n.adj.some(a=>a==='h'||TA.has(a)&&TM[a].t!=='m');
-// the cheapest way from what you own to a node (masteries are dead ends)
-function treePath(tid){
-  const t=TM[tid];if(!t||isOn(tid))return[];
-  const goal=t.t==='m'?new Set(t.cl):null;
-  if(goal&&t.cl.some(isOn))return[tid];
-  const dist={},prev={},seen=new Set(),q=[];
-  for(const n of TN)if(isOn(n.id)&&n.t!=='m'){dist[n.id]=0;q.push(n.id)}
-  while(q.length){
-    let bi=0;for(let i=1;i<q.length;i++)if(dist[q[i]]<dist[q[bi]])bi=i;const u=q.splice(bi,1)[0];if(seen.has(u))continue;seen.add(u);
-    if(u===tid||goal&&goal.has(u)){const p=[];let v=u;while(v&&!isOn(v)){p.unshift(v);v=prev[v]}if(goal)p.push(tid);return p}
-    for(const a of TM[u].adj){const n=TM[a];if(n.t==='m'||isOn(a))continue;const d=dist[u]+n.c+.01;if(dist[a]==null||d<dist[a]){dist[a]=d;prev[a]=u;q.push(a)}}
-  }
-  return[];
-}
-// everything that hangs on a node: refunding it also refunds these
-function treeDeps(id){
-  const keep=new Set(['h']),st=['h'];
-  while(st.length){const u=st.pop();for(const a of TM[u].adj)if(a!==id&&TA.has(a)&&TM[a].t!=='m'&&!keep.has(a)){keep.add(a);st.push(a)}}
-  return[...TA].filter(x=>x===id||TM[x].t==='m'?x===id||!TM[x].cl.some(c=>keep.has(c)):!keep.has(x));
-}
+const reachable=n=>n.adj.some(isOn);
+// every node has exactly one way back to the heart, so the way there is easy to find
+const TPA={};{const st=['h'],seen=new Set(['h']);while(st.length){const u=st.pop();for(const a of TM[u].adj)if(!seen.has(a)){seen.add(a);TPA[a]=u;st.push(a)}}}
+function treePath(id){const p=[];while(id&&!isOn(id)){p.unshift(id);id=TPA[id]}return p}
+const treeDeps=id=>[...TA].filter(x=>{while(x&&x!=='h'){if(x===id)return true;x=TPA[x]}return false}); // refunding a node also refunds what hangs on it
 const traitN=r=>[0,1,Math.random()<.4?2:1,2,3,4,5][r]+(Math.random()<tp('trait')?1:0);
 const pathCost=p=>p.reduce((a,id)=>a+TM[id].c,0);
 function fateRoll(id){const r=rollRar(1.5),f=rnd(FATE),v=f[1]*FMUL[r],o=S.tree.f[id];S.tree.f[id]={k:f[0],v:v>=5?Math.round(v):Math.round(v*2)/2,r,n:o?o.n||0:0};return S.tree.f[id]}
 const fateToast=f=>setTimeout(()=>toast(`Fate star: ${RAR[f.r][0]}! ${TS[f.k][1](f.v)}`,STAR,f.r>=3?'gold':''),300);
 const fateRC=id=>Math.min(400,20*(1+((S.tree.f[id]||{}).n||0)));
-function treeTake(id,opt){
-  const p=treePath(id);if(!p.length)return;const c=pathCost(p);if(c>treeFree()){toast(`You need ${c} points for that. You have ${treeFree()}.`,FLAME);return}
-  let best=0;for(const x of p){TA.add(x);const n=TM[x];if(n.t==='m'&&S.tree.m[x]==null)S.tree.m[x]=0;if(n.t==='f'&&!S.tree.f[x]){const f=fateRoll(x);best=Math.max(best,f.r+1);fateToast(f)}best=Math.max(best,n.t==='k'?5:n.t==='nt'?2:1)}
-  if(opt!=null&&TM[id].t==='m')S.tree.m[id]=opt;
+function treeTake(id){
+  const p=treePath(id);if(!p.length)return;const c=pathCost(p);if(c>treeFree()){toast(`You need ${c} points for that. You have ${treeFree()}.`,FLAME,'',1);return}
+  let best=0;for(const x of p){TA.add(x);const n=TM[x];if(n.t==='f'&&!S.tree.f[x]){const f=fateRoll(x);best=Math.max(best,f.r+1);fateToast(f)}best=Math.max(best,n.t==='k'?5:n.t==='nt'?2:1)}
   treeSave();best>=4?sfx.reveal(best>5?6:4):best>=2?sfx.fanfare():sfx.unlock();
   tFx(p);treeUI();mark(...ALL,'upsF');
 }
 function treeRefund(id){if(!TA.has(id))return;const d=treeDeps(id);d.forEach(x=>TA.delete(x));treeSave();sfx.whoosh();treeUI();mark(...ALL,'upsF')}
-function treeReset(){TA.clear();treeSave();sfx.whoosh();toast('Every point is back. Plan a new path!',FLAME);tSel=null;treeUI();mark(...ALL,'upsF')}
-function treeMast(id,j){const n=TM[id];if(!n||n.t!=='m'||!n.o[j])return;if(!TA.has(id)){treeTake(id,j);return}S.tree.m[id]=j;treeSave();sfx.click();treeUI();mark(...ALL,'upsF')}
+function treeHeart(){const l=heartL(),c=hCost(l);if(!heartOn()||treeFree()<c)return;S.tree.h=l+1;treeSave();sfx.fanfare();tFx(['h']);treeUI();mark(...ALL,'upsF')}
+function treeReset(){S.tree.h=0;TA.clear();treeSave();sfx.whoosh();toast('Every point is back. Plan a new way!',FLAME);tSel=null;treeUI();mark(...ALL,'upsF')}
 function treeFate(id){if(!TA.has(id)||TM[id].t!=='f'||S.ess<fateRC(id))return;S.ess-=fateRC(id);const o=S.tree.f[id];o.n=(o.n||0)+1;const f=fateRoll(id);fateToast(f);treeSave();sfx.reveal(Math.max(1,f.r));tFx([id]);treeUI();mark('hud',...ALL,'upsF')}
 // lines that describe a node
 const statLines=o=>Object.entries(o||{}).map(([k,v])=>TS[k][1](v));
 function nodeLines(n){
-  if(n.t==='h')return[`Each ember: +10% gold from everything, and work goes faster`,`Now: ×${fmt(1+.1*S.embers)} gold · ×${spd().toFixed(1)} speed`];
-  if(n.t==='m')return['Pick one bonus. You can switch any time.'];
-  if(n.t==='f'){const f=S.tree.f[n.id];return f?[TS[f.k][1](f.v)]:['A random bonus, rolled when you take it. The rarity decides how big it is.']}
+  if(n.t==='h')return['Every ember gives +10% gold from everything, and work goes faster',`Now: ×${fmt(1+.1*S.embers)} gold`,...(heartOn()?[`Heart level ${heartL()}: +${3*heartL()}% gold, forging luck, pickaxe damage and smelting speed`,'This one never ends. Every level adds 3% to all four.']:['Take a master skill to wake the heart. Then you can make it stronger without end.'])];
   if(n.t==='k')return n.up;
+  if(n.t==='f'){const f=S.tree.f[n.id];return f?[TS[f.k][1](f.v)]:['Rolls a random bonus when you take it, from Common to Divine','You can roll again for essence']}
   return statLines(n.s);
 }
-const nodeText=n=>(n.nm||'')+' '+nodeLines(n).join(' ')+' '+(n.t==='k'?n.dn.join(' '):'')+(n.t==='m'?n.o.map(statLines).join(' '):'');
+const nodeText=n=>(n.nm||'')+' '+nodeLines(n).join(' ')+' '+(n.t==='k'?n.dn.join(' '):'');
 function treeTotals(){const t={},g={};treeStats(t);for(const k in t){if(!TS[k]||!t[k])continue;const v=+t[k].toFixed(1);(g[TS[k][2]]=g[TS[k][2]]||[]).push(TS[k][1](v))}return g}
-const treeAvail=()=>{const f=treeFree();let n=0;for(const x of TN)if(!isOn(x.id)&&x.c<=f&&reachable(x))n++;return n};
+const treeAvail=()=>{const f=treeFree();let n=0;for(const x of TN)if(!isOn(x.id)&&x.c<=f&&reachable(x))n++;return n+(heartOn()&&f>=hCost(heartL())?1:0)};
 
 // ---- art ----
 const gearP=(cx,cy,r1,r2,n)=>{let d='';for(let i=0;i<n*2;i++){const a=i*Math.PI/n,b=(i+1)*Math.PI/n,r=i%2?r2:r1;d+=`${i?'L':'M'}${(cx+r*Math.cos(a+.08)).toFixed(1)} ${(cy+r*Math.sin(a+.08)).toFixed(1)}L${(cx+r*Math.cos(b-.08)).toFixed(1)} ${(cy+r*Math.sin(b-.08)).toFixed(1)}`}return d+'Z'};
@@ -3519,7 +3470,7 @@ const TGL={
   scroll:`<path d="M-8.5-9.5H6.5Q9.5-9.5 9.5-6.5V7Q9.5 10 6.5 10H-6.5Q-9.5 10-9.5 7V-6.5Q-9.5-9.5-8.5-9.5Z"/><path d="M-5.6-4H5.6M-5.6 0H5.6M-5.6 4H2" ${GS} stroke-width="1.6"/>`,
   tag:`<path d="M-10.5-2L-2-10.5H9.5V1L1 9.5Z"/><circle cx="5" cy="-6" r="2.1" ${GD}/>`,
   crate:`<rect x="-9.5" y="-8.5" width="19" height="17" rx="1"/><path d="M-9.5-3H9.5M-9.5 3H9.5M-6.4-8.5L6.4 8.5" ${GS} stroke-width="1.6"/>`,
-  coins:`<ellipse cy="6" rx="8.6" ry="3.4"/><ellipse cy=".6" rx="8.6" ry="3.4" ${GS} stroke-width="1" fill="currentColor"/><ellipse cy="-4.8" rx="8.6" ry="3.4" ${GS} stroke-width="1" fill="currentColor"/>`,
+  coins:`<ellipse cy="6" rx="8.6" ry="3.4"/><ellipse cy=".6" rx="8.6" ry="3.4" stroke="#000" stroke-opacity=".45" stroke-width="1"/><ellipse cy="-4.8" rx="8.6" ry="3.4" stroke="#000" stroke-opacity=".45" stroke-width="1"/>`,
   bell:`<path d="M0-10.5Q7.4-10.5 7.4-2V4L10.5 7.4H-10.5L-7.4 4V-2Q-7.4-10.5 0-10.5Z"/><circle cy="9.4" r="2.4"/>`,
   gift:`<rect x="-9" y="-3" width="18" height="12.5" rx="1"/><rect x="-10.5" y="-7.4" width="21" height="5" rx="1"/><path d="M-1.4-7.4H1.4V9.5H-1.4Z" ${GD}/><path d="M0-7.4Q-7.4-13.4-6.4-8.6Q-5.4-6.4 0-7.4Q5.4-6.4 6.4-8.6Q7.4-13.4 0-7.4" fill="none" stroke="currentColor" stroke-width="1.6"/>`,
   star:`<path d="${starP(0,.6,11,4.6,5)}"/>`,
@@ -3547,152 +3498,163 @@ Object.assign(TGL,{
   paw:`<ellipse cx="0" cy="4.6" rx="6.4" ry="5.6"/><ellipse cx="-8.2" cy="-1.4" rx="2.6" ry="3.6" transform="rotate(-24 -8.2 -1.4)"/><ellipse cx="8.2" cy="-1.4" rx="2.6" ry="3.6" transform="rotate(24 8.2 -1.4)"/><ellipse cx="-3.2" cy="-6.8" rx="2.7" ry="3.8"/><ellipse cx="3.2" cy="-6.8" rx="2.7" ry="3.8"/>`,
   skull:`<path d="M0-11Q10-11 10-1.6Q10 3.4 6 5V9.6H-6V5Q-10 3.4-10-1.6Q-10-11 0-11Z"/><circle cx="-4" cy="-1.4" r="2.7" ${GD}/><circle cx="4" cy="-1.4" r="2.7" ${GD}/><path d="M-1.4 4.4L0 2L1.4 4.4Z" ${GD}/><path d="M-2.4 6.4V9.6M2.4 6.4V9.6" ${GS} stroke-width="1.3"/>`});
 const TGLK=Object.keys(TGL);
-const FATEQ=`<text y="7" text-anchor="middle" font-family="Pirata One,serif" font-size="22" fill="#ffe7b8">?</text>`;
-// one node as svg
-function nodeSVG(n,i){
-  const R=TREG[n.ri],rc=R?R.c:'#ff7a1a',tr=`transform="translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})"`,g=n.ri>=0?n.ri:8;
-  if(n.t==='h')return `<g class="tn h on" ${tr} data-i="${i}"><circle r="104" fill="url(#tHeart)"/><g class="hring"><circle r="86" fill="none" stroke="#c9a35a" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 9"/><path d="${starP(0,0,74,64,16)}" fill="none" stroke="#c9a35a" stroke-opacity=".5" stroke-width="1.5"/></g><circle r="58" fill="url(#tBg)" stroke="url(#tAu)" stroke-width="5"/><circle r="50" fill="none" stroke="#5a3a1c" stroke-width="2"/><circle r="44" fill="url(#tHeartIn)"/><svg x="-36" y="-30" width="72" height="72" viewBox="0 0 48 48">${TX.anvil}</svg><svg x="-17" y="-48" width="34" height="34" viewBox="0 0 48 48" class="hfl">${TX.ember}</svg></g>`;
-  const hl=`<circle class="hl" r="${n.R+12}" fill="url(#tG${g})"/>`;
-  if(n.t==='s'){const k=Object.keys(n.s)[0];return `<g class="tn s" ${tr} data-i="${i}">${hl}<circle class="fr" r="15"/><use class="ic" href="#tg-${TS[k][0]}" x="-9" y="-9" width="18" height="18"/></g>`}
-  if(n.t==='p')return `<g class="tn p" ${tr} data-i="${i}">${hl}<circle class="fo" r="22"/><circle class="fr" r="18"/><svg x="-13" y="-13" width="26" height="26" viewBox="0 0 48 48">${ticon(n.ic)}</svg><circle class="dim" r="18"/></g>`;
-  if(n.t==='nt')return `<g class="tn nt" ${tr} data-i="${i}">${hl}<circle class="fo" r="28"/><circle class="fx" r="28" stroke-dasharray="2.4 5.4"/><circle class="fr" r="22"/><svg x="-16" y="-16" width="32" height="32" viewBox="0 0 48 48">${ticon(n.ic)}</svg><circle class="dim" r="22"/></g>`;
-  if(n.t==='k')return `<g class="tn k" ${tr} data-i="${i}">${hl}<path class="ks" d="${starP(0,0,50,38,12)}"/><path class="ks2" d="${starP(0,0,44,34,12,-75)}"/><circle class="fo" r="36"/><circle class="fr" r="31"/><svg x="-24" y="-24" width="48" height="48" viewBox="0 0 48 48">${ticon(n.ic)}</svg><circle class="dim" r="31"/></g>`;
-  if(n.t==='m'){const k=Object.keys(n.o[0])[0];return `<g class="tn m" ${tr} data-i="${i}">${hl}<path class="fr" d="${hexP(24)}"/><path class="fx2" d="${hexP(17)}"/><use class="ic" href="#tg-${TS[k][0]}" x="-10" y="-10" width="20" height="20"/></g>`}
-  if(n.t==='f'){const f=S.tree&&S.tree.f[n.id];return `<g class="tn f${f?' r'+f.r:''}" ${tr} data-i="${i}" style="--fc:${f?RAR[f.r][1]:'#ffe7b8'}">${hl}<path class="fs" d="${starP(0,0,32,9,4)}"/><path class="fs2" d="${starP(0,0,22,7,4,-45)}"/><circle class="fr" r="15"/>${f?`<use class="ic" href="#tg-${TS[f.k][0]}" x="-9" y="-9" width="18" height="18"/>`:FATEQ}</g>`}
-  return '';
-}
-const hexP=r=>Array.from({length:6},(_,i)=>{const a=(i*60-90)*Math.PI/180;return `${i?'L':'M'}${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`}).join('')+'Z';
-const edgeD=e=>{const a=TM[e.a],b=TM[e.b];if(!e.arc)return `M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
-  const c=e.arc,cr=(a.x-c.cx)*(b.y-c.cy)-(a.y-c.cy)*(b.x-c.cx);return `M${a.x.toFixed(1)} ${a.y.toFixed(1)}A${c.r} ${c.r} 0 0 ${cr>0?1:0} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`};
-const TW=1320;
-function treeSVG(){
-  let seed=7;const rr=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  const stars=Array.from({length:150},()=>{const a=rr()*6.283,r=200+rr()*1150;return `<circle cx="${(r*Math.cos(a)).toFixed(0)}" cy="${(r*Math.sin(a)).toFixed(0)}" r="${(.8+rr()*2.2).toFixed(1)}" opacity="${(.08+rr()*.3).toFixed(2)}"/>`}).join('');
-  const N=TREG.length,D=Math.PI/180;
-  const sect=TREG.map((R,i)=>{const a0=(-90+360/N*(i-.5))*D,a1=(-90+360/N*(i+.5))*D,r0=140,r1=1235;return `<path d="M${r0*Math.cos(a0)} ${r0*Math.sin(a0)}L${r1*Math.cos(a0)} ${r1*Math.sin(a0)}A${r1} ${r1} 0 0 1 ${r1*Math.cos(a1)} ${r1*Math.sin(a1)}L${r0*Math.cos(a1)} ${r0*Math.sin(a1)}A${r0} ${r0} 0 0 0 ${r0*Math.cos(a0)} ${r0*Math.sin(a0)}Z" fill="url(#tS${i})"/>`}).join('');
-  const divs=TREG.map((R,i)=>{const a=(-90+360/N*(i+.5))*D;return `<path d="M${(260*Math.cos(a)).toFixed(0)} ${(260*Math.sin(a)).toFixed(0)}L${(1210*Math.cos(a)).toFixed(0)} ${(1210*Math.sin(a)).toFixed(0)}" stroke="#c9a35a" stroke-opacity=".07" stroke-width="2" stroke-dasharray="3 14"/>`}).join('');
-  const grp=TN.filter(n=>n.t==='m').map(n=>{const ro=n.id.endsWith('m1')?82:72,c=TREG[n.ri].c;return `<g transform="translate(${n.x.toFixed(0)} ${n.y.toFixed(0)})" stroke="${c}"><circle r="${ro+30}" fill="url(#tGrp)" stroke-opacity=".22" stroke-width="2"/><circle r="${ro+22}" fill="none" stroke-opacity=".12" stroke-width="1.5" stroke-dasharray="2 8"/><circle r="${ro-30}" fill="none" stroke-opacity=".16" stroke-width="1.5"/></g>`}).join('')
-    +TN.filter(n=>n.t==='nt'&&/[ab]n$/.test(n.id)).map(n=>{const w=TN.find(x=>x.id===n.id.replace(/n$/,'w0')),cx=(n.x+w.x)/2,cy=(n.y+w.y)/2,c=TREG[n.ri].c;return `<g transform="translate(${cx.toFixed(0)} ${cy.toFixed(0)})" stroke="${c}"><circle r="96" fill="url(#tGrp)" stroke-opacity=".2" stroke-width="2"/><circle r="38" fill="none" stroke-opacity=".14" stroke-width="1.5"/></g>`}).join('');
-  const arcP=(r,a0,a1,rev)=>{const p=a=>`${(r*Math.cos(a*D)).toFixed(1)} ${(r*Math.sin(a*D)).toFixed(1)}`;return rev?`M${p(a1)}A${r} ${r} 0 0 0 ${p(a0)}`:`M${p(a0)}A${r} ${r} 0 0 1 ${p(a1)}`};
-  const labels=TREG.map((R,i)=>{const a=-90+360/N*i,rev=Math.sin(a*D)>.3;return `<path id="tL${i}" d="${arcP(rev?1222:1196,a-24,a+24,rev)}" fill="none"/><path id="tM${i}" d="${arcP(rev?1252:1156,a-24,a+24,rev)}" fill="none"/>
-    <text class="tlab" fill="${R.c}" text-anchor="middle"><textPath href="#tL${i}" startOffset="50%">${R.n}</textPath></text><text class="tlab2" text-anchor="middle"><textPath href="#tM${i}" startOffset="50%">${R.d}</textPath></text>`}).join('');
-  const ring=`<circle r="1270" fill="none" stroke="#c9a35a" stroke-opacity=".3" stroke-width="3"/><circle r="1255" fill="none" stroke="#c9a35a" stroke-opacity=".14" stroke-width="1.5"/><circle r="1262" fill="none" stroke="#c9a35a" stroke-opacity=".3" stroke-width="7" stroke-dasharray="2 41.6"/>`;
-  const gr=TREG.map((R,i)=>`<radialGradient id="tG${i}"><stop offset=".35" stop-color="${R.c}" stop-opacity=".95"/><stop offset="1" stop-color="${R.c}" stop-opacity="0"/></radialGradient><radialGradient id="tS${i}" cx="0" cy="0" r="1235" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="${R.c}" stop-opacity="0"/><stop offset=".7" stop-color="${R.c}" stop-opacity=".07"/><stop offset="1" stop-color="${R.c}" stop-opacity=".13"/></radialGradient>`).join('')+`<radialGradient id="tG8"><stop offset=".35" stop-color="#ff8a2a" stop-opacity=".95"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>`;
-  return `<svg viewBox="${-TW} ${-TW} ${TW*2} ${TW*2}" aria-hidden="true"><defs>${gr}
-    <radialGradient id="tBg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#3a2a1e"/><stop offset="1" stop-color="#0c0806"/></radialGradient>
-    <linearGradient id="tAu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".45" stop-color="#f2c230"/><stop offset="1" stop-color="#a87412"/></linearGradient>
-    <linearGradient id="tBr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a7652"/><stop offset=".5" stop-color="#5e4530"/><stop offset="1" stop-color="#2e2218"/></linearGradient>
-    <radialGradient id="tHeart"><stop offset=".3" stop-color="#ff8a2a" stop-opacity=".5"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
-    <radialGradient id="tHeartIn" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#ff9a3a" stop-opacity=".6"/><stop offset="1" stop-color="#2a1208" stop-opacity="0"/></radialGradient>
-    <radialGradient id="tGrp"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
-    <radialGradient id="tSky" cx="0" cy="0" r="1300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2a1a10"/><stop offset=".45" stop-color="#120c0a"/><stop offset="1" stop-color="#07050a"/></radialGradient>
-    </defs>
-    <circle r="${TW}" fill="url(#tSky)"/><g fill="#ffe7c8">${stars}</g>${sect}${divs}${ring}${labels}${grp}
-    <path id="tGlow" class="tglow" d=""/><g id="tEdges">${TE.map((e,i)=>`<path class="te" data-e="${i}" d="${edgeD(e)}"/>`).join('')}</g><path id="tPlan" class="tplan" d=""/>
-    <g id="tNodes">${TN.map(nodeSVG).join('')}</g><g id="tSelR" class="tselr" opacity="0"><circle r="30" fill="none" stroke="#fff1c8" stroke-width="2.4" stroke-dasharray="7 6"/></g></svg>`;
-}
 // the little signs are used all over the game, so they sit in one hidden picture
 function glyphInit(){const d=document.createElement('div');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';d.setAttribute('aria-hidden','true');d.innerHTML=`<svg width="0" height="0">${TGLK.map(k=>`<symbol id="tg-${k}" viewBox="-12 -12 24 24" overflow="visible"><g fill="currentColor">${TGL[k]}</g></symbol>`).join('')}</svg>`;document.body.prepend(d)}
 // the small picture of your tree in the upgrades tab
 function treeMini(){
-  const on=TE.filter(e=>isOn(e.a)&&isOn(e.b)).map(edgeD).join(''),f=treeFree();
-  return `<svg viewBox="-1300 -1300 2600 2600" aria-hidden="true"><circle r="1290" fill="url(#tMini)"/><path d="${TE.map(edgeD).join('')}" fill="none" stroke="#4a3829" stroke-width="12"/><path d="${on}" fill="none" stroke="#ffb054" stroke-width="18"/>
-    ${TN.map(n=>{const o=isOn(n.id),a=!o&&n.c<=f&&reachable(n),r=n.t==='h'?70:n.t==='k'?46:n.t==='nt'?32:n.t==='s'?20:28;return `<circle cx="${n.x.toFixed(0)}" cy="${n.y.toFixed(0)}" r="${r}" fill="${o?'#ffd27a':a?TREG[n.ri].c:'#5a4636'}"${a?' opacity=".85"':''}/>`}).join('')}</svg>`;
+  const f=treeFree(),ln=(on)=>TE.filter(([a,b])=>(isOn(a)&&isOn(b))===on).map(([a,b])=>`M${TM[a].x|0} ${TM[a].y|0}L${TM[b].x|0} ${TM[b].y|0}`).join('');
+  return `<svg viewBox="-3350 -3350 6700 6700" aria-hidden="true"><circle r="3340" fill="url(#tMini)"/>${TREG.map((R,i)=>`<path d="${tPetal(i)}" fill="${R.c}" fill-opacity=".13" stroke="${R.c}" stroke-opacity=".6" stroke-width="26"/>`).join('')}<path d="${ln(false)}" stroke="#6a5444" stroke-width="22"/><path d="${ln(true)}" stroke="#ffd27a" stroke-width="60"/>
+    ${TN.map(n=>{const o=isOn(n.id),a=!o&&n.c<=f&&reachable(n);return `<circle cx="${n.x|0}" cy="${n.y|0}" r="${n.t==='h'?230:n.t==='k'?150:n.t==='nt'?90:o||a?80:44}" fill="${o?'#ffd27a':a?TREG[n.ri].c:'#6a5444'}"/>`}).join('')}</svg>`;
+}
+const tHalf=u=>Math.min(410,.414*u-34);
+function tPetal(i){ // the outline of a branch
+  const u1=tU(TROWS-1)+150,p=[[150,-tHalf(150)]];for(let u=400;u<=u1-190;u+=200)p.push([u,-tHalf(u)]);
+  const l=[...p,[u1-90,-385],[u1,-250],[u1+34,0],[u1,250],[u1-90,385],...p.map(([u,v])=>[u,-v]).reverse()];
+  return l.map(([u,v],j)=>{const[x,y]=tXY(i,u,v);return`${j?'L':'M'}${x.toFixed(0)} ${y.toFixed(0)}`}).join('')+'Z';
 }
 
-// ---- the tree screen ----
-let tBuilt=false,tSel=null,tEls=[],eEls=[],tQ='';
-const TVW={x:0,y:0,s:.6,init:0};
-function openTree(sel){
-  const v=$('tree');
-  if(!tBuilt){$('tCan').innerHTML=treeSVG();tEls=[...$('tCan').querySelectorAll('.tn')];eEls=[...$('tCan').querySelectorAll('.te')];tBuilt=true;tGest()}
-  v.hidden=false;document.body.classList.add('treeopen');
-  if(sel&&TM[sel])tSel=sel;
-  requestAnimationFrame(()=>{if(!TVW.init){TVW.init=1;tHome(0)}else tApply();if(tSel)tShow(tSel)});
-  treeUI();sfx.whoosh();
+// ================= the tree screen =================
+// Only what is on the screen is drawn, onto one canvas of the size of the screen. So nothing has to load and nothing can be missing.
+let tBuilt=false,tSel=null,tQ='',tPlan=[],tCv=null,tCx=null,tHits=null,tPt=[],tRaf=0,tGlowT=0,tGlowI=[];
+const TVW={x:0,y:0,s:.6,init:0},tDpr=()=>Math.min(2.6,devicePixelRatio||1);
+// pictures: every icon is turned into a small bitmap once
+const SPR=new Map();
+function spr(key,vb,body,px){
+  const h=SPR.get(key);if(h!==undefined)return h;SPR.set(key,null);
+  const ids=new Set(),need=t=>{for(const m of t.matchAll(/url\(#([\w-]+)\)|href="#([\w-]+)"/g)){const id=m[1]||m[2];if(ids.has(id))continue;const e=document.getElementById(id);if(e){ids.add(id);need(e.outerHTML)}}};need(body);
+  const defs=[...ids].map(id=>document.getElementById(id).outerHTML).join(''),im=new Image();
+  im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=px;c.getContext('2d').drawImage(im,0,0,px,px);SPR.set(key,c);tDraw()};im.onerror=()=>SPR.set(key,undefined);
+  im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${px}" height="${px}" viewBox="${vb}"><defs>${defs}</defs>${body}</svg>`);return null;
 }
-function closeTree(){$('tree').hidden=true;document.body.classList.remove('treeopen');tPlanFor(null);mark('ups','upsF');flush()}
-function tFx(ids){if(RM)return;for(const id of ids){const e=tEls[TN.indexOf(TM[id])];if(e&&e.animate)e.animate([{opacity:.3},{opacity:1}],{duration:500,easing:'ease-out'})}}
-let tPlan=[];
-function tPlanFor(id,pl){tPlan=id?pl||treePath(id):[];const s=new Set(tPlan);$('tPlan')&&$('tPlan').setAttribute('d',TE.filter(e=>(s.has(e.a)||isOn(e.a))&&(s.has(e.b)||isOn(e.b))&&(s.has(e.a)||s.has(e.b))).map(edgeD).join(''))}
+const gSpr=k=>spr('g'+k,'-12 -12 24 24',`<g fill="#fff4de" color="#fff4de">${TGL[k]}</g>`,96),iSpr=k=>spr('i'+k,'0 0 48 48',k==='heart'?TX.anvil:ticon(k),160);
+function tWarm(){let i=0;const f=()=>{for(let q=0;q<4&&i<TN.length;q++,i++){const n=TN[i];n.ic?iSpr(n.ic):n.s?gSpr(TS[Object.keys(n.s)[0]][0]):0}if(i<TN.length)setTimeout(f,30)};iSpr('heart');TREG.forEach(R=>gSpr(R.g));gSpr('spark');f()} // done in small bites soon after the start
+const tMix=(a,b,t)=>{const p=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=p(a),B=p(b);return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join()})`};
+const shortV=(k,v)=>k==='sgold'?fmt(v)+' gold':TINT.has(k)?'+'+v:`+${v}%`;
+
+function openTree(sel){
+  const v=$('tree');v.hidden=false;document.body.classList.add('treeopen');
+  if(!tBuilt){tBuilt=true;tCv=$('tCan');tCx=tCv.getContext('2d');tPt=TREG.map((_,i)=>new Path2D(tPetal(i)));tGest()}
+  if(sel&&TM[sel])tSel=sel;
+  tSize();treeUI();if(!TVW.init){TVW.init=1;tHome(0)}if(tSel)tShow(tSel);tDraw();sfx.whoosh();
+  if(treeNew){toast('The Ember Tree is new. All your points are back!',FLAME,'gold',1);treeNew=0}
+}
+function closeTree(){$('tree').hidden=true;document.body.classList.remove('treeopen');tPlan=[];mark('ups','upsF');flush()}
+function tSize(){const b=tBox(),d=tDpr(),w=Math.round(b.width*d),h=Math.round(b.height*d);if(tCv.width!==w||tCv.height!==h){tCv.width=w;tCv.height=h}}
+function tFx(ids){if(RM)return;tGlowI=ids;tGlowT=performance.now();tDraw()}
+function tDraw(){if(!tRaf&&tBuilt&&!$('tree').hidden)tRaf=requestAnimationFrame(()=>{tRaf=0;tPaint()})}
+function tPaint(){
+  const c=tCx,d=tDpr(),b={w:tCv.width/d,h:tCv.height/d},s=TVW.s,X=x=>x*s+TVW.x,Y=y=>y*s+TVW.y,f=treeFree(),plan=new Set(tPlan),TT=2*Math.PI;
+  c.setTransform(d,0,0,d,0,0);c.fillStyle='#0a070c';c.fillRect(0,0,b.w,b.h);
+  c.save();c.translate(TVW.x,TVW.y);c.scale(s,s);
+  {const g=c.createRadialGradient(0,0,60,0,0,620);g.addColorStop(0,'#ff8a2a66');g.addColorStop(1,'#ff8a2a00');c.fillStyle=g;c.fillRect(-620,-620,1240,1240)}
+  TREG.forEach((R,i)=>{c.fillStyle=tMix('#0e0a0e',R.c,.13);c.fill(tPt[i]);c.lineWidth=Math.max(5,1.4/s);c.strokeStyle=tMix('#0e0a0e',R.c,.6);c.stroke(tPt[i])});
+  c.lineCap='round';
+  const inV=(n,m)=>{const x=X(n.x),y=Y(n.y);return x>-m&&y>-m&&x<b.w+m&&y<b.h+m},line=(st,w,t,dash)=>{c.strokeStyle=st;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();for(const[p,q]of TE)if(t(p,q)){const A=TM[p],B=TM[q];c.moveTo(A.x,A.y);c.lineTo(B.x,B.y)}c.stroke();c.setLineDash([])};
+  const both=(p,q)=>isOn(p)&&isOn(q);
+  line('#4c3f3a',Math.max(9,1.2/s),(p,q)=>!both(p,q));line('#ff8a2a55',34,both);line('#ffd27a',Math.max(13,2.4/s),both);
+  if(tPlan.length)line('#fff6dc',Math.max(13,2.2/s),(p,q)=>(plan.has(p)||isOn(p))&&(plan.has(q)||isOn(q))&&(plan.has(p)||plan.has(q)),[26,24]);
+  c.restore();
+  const far=s<.17,names=s>=.4;
+  for(const n of TN){
+    if(!inV(n,160*s+30))continue;
+    const x=X(n.x),y=Y(n.y),o=isOn(n.id),av=!o&&reachable(n),can=av&&n.c<=f,R=TREG[n.ri],rc=R?R.c:'#ff8a2a',hit=tHits&&tHits.has(n.id),r=Math.max(n.R*s,n.t==='h'?13:n.t==='k'?7:n.t==='nt'?4.4:2.6);
+    if(far&&n.t!=='h'){c.fillStyle=o?'#ffd98a':can?'#fff':tMix('#241c1e',rc,n.t==='s'?.35:.65);c.beginPath();c.arc(x,y,o||can?r*1.35:r,0,TT);c.fill();if(hit){c.strokeStyle='#5fe0d8';c.lineWidth=2;c.stroke()}continue}
+    if(can||hit||tSel===n.id){const g=c.createRadialGradient(x,y,r*.7,x,y,r*1.75);const q=hit?'#5fe0d8':tSel===n.id?'#ffffff':rc;g.addColorStop(0,q+'b0');g.addColorStop(1,q+'00');c.fillStyle=g;c.beginPath();c.arc(x,y,r*1.75,0,TT);c.fill()}
+    c.beginPath();
+    if(n.t==='k'){for(let i=0;i<16;i++){const a=i*Math.PI/8,q=i%2?r:r*1.24;c.lineTo(x+q*Math.cos(a),y+q*Math.sin(a))}c.closePath()}
+    else if(n.t==='f'){for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i%2?r*.74:r*1.24;c.lineTo(x+q*Math.cos(a),y+q*Math.sin(a))}c.closePath()}
+    else c.arc(x,y,r,0,TT);
+    const fr=n.t==='f'&&S.tree.f[n.id],col=fr?RAR[fr.r][1]:rc;
+    c.fillStyle=o||n.t==='h'?tMix('#2a1a10',col,.5):can?tMix('#17100f',col,.34):'#1b1517';c.fill();
+    c.lineWidth=Math.max(1.4,(n.t==='s'?6:8)*s);c.strokeStyle=o||n.t==='h'?'#ffd98a':can?col:av?tMix('#2a2020',col,.55):'#4a3d3c';c.stroke();
+    const im=n.t==='h'?iSpr('heart'):n.ic?iSpr(n.ic):n.t==='f'?gSpr(fr?TS[fr.k][0]:'spark'):gSpr(TS[Object.keys(n.s)[0]][0]),z=r*(n.ic||n.t==='h'?1.36:1.16);
+    if(im){c.globalAlpha=o||can||n.t==='h'?1:av?.72:.42;c.drawImage(im,x-z/2,y-z/2,z,z);c.globalAlpha=1}
+    if(names&&n.t!=='h'){
+      const big=n.t!=='s',fs=Math.min(19,(big?26:23)*s),lab=big?fr?RAR[fr.r][0]+' star':n.nm:shortV(...Object.entries(n.s)[0]);
+      c.font=big?`400 ${fs*1.12}px "Pirata One",serif`:`800 ${fs}px "Alegreya Sans",sans-serif`;c.textAlign='center';c.textBaseline='top';c.lineJoin='round';
+      const ls=big&&lab.length>13&&lab.includes(' ')?(()=>{const w=lab.split(' ');let k=1,bd=1e9;for(let i=1;i<w.length;i++){const q=Math.abs(w.slice(0,i).join(' ').length-w.slice(i).join(' ').length);if(q<bd){bd=q;k=i}}return[w.slice(0,k).join(' '),w.slice(k).join(' ')]})():[lab];
+      ls.forEach((t,i)=>{const ty=y+r*(n.t==='k'||n.t==='f'?1.26:1)+(tSel===n.id?r*.16+3:0)+5*s+i*fs*1.12;c.strokeStyle='#0a070c';c.lineWidth=Math.max(3,5*s);c.strokeText(t,x,ty);c.fillStyle=o?'#ffe2a8':can?'#fff4de':av?'#cdbba6':'#8d7f76';c.fillText(t,x,ty)});
+      if(!big&&s>=.5){const ty=y+r+(tSel===n.id?r*.16+3:0)+5*s+fs*1.02,nm=TSN[Object.keys(n.s)[0]];c.font=`700 ${fs*.84}px "Alegreya Sans",sans-serif`;c.lineWidth=Math.max(3,4*s);c.strokeText(nm,x,ty,152*s);c.fillText(nm,x,ty,152*s)}
+    }
+  }
+  if(tSel&&!far){const n=TM[tSel],x=X(n.x),y=Y(n.y);c.strokeStyle='#fff';c.lineWidth=2.4;c.setLineDash([8,6]);c.beginPath();c.arc(x,y,n.R*s*(n.t==='s'||n.t==='nt'?1.16:1.32),0,TT);c.stroke();c.setLineDash([])}
+  if(s<.36){ // seen from far away, every branch wears its name
+    TREG.forEach((R,i)=>{const[wx,wy]=tXY(i,far?2350:1500,0);let x=X(wx),y=Y(wy);const t=`${[...TA].filter(id=>TM[id].ri===i).length} / 48`;c.font='400 19px "Pirata One",serif';const w=c.measureText(R.n).width+22;
+      if(far)x=Math.max(w/2+5,Math.min(b.w-w/2-5,x));c.fillStyle='#120c10ee';c.strokeStyle=R.c;c.lineWidth=1.6;c.beginPath();c.roundRect?c.roundRect(x-w/2,y-21,w,42,12):c.rect(x-w/2,y-21,w,42);c.fill();c.stroke();
+      c.textAlign='center';c.textBaseline='middle';c.fillStyle=R.c;c.fillText(R.n,x,y-7);c.font='700 13px "Alegreya Sans",sans-serif';c.fillStyle='#e6d4bc';c.fillText(t,x,y+11)});
+  }
+  const k=(performance.now()-tGlowT)/650;if(k<1&&tGlowI.length){for(const id of tGlowI){const n=TM[id];c.strokeStyle=`rgba(255,226,160,${1-k})`;c.lineWidth=4*(1-k)+1;c.beginPath();c.arc(X(n.x),Y(n.y),n.R*s*(1+k*1.3),0,TT);c.stroke()}tDraw()}
+}
+let rgSig='';
 function treeUI(){
   if(!tBuilt||$('tree').hidden)return;
   if(tSel&&!TM[tSel])tSel=null;
-  const f=treeFree(),pl=tSel&&!isOn(tSel)?treePath(tSel):[],plan=new Set(pl),q=tQ.trim().toLowerCase();
-  TN.forEach((n,i)=>{const e=tEls[i],o=isOn(n.id),av=!o&&reachable(n);
-    let c='tn '+n.t+(n.t==='f'&&S.tree.f[n.id]?' r'+S.tree.f[n.id].r:'')+(o?' on':av?(n.c<=f?' av':' adj'):'')+(plan.has(n.id)?' pl':'')+(q&&nodeText(n).toLowerCase().includes(q)?' hit':'');
-    if(e._c!==c){e.setAttribute('class',c);e._c=c;if(n.t==='f'){const fr=S.tree.f[n.id];e.style.setProperty('--fc',fr?RAR[fr.r][1]:'#ffe7b8');const old=e.querySelector('.ic,text');const want=fr?`<use class="ic" href="#tg-${TS[fr.k][0]}" x="-9" y="-9" width="18" height="18"/>`:FATEQ;if(old)old.outerHTML=want}}});
-  TE.forEach((ed,i)=>{const a=isOn(ed.a),b=isOn(ed.b),c='te'+(a&&b?' on':a&&!(TM[ed.b].t==='m')||b&&!(TM[ed.a].t==='m')?' av':'');if(eEls[i]._c!==c){eEls[i].setAttribute('class',c);eEls[i]._c=c}});
-  $('tGlow').setAttribute('d',TE.filter(e=>isOn(e.a)&&isOn(e.b)).map(edgeD).join(''));
-  tPlanFor(tSel&&!isOn(tSel)?tSel:null,pl);
-  const sr=$('tSelR');if(tSel){const n=TM[tSel];sr.setAttribute('transform',`translate(${n.x} ${n.y}) scale(${(n.R+10)/30})`);sr.setAttribute('opacity',1)}else sr.setAttribute('opacity',0);
+  const f=treeFree(),q=tQ.trim().toLowerCase();tPlan=tSel?treePath(tSel):[];
+  tHits=q?new Set(TN.filter(n=>nodeText(n).toLowerCase().includes(q)).map(n=>n.id)):null;$('tQn').textContent=q?`${tHits.size} found`:'';
   $('tPts').innerHTML=`${FLAME}<b>${fmt(f)}</b> point${f===1?'':'s'} left`;
-  const hits=q?TN.filter(n=>nodeText(n).toLowerCase().includes(q)).length:0;$('tQn').textContent=q?`${hits} found`:'';
-  tInfo(pl);
+  const cnt=TREG.map((_,i)=>[...TA].filter(id=>TM[id].ri===i).length),sg=cnt.join();
+  if(rgSig!==sg||!$('tReg').firstChild){rgSig=sg;$('tReg').innerHTML=TREG.map((R,i)=>`<button data-act="tReg" data-id="${i}" style="--c:${R.c}"><svg viewBox="-12 -12 24 24"><use x="-12" y="-12" width="24" height="24" href="#tg-${R.g}"/></svg><span><b>${R.n.replace('The ','')}</b><small>${cnt[i]} / 48</small></span></button>`).join('')}
+  tInfo();tDraw();
 }
-function tInfo(pl){
+function tInfo(){
   const el=$('tInfo'),f=treeFree();
-  if(!tSel){const all=TN.length-1,mine=TA.size;
-    el.innerHTML=`<div class="tih"><span class="tib">${FLAME}</span><div><b>${mine?`${mine} of ${all} nodes`:'Your Ember Tree'}</b><small>${fmt(S.embers)} embers give you ${fmt(S.embers)} points · ${fmt(treeSpent())} spent</small></div></div>
-      <p class="tihint">${mine?'Tap any node. Tap one further away to take the whole path to it.':'Tap a glowing node next to the heart to take it. Every ember is one point, and you keep your points forever. You can refund nodes any time for free.'}</p>
-      <div class="tia"><button class="btn alt" data-act="tSum">Your bonuses</button></div>`;
-    tZoomPos();return}
-  const n=TM[tSel],R=TREG[n.ri],o=isOn(n.id),p=o?[]:pl||treePath(n.id),c=pathCost(p),lines=nodeLines(n);
+  if(!tSel){el.innerHTML=`<p class="tihint">${TA.size?'Tap a skill to see it. Tap one further out to take the whole way at once.':'Start in the middle: tap a glowing skill next to the heart. You can take everything back for free.'}</p><div class="tia">${treeAvail()?'<button class="btn" data-act="tNext">What can I take?</button>':''}<button class="btn alt" data-act="tSum">Your bonuses</button></div>`;tZoomPos();return}
+  const n=TM[tSel],R=TREG[n.ri],o=isOn(n.id),p=o?[]:tPlan,c=pathCost(p),lines=nodeLines(n),fr=n.t==='f'&&S.tree.f[n.id],E=n.ln&&TM[n.ln.end];
   let act='';
-  if(n.t==='h')act='';
-  else if(n.t==='m'){act=`<div class="tmo">${n.o.map((x,j)=>{const on=o&&(S.tree.m[n.id]||0)===j;return `<button class="opt${on?' on':''}" data-act="tMast" data-id="${n.id}" data-n="${j}" aria-pressed="${on}" ${!o&&(!p.length||c>f)?'disabled':''}>${statLines(x).join(', ')}</button>`}).join('')}</div>`
-    +(o?`<div class="tia"><button class="btn alt" data-act="tRefund" data-id="${n.id}">Refund · +${n.c} points</button></div>`:`<p class="tcost">${p.length?c>f?`Needs ${c} points, you have ${f}.`:`Tap a bonus to take it${p.length>1?` with the path, ${p.length} nodes`:''} · ${c} point${c===1?'':'s'}`:'Take a node in this wheel first.'}</p>`)}
-  else if(o){const d=treeDeps(n.id),back=pathCost(d);
-    act=`<div class="tia">${n.t==='f'?`<button class="btn" data-act="tFate" data-id="${n.id}" ${S.ess>=fateRC(n.id)?'':'disabled'}>Roll again · ${ESS('ei')} ${fateRC(n.id)}</button>`:''}<button class="btn alt" data-act="tRefund" data-id="${n.id}">${d.length>1?`Refund with ${d.length-1} beyond · +${back}`:`Refund · +${back} point${back===1?'':'s'}`}</button></div>`}
-  else act=`<div class="tia"><button class="btn" data-act="tTake" data-id="${n.id}" ${p.length&&c<=f?'':'disabled'}>${!p.length?'Out of reach':c>f?`Needs ${c} points · you have ${f}`:p.length>1?`Take the path · ${p.length} nodes · ${c} points`:`Take it · ${c} point${c===1?'':'s'}`}</button></div>`;
-  const fr=n.t==='f'&&S.tree.f[n.id];
-  el.innerHTML=`<div class="tih"><span class="tib ${n.t}" style="--c:${R?R.c:'#ff8a2a'}">${n.t==='s'||n.t==='m'||n.t==='f'?`<svg viewBox="-12 -12 24 24"><use x="-12" y="-12" width="24" height="24" href="#tg-${n.t==='f'?fr?TS[fr.k][0]:'spark':TS[Object.keys(n.t==='m'?n.o[0]:n.s)[0]][0]}" style="color:${fr?RAR[fr.r][1]:'#ffe7b8'}"/></svg>`:n.t==='h'?FLAME:`<svg viewBox="0 0 48 48">${ticon(n.ic)}</svg>`}</span>
-    <div><b>${n.t==='s'?n.br?'Crossroads':TSN[Object.keys(n.s)[0]]:fr?'Fate star · '+RAR[fr.r][0]:n.nm}</b><small>${TKIND[n.t]}${R?' · '+R.n:''}${n.c?` · ${n.c} point${n.c===1?'':'s'}`:''}${o&&n.t!=='h'?' · <span class="ton">yours</span>':''}</small></div><button class="iconbtn tx" data-act="tDesel" aria-label="Close">✕</button></div>
-    <ul class="til">${lines.map(x=>`<li${fr?` style="color:${RAR[fr.r][1]}"`:''}>${x}${fr&&x===lines[0]?` <small>(${RAR[fr.r][0]})</small>`:''}</li>`).join('')}${n.t==='k'?n.dn.map(x=>`<li class="dn">${x}</li>`).join(''):''}</ul>${act}`;
+  if(o&&n.t!=='h'){const d=treeDeps(n.id),back=pathCost(d);act=`<div class="tia">${n.t==='f'?`<button class="btn" data-act="tFate" data-id="${n.id}" ${S.ess>=fateRC(n.id)?'':'disabled'}>Roll again · ${ESS('ei')} ${fateRC(n.id)}</button>`:''}<button class="btn alt" data-act="tRefund" data-id="${n.id}">${d.length>1?`Take back ${d.length} skills · +${back}`:`Take back · +${back} point${back===1?'':'s'}`}</button></div>`}
+  else if(n.t==='h'&&heartOn()){const hc=hCost(heartL());act=`<div class="tia"><button class="btn" data-act="tHeart" ${f>=hc?'':'disabled'}>${f>=hc?`Feed the heart · ${hc} points`:`Needs ${hc} points · you have ${f}`}</button></div>`}
+  else if(!o)act=`<div class="tia"><button class="btn" data-act="tTake" data-id="${n.id}" ${c<=f?'':'disabled'}>${c>f?`Needs ${c} points · you have ${f}`:p.length>1?`Take the way there · ${p.length} skills · ${c} points`:`Take it · ${c} point${c===1?'':'s'}`}</button></div>`;
+  const g=n.t==='f'?fr?TS[fr.k][0]:'spark':n.s&&!n.ic?TS[Object.keys(n.s)[0]][0]:'';
+  el.innerHTML=`<div class="tih"><span class="tib ${n.t}" style="--c:${fr?RAR[fr.r][1]:R?R.c:'#ff8a2a'}">${n.t==='h'?FLAME:g?`<svg viewBox="-12 -12 24 24"><use x="-12" y="-12" width="24" height="24" href="#tg-${g}"/></svg>`:`<svg viewBox="0 0 48 48">${ticon(n.ic)}</svg>`}</span>
+    <div><b>${n.t==='s'?TSN[Object.keys(n.s)[0]]:fr?'Fate star · '+RAR[fr.r][0]:n.nm}</b><small>${TKIND[n.t]}${R?` · <span style="color:${R.c}">${R.n}</span>`:''}${o&&n.t!=='h'?' · <span class="ton">yours</span>':''}</small></div><button class="iconbtn tx" data-act="tDesel" aria-label="Close">✕</button></div>
+    <ul class="til">${lines.map(x=>`<li${fr?` style="color:${RAR[fr.r][1]}"`:''}>${x}</li>`).join('')}${n.t==='k'?n.dn.map(x=>`<li class="dn">${x}</li>`).join(''):''}</ul>${E&&n!==E?`<p class="tcost">Step ${n.ln.i} of ${n.ln.n} on ${n.ln.w?`the ${n.ln.nm.toLowerCase()} path`:'the main road'} to <b>${E.nm}</b></p>`:''}${act}`;
   tZoomPos();
 }
 const tZoomPos=()=>{const z=$('tZoom');if(z)z.style.bottom=($('tInfo').offsetHeight+12)+'px'};
-// pan and pinch
-function tApply(){const c=$('tCan');c.style.transform=`translate3d(${TVW.x.toFixed(1)}px,${TVW.y.toFixed(1)}px,0) scale(${TVW.s.toFixed(4)})`}
-const tBox=()=>$('tView').getBoundingClientRect();
-const tLim=()=>{const b=tBox();return{min:Math.max(.12,Math.min(b.width,b.height)/(TW*2.05)),max:2.6}};
-function tClamp(){const b=tBox(),L=tLim();TVW.s=Math.max(L.min,Math.min(L.max,TVW.s));const cx=(b.width/2-TVW.x)/TVW.s,cy=(b.height/2-TVW.y)/TVW.s,m=1250,nx=Math.max(-m,Math.min(m,cx)),ny=Math.max(-m,Math.min(m,cy));TVW.x=b.width/2-nx*TVW.s;TVW.y=b.height/2-ny*TVW.s}
+const tBox=()=>$('tView').getBoundingClientRect(),tVis=b=>b.height-($('tInfo').offsetHeight||0);
+const tLim=()=>{const b=tBox();return{min:Math.min(b.width,Math.max(300,tVis(b)))/6900,max:1.5}};
+function tClamp(){const b=tBox(),L=tLim(),h=tVis(b)/2,m=3150;TVW.s=Math.max(L.min,Math.min(L.max,TVW.s));const cx=(b.width/2-TVW.x)/TVW.s,cy=(h-TVW.y)/TVW.s,r=Math.hypot(cx,cy),k=TVW.s<=L.min*1.02?0:r>m?m/r:1;TVW.x=b.width/2-cx*k*TVW.s;TVW.y=h-cy*k*TVW.s}
 let tAnim=0;
-function tGo(x,y,s,ms=260){const b=tBox(),vis=b.height-($('tInfo').offsetHeight||0),tx=b.width/2-x*s,ty=Math.max(60,vis/2)-y*s,x0=TVW.x,y0=TVW.y,s0=TVW.s,t0=performance.now(),id=++tAnim;
-  if(!ms||RM){TVW.x=tx;TVW.y=ty;TVW.s=s;tClamp();tApply();return}
-  const f=t=>{if(id!==tAnim)return;const k=Math.min(1,(t-t0)/ms),e=1-(1-k)**3;TVW.x=x0+(tx-x0)*e;TVW.y=y0+(ty-y0)*e;TVW.s=s0+(s-s0)*e;tApply();if(k<1)requestAnimationFrame(f);else{tClamp();tApply();tCrisp()}};requestAnimationFrame(f)}
-function tHome(ms=300){const b=tBox();tGo(0,TA.size>12?-60:0,Math.max(tLim().min,Math.min(1,Math.min(b.width,b.height)/(TA.size>30?1500:760))),ms)}
-function tZoomBy(k){const b=tBox(),vis=b.height-($('tInfo').offsetHeight||0),cx=(b.width/2-TVW.x)/TVW.s,cy=(vis/2-TVW.y)/TVW.s,L=tLim();tGo(cx,cy,Math.max(L.min,Math.min(L.max,TVW.s*k)),220)}
-function tShow(id){const n=TM[id],b=tBox(),vis=b.height-($('tInfo').offsetHeight||0),sx=TVW.x+n.x*TVW.s,sy=TVW.y+n.y*TVW.s;if(sx<30||sx>b.width-30||sy<30||sy>vis-30)tGo(n.x,n.y,Math.max(TVW.s,.45),300)}
-let crispT=0;
-function tCrisp(){const c=$('tCan');c.style.willChange='transform';clearTimeout(crispT);crispT=setTimeout(()=>{c.style.willChange='auto'},350)}
+function tGo(x,y,s,ms=300){const b=tBox(),h=tVis(b)/2,id=++tAnim,x0=(b.width/2-TVW.x)/TVW.s,y0=(h-TVW.y)/TVW.s,s0=TVW.s,t0=performance.now(),set=(e)=>{TVW.s=s0*(s/s0)**e;const q=s===s0?e:(1/s0-1/TVW.s)/(1/s0-1/s),X=x0+(x-x0)*q,Y=y0+(y-y0)*q;TVW.x=b.width/2-X*TVW.s;TVW.y=h-Y*TVW.s};
+  if(!ms||RM){set(1);tClamp();tDraw();return}
+  const f=t=>{if(id!==tAnim)return;const k=Math.max(0,Math.min(1,(t-t0)/ms));set(1-(1-k)**3);tDraw();if(k<1)requestAnimationFrame(f);else{tClamp();tDraw()}};requestAnimationFrame(f)}
+function tHome(ms=320){tGo(0,0,Math.min(.66,tBox().width/720),ms)}
+function tRegGo(i){let r=0;for(let q=0;q<TROWS-1;q++)if(isOn(TREG[i].k+'t'+(q+1)))r=q+1;const[x,y]=tXY(i,tU(Math.min(TROWS-1,Math.max(2,r))),0);tSel=null;treeUI();tGo(x,y,.52,420)}
+let nxI=0;
+function tNext(){const f=treeFree(),l=TN.filter(n=>!isOn(n.id)&&n.c<=f&&reachable(n));if(!l.length){if(heartOn()){tSel='h';treeUI();tHome()}return}const n=l[nxI++%l.length];tSel=n.id;treeUI();tGo(n.x,n.y,Math.max(.6,Math.min(.9,TVW.s)),380)}
+function tZoomBy(k){const b=tBox(),L=tLim();tGo((b.width/2-TVW.x)/TVW.s,(tVis(b)/2-TVW.y)/TVW.s,Math.max(L.min,Math.min(L.max,TVW.s*k)),220)}
+function tShow(id){const n=TM[id],b=tBox(),v=tVis(b),x=TVW.x+n.x*TVW.s,y=TVW.y+n.y*TVW.s;if(x<50||x>b.width-50||y<50||y>v-70||TVW.s<.36)tGo(n.x,n.y,Math.max(TVW.s,.6),320)}
 function tGest(){
   const v=$('tView'),P=new Map();let g=null,moved=0,t0=0,hist=[],vel=null;
-  const start=()=>{const p=[...P.values()];tAnim++;vel=null;if(p.length===1)g={m:1,x:p[0].x,y:p[0].y,X:TVW.x,Y:TVW.y};else if(p.length>=2){const[a,b]=p,mx=(a.x+b.x)/2,my=(a.y+b.y)/2;g={m:2,d:Math.hypot(a.x-b.x,a.y-b.y)||1,mx,my,X:TVW.x,Y:TVW.y,s:TVW.s}}};
-  v.addEventListener('pointerdown',e=>{if(e.button>0)return;try{v.setPointerCapture(e.pointerId)}catch(_){}const r=tBox();P.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});if(P.size===1){moved=0;t0=performance.now();hist=[]}else moved=1;start();tCrisp();e.preventDefault()});
-  v.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!g)return;const r=tBox();P.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});const p=[...P.values()];
+  const pos=e=>{const r=tBox();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  const start=()=>{const p=[...P.values()];tAnim++;vel=null;if(p.length===1)g={m:1,x:p[0].x,y:p[0].y,X:TVW.x,Y:TVW.y};else if(p.length>=2){const[a,b]=p;g={m:2,d:Math.hypot(a.x-b.x,a.y-b.y)||1,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,X:TVW.x,Y:TVW.y,s:TVW.s}}};
+  v.addEventListener('pointerdown',e=>{if(e.button>0)return;try{v.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,pos(e));if(P.size===1){moved=0;t0=performance.now();hist=[]}else moved=1;start();e.preventDefault()});
+  v.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!g)return;P.set(e.pointerId,pos(e));const p=[...P.values()];
     if(g.m===1&&p.length===1){const dx=p[0].x-g.x,dy=p[0].y-g.y;if(!moved&&Math.hypot(dx,dy)<9)return;moved=1;TVW.x=g.X+dx;TVW.y=g.Y+dy;hist.push([performance.now(),p[0].x,p[0].y]);if(hist.length>6)hist.shift()}
-    else if(g.m===2&&p.length>=2){const[a,b]=p,d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2,L=tLim(),s=Math.max(L.min,Math.min(L.max,g.s*d/g.d)),tx=(g.mx-g.X)/g.s,ty=(g.my-g.Y)/g.s;TVW.s=s;TVW.x=mx-tx*s;TVW.y=my-ty*s}
-    tClamp();tApply();tCrisp()});
-  const up=e=>{if(!P.has(e.pointerId))return;const r=tBox(),q=P.get(e.pointerId);P.delete(e.pointerId);
-    if(!P.size){if(!moved&&e.type==='pointerup'&&performance.now()-t0<700)tTap(q.x,q.y);else if(hist.length>2){const a=hist[0],b=hist[hist.length-1],dt=b[0]-a[0];if(dt>0&&performance.now()-b[0]<80){vel={x:(b[1]-a[1])/dt,y:(b[2]-a[2])/dt};const id=++tAnim;let last=performance.now();const f=t=>{if(id!==tAnim||!vel)return;const d=t-last;last=t;TVW.x+=vel.x*d;TVW.y+=vel.y*d;vel.x*=.92**(d/16);vel.y*=.92**(d/16);tClamp();tApply();tCrisp();if(Math.hypot(vel.x,vel.y)>.02)requestAnimationFrame(f)};requestAnimationFrame(f)}}g=null}
+    else if(g.m===2&&p.length>=2){const[a,b]=p,L=tLim(),s=Math.max(L.min,Math.min(L.max,g.s*Math.hypot(a.x-b.x,a.y-b.y)/g.d)),tx=(g.mx-g.X)/g.s,ty=(g.my-g.Y)/g.s;TVW.s=s;TVW.x=(a.x+b.x)/2-tx*s;TVW.y=(a.y+b.y)/2-ty*s}
+    tClamp();tDraw()});
+  const up=e=>{if(!P.has(e.pointerId))return;const q=P.get(e.pointerId);P.delete(e.pointerId);
+    if(!P.size){if(!moved&&e.type==='pointerup'&&performance.now()-t0<900)tTap(q.x,q.y);else if(hist.length>2){const a=hist[0],b=hist[hist.length-1],dt=b[0]-a[0];if(dt>0&&performance.now()-b[0]<80){vel={x:(b[1]-a[1])/dt,y:(b[2]-a[2])/dt};const id=++tAnim;let last=performance.now();const f=t=>{if(id!==tAnim||!vel)return;const d=Math.max(0,t-last);last=t;TVW.x+=vel.x*d;TVW.y+=vel.y*d;vel.x*=.93**(d/16);vel.y*=.93**(d/16);tClamp();tDraw();if(Math.hypot(vel.x,vel.y)>.02)requestAnimationFrame(f)};requestAnimationFrame(f)}}g=null}
     else start()};
   v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
-  v.addEventListener('wheel',e=>{e.preventDefault();const r=tBox(),mx=e.clientX-r.left,my=e.clientY-r.top,L=tLim(),s=Math.max(L.min,Math.min(L.max,TVW.s*Math.exp(-e.deltaY*.0016))),tx=(mx-TVW.x)/TVW.s,ty=(my-TVW.y)/TVW.s;TVW.s=s;TVW.x=mx-tx*s;TVW.y=my-ty*s;tClamp();tApply();tCrisp()},{passive:false});
-  addEventListener('resize',()=>{if(!$('tree').hidden){tClamp();tApply();tZoomPos()}});
+  v.addEventListener('wheel',e=>{e.preventDefault();tAnim++;const q=pos(e),L=tLim(),s=Math.max(L.min,Math.min(L.max,TVW.s*Math.exp(-e.deltaY*.0016))),tx=(q.x-TVW.x)/TVW.s,ty=(q.y-TVW.y)/TVW.s;TVW.s=s;TVW.x=q.x-tx*s;TVW.y=q.y-ty*s;tClamp();tDraw()},{passive:false});
+  addEventListener('resize',()=>{if(!$('tree').hidden){tSize();tClamp();tDraw();tZoomPos()}});
   $('tQ').addEventListener('input',e=>{tQ=e.target.value;treeUI()});
 }
 function tTap(x,y){
-  const X=(x-TVW.x)/TVW.s,Y=(y-TVW.y)/TVW.s;let best=null,bd=1e9;
-  for(const n of TN){const d=Math.hypot(n.x-X,n.y-Y)-n.R;if(d<bd){bd=d;best=n}}
-  if(best&&bd<Math.max(10,24/TVW.s)){tSel=best.id;sfx.click();treeUI();tShow(best.id)}else if(tSel){tSel=null;treeUI()}
+  const X=(x-TVW.x)/TVW.s,Y=(y-TVW.y)/TVW.s;
+  if(TVW.s<.17){ // from far away a tap flies to that branch
+    sfx.click();if(Math.hypot(X,Y)<330){tHome();return}
+    const i=((Math.round((Math.atan2(Y,X)*180/Math.PI+90)/45)%8)+8)%8,u=Math.max(tU(2),Math.min(tU(TROWS-1),Math.hypot(X,Y))),[a,b]=tXY(i,u,0);tSel=null;treeUI();tGo(a,b,.5,420);return}
+  let best=null,bd=1e9;for(const n of TN){const d=Math.hypot(n.x-X,n.y-Y)-n.R;if(d<bd){bd=d;best=n}}
+  if(best&&bd<Math.max(14,20/TVW.s)){tSel=best.id;sfx.click();treeUI();tShow(best.id)}else if(tSel){tSel=null;treeUI()}
 }
 SHEETS.tsum=()=>{const g=treeTotals(),ks=TREG.filter(r=>tk(r.k));
-  return panel('Your tree bonuses',`${TA.size?'':'<p class="inst">Nothing taken yet. Open the tree and tap a glowing node next to the heart.</p>'}
-    ${ks.length?`<div class="lbl">Keystones</div>${ks.map(r=>{const n=TM[r.k+'k'];return `<div class="tsk" style="--c:${r.c}"><b>${n.nm}</b>${n.up.map(x=>`<small>${x}</small>`).join('')}${n.dn.map(x=>`<small class="dn">${x}</small>`).join('')}</div>`}).join('')}`:''}
+  return panel('Your tree bonuses',`${TA.size?`<p class="inst">${TA.size} of ${TN.length-1} skills · ${fmt(treeSpent())} points spent</p>`:'<p class="inst">Nothing taken yet. Open the tree and tap a glowing skill next to the heart.</p>'}
+    ${ks.length?`<div class="lbl">Master skills</div>${ks.map(r=>{const n=TM[r.k+'k'];return `<div class="tsk" style="--c:${r.c}"><b>${n.nm}</b>${n.up.map(x=>`<small>${x}</small>`).join('')}${n.dn.map(x=>`<small class="dn">${x}</small>`).join('')}</div>`}).join('')}`:''}
     ${Object.keys(TGRP).filter(k=>g[k]).map(k=>`<div class="lbl">${TGRP[k]}</div><ul class="tsl">${g[k].map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}
     <p class="mut sm" style="margin:12px 0 0">On top of this, your ${fmt(S.embers)} embers multiply all gold by ×${fmt(1+.1*S.embers)}.</p>
-    ${TA.size?`<button class="btn deny wide" style="margin-top:14px" data-act="tReset">Refund every node · free</button>`:''}`,{cls:'dk'})};
+    ${TA.size?`<button class="btn deny wide" style="margin-top:14px" data-act="tReset">Take back every point · free</button>`:''}`,{cls:'dk'})};
 
 // ================= settings =================
 const VERS='8.0';
@@ -3853,7 +3815,7 @@ const CHAP=[
     z:[['king','It hums. Do you hear it? Metal from your hands, and it hums the same note as the old bell.'],['king','Finish it, smith. I would like to see one legend in my life that is not older than my teeth.']],r:{part:[['seal',1]],drop:[['chest_gold',1]]}},
   {n:'Born again',lv:14,w:'runa',
     a:[['runa','Sit down. I have to tell you something about the fire, and you will think that I am old.'],['runa','When a master has given everything, the fire takes it back. The shop, the gold, the years. What stays are embers. And whoever wakes up beside those embers starts again, and starts stronger.'],['runa','I have seen it happen. I was there the last time. You had a different nose.']],
-    q:[{t:'Be reborn once',n:1,v:()=>S.rebirths,go:'leg'},{t:'Take 8 nodes in the Ember Tree',n:8,v:()=>TA.size,go:'tree'},{t:'Forge an Epic piece',n:1,v:()=>cnt('epic'),go:'forge'}],
+    q:[{t:'Be reborn once',n:1,v:()=>S.rebirths,go:'leg'},{t:'Take 8 skills in the Ember Tree',n:8,v:()=>TA.size,go:'tree'},{t:'Forge an Epic piece',n:1,v:()=>cnt('epic'),go:'forge'}],
     z:[['runa','There you are. Same eyes.'],['runa','Do not ask me how many times. I stopped counting at my wedding.']],r:{emb:5,drop:[['chest_gold',1]]}},
   {n:'Red sky, white pass',lv:18,w:'iskra',
     a:[['iskra','Two fires on two mountains. One burns, one freezes, and my scouts are stuck in between.'],['thrain','The guardians wake up faster than you can put them back to sleep. That is not you, smith. For once.'],['thrain','It is below. Deeper than the deep. Something is knocking from the other side.']],
@@ -4259,7 +4221,7 @@ function worldTimers(){
 }
 const mapBody=()=>`<h2>Places</h2><div class="plg">${Object.entries(PLACES).filter(([k])=>k!=='map').map(([k,p])=>{const op=feat(p.f),d=op&&p.dot();return `<button class="slot plc${op?'':' locked'}" data-act="place" data-id="${op?k:'map'}"><span class="plic">${op?({tavern:()=>picBox(PPL.iskra,'sm'),nest:()=>picBox(PPL.fenn,'sm'),arena:()=>picBox(PPL.viktor,'sm'),works:()=>picBox(PPL.king,'sm')})[k]():LOCK}</span><div><b>${p.n}</b><small>${op?p.st():`Opens at Smith level ${FEAT[p.f].lv}`}</small></div>${d?'<span class="bdg">!</span>':''}</button>`}).join('')}</div>
   <h2>Monster parts</h2>${partsBox()}`;
-const partsBox=()=>{const l=Object.keys(PARTS).filter(k=>parts(k)||S.hero.seen&&S.hero.seen[k]);return `<p class="catd">Melt one into a piece when you prepare it at the forge, and it gets that trait for sure. Great works need them too.</p><div class="ptg">${Object.keys(PARTS).map(k=>`<div class="ptc${parts(k)?'':' none'}" style="--rc:${PARTS[k].c}">${partIcon(k)}<b>×${parts(k)}</b><small>${T[PARTS[k].t].n.replace(/^of /,'of ')}</small></div>`).join('')}</div>`};
+const partsBox=()=>{const l=Object.keys(PARTS).filter(k=>parts(k)||S.hero.seen&&S.hero.seen[k]);return `<p class="catd">Melt one into a piece when you prepare it at the forge, and it gets that trait for sure. Great works need them too.</p><div class="ptg">${Object.keys(PARTS).map(k=>`<div data-tip="part:${k}" class="ptc${parts(k)?'':' none'}" style="--rc:${PARTS[k].c}">${partIcon(k)}<b>×${parts(k)}</b><small>${T[PARTS[k].t].n.replace(/^of /,'of ')}</small></div>`).join('')}</div>`};
 function tavernBody(){
   const H=S.hero,cp=heroCap(),pc=partyCap();
   const qs=QUESTS.filter(q=>qOpen(q)),nx=QUESTS.find(q=>!qOpen(q)&&q.id!=='stair');
@@ -4697,14 +4659,16 @@ function menuStat(){
 }
 const playT=s=>s<3600?`${Math.max(1,Math.floor((s||0)/60))} min`:`${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m`;
 let msSig='';
+let menuAn=null;
 function openMain(first){
+  if(menuAn){const a=menuAn;menuAn=null;a.cancel()}
   closeMenu(1);const sg=dayPart()+season()+(innerWidth/innerHeight>.62);if(msSig!==sg){msSig=sg;$('mart').innerHTML=titleSVG();weather($('mwx'),1);
     if(!RM)$('memb').innerHTML=Array.from({length:fxN(22)},()=>`<span style="left:${36+Math.random()*32}%;--t:${3.5+Math.random()*4}s;--d:${-Math.random()*7}s;--dx:${(Math.random()-.5)*150}px"></span>`).join('')}
   menuStat();$('menuS').hidden=false;document.body.classList.add('menuopen');if(!RM&&first)$('mlogo').animate([{opacity:0,transform:'translateY(-18px) scale(.94)'},{opacity:1,transform:'none'}],{duration:700,easing:'ease-out'});
 }
 function playNow(){
   const m=$('menuS');if(m.hidden)return;document.body.classList.remove('menuopen');
-  if(RM)m.hidden=true;else{m.animate([{opacity:1},{opacity:0}],{duration:260}).onfinish=()=>m.hidden=true;setTimeout(()=>m.hidden=true,320)}
+  if(RM)m.hidden=true;else{const an=m.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'}),end=()=>{if(menuAn!==an)return;menuAn=null;m.hidden=true;an.cancel()};menuAn=an;an.onfinish=end;setTimeout(end,340)} // stays invisible until it is really gone, so the old picture cannot come back for a moment
   mark(...ALL);const f=firstRun;firstRun=null;if(f)setTimeout(f,RM?0:330);else if(S.tab==='counter')setTimeout(playVisits,400);
 }
 
@@ -4755,7 +4719,7 @@ function backup(why){ // keeps the last few saves
     for(;l.length;l.pop())try{localStorage.setItem(BKEY,JSON.stringify(l));break}catch(e){}}catch(e){}
 }
 function dayBackup(){const d=new Date().toDateString();if(S.bday===d)return;S.bday=d;if((S.st.rocks||0)>20)backup('day')}
-const oldB=()=>[['smithly-backup-v7','before version 8'],['smithly-backup-v6','before version 7'],['smithly-backup-v5','before version 6']].map(([k,w])=>{try{const r=localStorage.getItem(k),o=r&&JSON.parse(r);return o?{k,w,lv:o.level||1,rb:o.rebirths||0,t:o.last||0}:null}catch(e){return null}}).filter(Boolean);
+const oldB=()=>[['smithly-backup-v8','before version 9'],['smithly-backup-v7','before version 8'],['smithly-backup-v6','before version 7'],['smithly-backup-v5','before version 6']].map(([k,w])=>{try{const r=localStorage.getItem(k),o=r&&JSON.parse(r);return o?{k,w,lv:o.level||1,rb:o.rebirths||0,t:o.last||0}:null}catch(e){return null}}).filter(Boolean);
 SHEETS.backs=()=>{const l=readB(),o=oldB();return panel('Older saves',`<p class="catd">Smithly keeps one save per day, and one before every big change. Loading one replaces your current game, but the current one is saved first.</p>
   ${l.map((b,i)=>`<div class="jrow"><div><b>${new Date(b.t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</b><small>Level ${b.lv}${b.rb?` · ${b.rb} rebirth${b.rb>1?'s':''}`:''} · ${({day:'daily save',load:'before loading a code',wipe:'before starting over',back:'before going back'})[b.w]||''}</small></div><button class="btn alt" data-act="backL" data-id="${i}">Load</button></div>`).join('')}
   ${o.map(b=>`<div class="jrow"><div><b>${b.t?new Date(b.t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Old save'}</b><small>Level ${b.lv}${b.rb?` · ${b.rb} rebirth${b.rb>1?'s':''}`:''} · ${b.w}</small></div><button class="btn alt" data-act="backL" data-id="${b.k}">Load</button></div>`).join('')}
@@ -4773,7 +4737,7 @@ const ACH=[
   ['By the fire','flame',[['bars','Smelt {n} bars',[100,3000,60000,1000000]],['sec','Find {n} secret alloys',[3,15,40,70],secretN],['forge','Forge {n} pieces',[10,150,1000,5000]],['rare','Forge {n} pieces of Rare or better',[5,80,600]],['epic','Forge {n} pieces of Epic or better',[1,30,300]],['leg','Forge {n} pieces of Legendary or better',[1,12,120]],['div','Forge {n} Divine pieces',[1,5,25]],['msk','Land {n} masterstrikes',[10,250,2500]],['cat','Fill {n} pages of the collection book',[20,60,110,154],()=>Object.values(S.cat).reduce((a,c)=>a+c.length,0)]]],
   ['Behind the counter','coins',[['deliver','Deliver {n} orders',[10,100,600]],['royal','Serve {n} royal visitors',[1,20,100]],['offer','Sell {n} pieces to collectors',[10,120,800]],['haggle','Haggle successfully {n} times',[5,60,400]],['auction','Sell {n} pieces at auction',[1,20,120]],['contract','Complete {n} contracts',[1,20,120]],['gold','Earn {n} gold in all your lives',[10000,5e6,1e9,1e12]],['enc','Talk to {n} strange visitors',[5,40,150]]]],
   ['In the valley','map',[['quest','Finish {n} quests',[1,30,200,1000]],['qboss','Beat {n} quest bosses',[1,15,100]],['hlv','Train a hero to level {n}',[10,25,50],()=>Math.max(0,...S.hero.l.map(h=>h.lv))],['stair','Reach floor {n} of the Endless Stair',[5,15,40],()=>S.hero.stair||0],['conwin','Win {n} contests',[1,12,60]],['lg','Climb {n} leagues',[2,4,7],()=>S.arena.lg],['spec','Find {n} kinds of companions',[3,10,16],()=>Object.keys(S.pets.own).length],['pet','Pet your companions {n} times',[10,200,2000]],['work','Finish {n} great works',[1,4,8],()=>worksDone()]]],
-  ['Life after life','ember',[['story','Hear {n} chapters of the story',[4,8,12],()=>S.story.ch],['reb','Be reborn {n} times',[1,5,15],()=>S.rebirths],['emb','Collect {n} embers',[50,500,5000],()=>S.embers],['tree','Take {n} nodes in the Ember Tree',[20,100,304],()=>TA.size],['lvl','Reach Smith level {n}',[10,25,40,60],()=>S.level]]]];
+  ['Life after life','ember',[['story','Hear {n} chapters of the story',[4,8,12],()=>S.story.ch],['reb','Be reborn {n} times',[1,5,15],()=>S.rebirths],['emb','Collect {n} embers',[50,500,5000],()=>S.embers],['tree','Take {n} skills in the Ember Tree',[20,100,384],()=>TA.size],['lvl','Reach Smith level {n}',[10,25,40,60],()=>S.level]]]];
 const AALL=ACH.flatMap(g=>g[2]);
 const aV=a=>a[3]?a[3]():cnt(a[0]);
 const achCount=()=>[AALL.reduce((s,a)=>s+Math.min(a[2].length,S.ach[a[0]]||0),0),AALL.reduce((s,a)=>s+a[2].length,0)];
@@ -4800,6 +4764,7 @@ const bonusList=()=>{if(!tvC)treeCalc();const g={};for(const k in tvC){if(!TS[k]
 
 // ================= how to play =================
 const GUIDE=[
+  ['What is that?','Keep your finger on anything to learn more: ores, bars, pieces, traits, charms, upgrades, quests, buttons and the numbers at the top. Things that are not buttons also answer to a normal tap.'],
   ['The basics','Tap the rock in the Mine to dig up ore, or keep your finger on it. Smelt ore into bars at the Smelter. Turn bars into pieces at the Forge. Sell them to customers at the Counter, to collectors in the Gallery or at the Market.'],
   ['Orders','Customers leave notes at the Counter. Accept a note, forge the piece in the right metal and hand it over. Each customer cares most about one value: durability, clarity or arcana. Turning notes down costs reputation. Reputation brings new recipes and better pay.'],
   ['Forging','Strike each spot until it is close to 100%. Going past 110% overworks the metal. The better the shape, the more luck you have. Reheat when the metal gets cold.'],
@@ -4821,17 +4786,13 @@ const GUIDE=[
 SHEETS.guide=()=>panel('How to play',GUIDE.map(([t,d],i)=>`<details class="gd"${i?'':' open'}><summary>${t}</summary><p>${d}</p></details>`).join(''),{cls:'dk'});
 
 // ================= what is new =================
-const NEWS8=[
-  [()=>picBox(PPL.runa,'sm'),'A story','Twelve chapters with people who need you. Each one leads to something new. Look at your Counter.'],
-  [()=>picBox(PPL.iskra,'sm'),'The valley','Tap the map at the top. Hire heroes in the tavern, give them your pieces and send them on 13 quests.'],
-  [()=>`<span class="pbx sm" style="--b:#2f4a4c">${BOSS.dwarf.svg()}</span>`,'Nine guardians','Every mine area hides a boss with its own rule. Its core makes you stronger forever.'],
-  [()=>`<span class="pbx sm" style="--b:#4a2a5a">${petSVG('dragon')}</span>`,'Companions','Eggs, a nest and 20 animals that sit in your scenes and help you.'],
-  [()=>picBox(PPL.viktor,'sm'),'Contests','Eight leagues, nine picky judges and one rival with a feather.'],
-  [()=>`<span class="pbx sm" style="--b:#5a3f12"><svg viewBox="0 0 48 48">${TX.crown}</svg></span>`,'Great works and origins','Eight legendary projects, and a random origin for every new life.'],
-  [()=>picBox(PPL.madam,'sm'),'Strange visitors','A gambler, a ghost, a goose. What happens is up to you.'],
-  [()=>`<span class="pbx sm" style="--b:#4a2a14"><svg viewBox="0 0 48 48">${TX.reforge}</svg></span>`,'The forge grows with you','Forge 3, 5 or 10 pieces at once, and let a golem swing the hammer.'],
-  [()=>`<span class="pbx sm" style="--b:#1f3a5a"><svg viewBox="-12 -12 24 24" style="color:#cfeeff"><use x="-9" y="-9" width="18" height="18" href="#tg-snow"/></svg></span>`,'Menu, settings, music, festivals','Achievements, statistics, a guide, save codes, music for every place, and a winter festival right now.']];
-SHEETS.news=()=>panel('Smithly 8',`<p class="inst">Your save is still here.${achCount()[0]?` You already have ${achCount()[0]} achievement stars, and each one gives +0.5% gold.`:''} This is new:</p>${NEWS8.map(([i,t,d])=>`<div class="nw"><span>${i()}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}<button class="btn big" data-act="mClose" style="margin-top:12px">Let me see</button>`,{cls:'dk'});
+const nwG=(k,b)=>`<span class="pbx sm" style="--b:${b}"><svg viewBox="-12 -12 24 24" style="color:#ffd9a0"><use x="-9" y="-9" width="18" height="18" href="#tg-${k}"/></svg></span>`;
+const NEWS9=[
+  [()=>nwG('flame','#5a2408'),'A brand new Ember Tree','384 skills in eight clear branches, each with one main road and six side paths. Every skill says what it does, and it opens at once.'],
+  [()=>nwG('spark','#4a2a5a'),'The endless heart','Take a master skill and the heart of the tree wakes up. You can feed it with embers forever.'],
+  [()=>nwG('eye','#1f3a5a'),'Hold your finger on anything','Ores, bars, pieces, traits, upgrades, quests, the numbers at the top: keep your finger on it to see what it is, where to find it and what it is good for.'],
+  [()=>nwG('gear','#2f4a4c'),'Smoother','Windows are drawn fresh each time, so the old one should no longer flash up. Coming back after a long break is much faster.']];
+SHEETS.news=()=>panel('Smithly 9',`<p class="inst">Your save is still here.${S.embers>=1&&S.rebirths?` <b>All ${fmt(S.embers)} points of your Ember Tree are back in your hands</b>, because the tree is new. You find it under Upgrades, Rebirth.`:''} This is new:</p>${NEWS9.map(([i,t,d])=>`<div class="nw"><span>${i()}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}<button class="btn big" data-act="mClose" style="margin-top:12px">Let me see</button>`,{cls:'dk'});
 
 // ================= festivals: four times a year, by the calendar of your phone =================
 const SEAS={
@@ -4874,6 +4835,85 @@ function weather(el,big){
   el.className='wx '+s;el.innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${(q(i+3,104)-2).toFixed(1)}%;--s:${(.5+q(i+11,1)).toFixed(2)};--t:${(s==='summer'?4:6)+q(i+5,7)}s;--d:${(-q(i+1,13)).toFixed(1)}s;--x:${(q(i+9,120)-60).toFixed(0)}px;--y:${q(i+2,90).toFixed(0)}%"></i>`).join('');
 }
 function weatherAll(){['wxK','wxW','wxC'].forEach(id=>weather($(id)))}
+// ================= information on everything: hold a finger on it, or tap it if it is not a button =================
+const tI=(t,ic,l,sub='',c='')=>({t,ic,l:l.filter(Boolean),sub,c}),gico=k=>`<svg viewBox="-12 -12 24 24" style="color:#ffb054"><use x="-12" y="-12" width="24" height="24" href="#tg-${k}"/></svg>`;
+const rarSub=(r,x='')=>[RAR[r][0]+(x?' · '+x:''),RAR[r][1]];
+const whereOre=id=>ZONES.map((z,i)=>({z,i,p:(z.w[id]||0)/Object.values(z.w).reduce((a,b)=>a+b,0)*100})).filter(x=>x.p>0).map(x=>x.i<S.unlocked?`${x.z.n} (about ${Math.round(x.p)}%)`:'an area you have not opened yet').filter((x,i,a)=>a.indexOf(x)===i).join(', ');
+const TIPS={
+  // ---- numbers at the top ----
+  lvl(){const nx=[...Object.values(FEAT).filter(f=>f.lv>S.level).map(f=>[f.lv,f.n]),...ZONES.filter(z=>z.lv>S.level).map(z=>[z.lv,z.n])].sort((a,b)=>a[0]-b[0]);
+    return tI('Smith level '+S.level,gico('book'),[`${fmt(S.xp)} of ${fmt(xpNeed(S.level))} experience`,'You get experience for mining, smelting, forging and delivering orders.','Every level gives one talent point.',nx.length&&`Next: <b>${nx[0][1]}</b> at level ${nx[0][0]}`])},
+  gold:()=>tI('Gold',COIN,[`You have ${Math.floor(S.gold).toLocaleString('en-US')}`,`Earned in this life: ${fmt(S.earned)}`,`All your gold bonuses together: ×${+gm().toFixed(2)}`,'You earn it with orders, collectors, the market and auctions.']),
+  rep:()=>tI('Reputation',STAR,[`${fmt(S.rep)} stars · prices ×${+repMult().toFixed(2)}`,'Delivered orders make you better known. That raises every price and unlocks new things to forge.',(()=>{const n=ITEMS.filter(i=>!i.bp&&i.rep>S.rep).sort((a,b)=>a.rep-b.rep)[0];return n&&`Next: <b>${n.n}</b> at ${n.rep} stars`})()]),
+  emb:()=>tI('Embers',FLAME,[`${fmt(S.embers)} embers: gold ×${fmt(1+.1*S.embers)}`,`${fmt(treeFree())} points free for the Ember Tree`,'You get them with a rebirth. The more gold you earned in a life, the more embers.',S.earned>=REB&&`A rebirth now would give <b>+${fmt(emberGain())}</b>`]),
+  ess:()=>tI('Essence',ESS(),[`You have ${fmt(S.ess)}`,'You get it by melting down pieces, from quests and from visitors.','Use it to raise the rarity of a piece, to roll new traits and to feed companions.']),
+  bars:()=>tI('Bars',ingot(ORES[2]),[`${fmt(Object.values(S.bars).reduce((a,n)=>a+n,0))} bars of ${Object.values(S.bars).filter(n=>n>0).length} metals`,...Object.keys(S.bars).filter(k=>S.bars[k]>0).sort((a,b)=>matVal(b)-matVal(a)).slice(0,5).map(k=>`${matName(k)}: ${fmt(S.bars[k])}`)]),
+  gems:()=>tI('Gems',gemIcon(G.ruby),GEMS.filter(g=>S.gems[g.id]>0).map(g=>`${g.n}: ${S.gems[g.id]}`).concat('For jewellery, for alloys and as an offering when you forge.')),
+  // ---- things ----
+  ore(id){
+    if(id==='geode')return tI('Geode',GEODE(),['A stone with something inside: gems, ore, essence or even an egg.','Open it in your bag.'],...rarSub(2));if(id==='nugget')return tI('Gold nugget',matIcon(id),['Turns into gold right away.'],...rarSub(3));
+    if(ck(id))return TIPS.box(ck(id));if(G[id])return TIPS.gem(id);if(!nameOf)return null;
+    if(id==='coal')return tI('Coal',matIcon(id),[`You have ${fmt(S.mat.coal)}`,'Mixed with a metal it makes steel: more durable and worth 15% more.','Found in every mine area.']);
+    if(id==='stone')return tI('Stone',matIcon(id),[`You have ${fmt(S.mat.stone)}`,'Good for a stone pommel. You can also sell it.']);
+    const o=O[id];if(!o)return null;const w=whereOre(id);return tI(oreN(o),gem(o),[`You have ${fmt(S.ore[id])} · 2 make one bar`,`Smelts in about ${o.s} s at normal speed · value ×${o.m}`,w&&`Found in: ${w}`,'Try mixing it with other metals. Some pairs make secret alloys that are worth more.'],...rarSub(o.r,'metal'))},
+  gem(id){const g=G[id];return g&&tI(g.n,gemIcon(g),[`You have ${S.gems[id]}`,`As an offering: luck ×${g.lk} for one piece`,`In an alloy: +${Math.round(GFX[id].m*100)}% value, and the metal is called “${GFX[id].pre}”`,'Rings, amulets and crowns need gems too.'],...rarSub(g.r,'gem'))},
+  bar(k){if(!k||!k.includes('|'))return null;const st=matStats(k,S.barQ[k]||0),can=ITEMS.filter(i=>canMake(i)&&i.bars<=(S.bars[k]||0)).length;return tI(matName(k),ingotK(k),[`You have ${fmt(S.bars[k]||0)} bars · enough for ${can} kinds of pieces`,`Value ×${+matVal(k).toFixed(1)}${named(k)?' · secret alloy':''}`,`Made from: ${Object.values(parseKey(k)).filter(Boolean).map(x=>MATS[x]?MATS[x].n:nameOf(x)).join(' + ')}`,statBars(st)],'Metal',matColor(k))},
+  it(id){const i=I[id];if(!i)return null;const c=S.cat[id]||[];return tI(i.n,itemSVG(id,'#b8c2cc'),[`Needs ${i.bars} bar${i.bars>1?'s':''}${i.gems?` and ${i.gems} gem${i.gems>1?'s':''}`:''}`,`Base value ${i.v} · market pays ${Math.round(askMult(id)*90)}% right now`,c.length?`Best you made: <b style="color:${RAR[Math.max(...c)][1]}">${RAR[Math.max(...c)][0]}</b>`:'You have not made one yet. The first one of every rarity gives gold forever.',!canMake(i)&&(i.bp?'You need its blueprint. Chests can hold one.':`You can make it from ${i.rep} reputation on`)],{w:'Weapon',a:'Armor',j:'Showpiece'}[i.k])},
+  good(id){const g=good(+id);if(!g)return null;const r=g.rar||0;return tI(title(g),itemG(g),[`Worth ${fmt(worth(g))} · market pays ${Math.round(askMult(g.item)*90)}%`,`Grade ${g.grade} · ${matName(g.mat)}`,(g.tr||[]).length?`Traits: ${g.tr.map(t=>T[t]&&T[t].n).filter(Boolean).join(', ')}`:'No traits',g.ren&&`Renown ${g.ren}: +${Math.min(100,g.ren)}% value`,statBars(g.stats)],...rarSub(r))},
+  rar(i){i=+i;return tI(RAR[i][0],gico('gem'),[`Worth ×${RR[i].v} compared with a Common piece`,i?`Up to ${[0,1,2,2,3,4,5][i]} trait${i<2?'':'s'}`:'No traits','Forging luck, clean hammering and gems raise your chances.',`The first ${RAR[i][0]} one of a kind: +${CATV[i]}% gold forever`],'Rarity',RAR[i][1])},
+  tr(id){const t=T[id];return t&&tI(t.n.charAt(0).toUpperCase()+t.n.slice(1),gico('rune'),[trTxt(t),t.r?`Only on ${RAR[t.r][0]} pieces or better`:'Can appear on any piece with traits','Some collectors and judges look for special traits.'],'Trait')},
+  grade:g=>tI('Grade '+g,gico('hammer'),['Shows how well you hammered, from D to S.','A better grade means better stats and a higher price. Hit all three spots evenly while the metal is hot.']),
+  st:k=>tI(STN[k][0],gico({D:'shield',C:'eye',A:'rune'}[k]),[{D:'How much the piece can take. Knights, guards and generals love it.',C:'How clean and beautiful it is. Nobles pay for it.',A:'How much magic is in it. Wizards and witches look for it.'}[k],'Every stat raises the price. It comes from the metal, the handle, the carving and your hammering.'],'Stat',STN[k][1]),
+  box(id){const c=CH$[id];if(id==='geode')return TIPS.ore('geode');return c&&tI(c.n,CHEST(id),[`You have ${S.chests[id]||0}`,`${c.rolls} finds inside, plus gold`,`${Math.round(c.charm*100)}% chance of a charm · ${Math.round(c.bp*100)}% chance of a blueprint`],...rarSub(Math.min(6,c.r+1)))},
+  charm(id){const c=S.charms.find(x=>x.id===+id);return c&&tI(CM[c.t].n,charmIcon(c.t),[`+${c.v}% ${CM[c.t].d}`,'Only charms you wear work. You can wear one of each kind.'],...rarSub(c.r,'charm'))},
+  slot:l=>tI('Charm slot',gico('charm'),[S.level>=+l?'Free. Tap a charm below to wear it.':`Opens at Smith level ${l}`]),
+  part(id){const p=PARTS[id];return p&&tI(p.n,partIcon(id),[`You have ${parts(id)}`,`Melt it into a piece at the forge: it is sure to be <b>${T[p.t].n}</b> (+${Math.round(T[p.t].v*100)}% value)`,`Dropped by: ${QUESTS.filter(q=>q.p.includes(id)).map(q=>qOpen(q)?q.n:'a quest you have not reached').filter((x,i,a)=>a.indexOf(x)===i).join(', ')}`],'Monster part',p.c)},
+  vein:id=>VEINS[id]&&tI(VEINS[id].n,gico('crystal'),[VEINS[id].d,`Takes ${VEINS[id].hp}× as many hits`,'“Special rocks” in the Ember Tree makes them more common.'],'Special rock',VEINS[id].c),
+  // ---- places and upgrades ----
+  zone(i){const z=ZONES[i],o=+i<S.unlocked;return z&&tI(z.n,matIcon(Object.keys(z.w).filter(k=>O[k]).sort((a,b)=>O[b].i-O[a].i)[0]),[o?`Finds: ${Object.keys(z.w).map(nameOf).join(', ')}`:`Opens at Smith level ${z.lv} for ${fmt(z.cost)} gold`,`Rock toughness ${z.hp}`,o&&feat('guard')&&(S.boss.core[z.id]?'You own the core of its guardian.':'Its guardian still has its core.')],'Mine area',z.glow)},
+  up(id){const u=UPS.find(x=>x.id===id);if(!u)return null;const l=S.lv[id]||0,mx=u.max&&u.max(l);return tI(u.n,upIcon(u),[mx?'Fully built':u.d(l),`Level ${l}${mx?'':` · next costs ${fmt(u.c(l))} gold`}`,!mx&&u.gate&&u.gate(l)>S.level&&`Needs Smith level ${u.gate(l)}`,['rooms','stable','nestl'].includes(id)?'Stays with you through a rebirth.':'Starts over after a rebirth.'],'Upgrade')},
+  tal(id){const t=TALENTS.find(x=>x.id===id),l=tal(id);return t&&tI(t.n,`<svg viewBox="0 0 48 48">${TI[id]}</svg>`,[l?`Now: ${t.d(l)}`:'Not learned yet',l<t.m&&`Next point: ${t.d(l+1)}`,`${l} of ${t.m} points`],'Talent')},
+  ev:id=>EV[id]&&tI(EV[id].n,evIcon(id),[EV[id].d,S.ev&&`Ends in ${fmtT(S.ev.t)}`],'World event',EV[id].c),
+  tab:id=>({counter:['Counter','bell','People come in and leave notes with orders. The story and strange visitors wait here too.'],forge:['Forge','hammer','Turn bars into weapons, armor and jewellery. Every piece rolls its own rarity.'],smelt:['Smelter','flame','Melt ore into bars and mix metals to find secret alloys.'],mine:['Mine','pick','Tap or hold the rock to dig. Miners dig on their own.'],gal:['Gallery','frame','Your finished pieces. Put the best on stands, and collectors make offers.'],mkt:['Market','scale','Sell quickly, buy goods, hold auctions and fulfil contracts.'],ups:['Upgrades','anvil','Better tools, talents, and the way to rebirth and the Ember Tree.'],world:['The valley','map','The tavern, the nest, the contests and the great works.'],bag:['Your bag','chest','Geodes, chests and charms you found.'],menu:['Main menu','gear','Story, achievements, statistics, settings and help.'],tavern:['Tavern','sword','Hire heroes, give them your gear and send them on quests.'],nest:['Nest','paw','Eggs hatch here into companions that help you.'],arena:['Contests','star','Show your best pieces to the judges and climb the leagues.'],works:['Hall of Works','anvil','Huge projects with a bonus that lasts forever.'],map:['The valley','map','All places at a glance.']}[id]||0),
+  pet(id){const p=S.pets.own[id],B=PETS[id];return B&&p&&tI(B.n,petSVG(id),[`Level ${p.lv}${S.pets.act.includes(id)?' · with you':' · resting in the nest'}`,...stLines(petStats(id)),'Only companions that are with you help. Tap one in a scene to pet it.'],...rarSub(B.r))},
+  hero(id){const h=hero(+id);return h&&tI(h.n,picBox({look:h.look,...h},'sm'),[`Level ${h.lv} · ${ptx(heroP(h))} power`,`Gear: ${['w','a','j'].map(k=>h.g[k]?title(h.g[k]):'').filter(Boolean).join(', ')||'none yet'}`,'Better gear makes heroes much stronger.'],...rarSub(h.r,CLS[h.c].n))},
+  quest(id){const q=QS[id];return q&&tI(q.n,gico(q.g),[`Takes ${fmtT(q.s)} · power ${ptx(qPow(q))}`,`Cleared ${S.hero.done[id]||0}×`,'Stronger heroes and better gear raise the chance.'],'Quest',q.c)},
+  // ---- buttons that need a word ----
+  help:id=>({ascend:['Raise the rarity','gem','Costs essence and gold. If it fails the piece stays as it is.'],reroll:['New traits','rune','Rolls all traits of this piece again.'],melt:['Melt down','flame','Destroys the piece and gives back essence and a bar.'],lock:['Lock','key','A locked piece is never sold, melted or given away by mistake.'],toAuc:['Auction','gavel','Collectors bid against each other. Best for your rarest pieces.'],sell:['Sell at the market','scale','Quick money. Selling many of one kind lowers its price for a while.'],onStand:['Put on a stand','frame','Collectors only make offers for pieces they can see.'],
+    luck:['Forging luck','clover','Better odds for every rarity above Common. It comes from your hammer, upgrades, talents, charms, gems and the Ember Tree.'],insp:['Inspiration','spark','Fills with every piece you forge. When it is full, the next piece is at least Epic.'],rebirth:['Rebirth','ember','Start again with embers. You keep your tree, heroes, companions, cores, great works and collection.'],cores:['Guardian cores','skull','Every guardian you beat leaves a core with a bonus that lasts forever.'],bulk:['Sell many','coins','Sell all simple pieces at once. Locked pieces and pieces on stands stay.'],gTog:['Anvil golem','anvil','Hammers for you. Upgrade it to make it faster.']}[id]||0)};
+const ACTTIP={item:'good',itemS:'good',fItem:'it',fMat:'bar',mB:'ore',mA:'ore',mG:'gem',poff:'gem',sellGem:'gem',ppart:'part',cSel:'charm',cWear:'charm',openT:'box',zone:'zone',buy:'up',talent:'tal',petO:'pet',petTap:'pet',hOpen:'hero',qPick:'hero',qOpen:'quest',place:'tab',bulkI:'it'};
+function tipOf(el){ // what does this thing on the screen stand for?
+  if(!el)return null;let k=el.dataset.tip,id='';
+  if(k){const i=k.indexOf(':');id=i<0?'':k.slice(i+1);k=i<0?k:k.slice(0,i)}
+  else{const a=el.dataset.act,d=el.dataset.id||'';if(el.dataset.tab){k='tab';id=el.dataset.tab}else if(['world','bag','menu'].includes(a)){k='tab';id=a}else if(ACTTIP[a]){k=ACTTIP[a];id=d}else{k='help';id=a}if(!id)return null}
+  let t=null;try{t=TIPS[k]&&TIPS[k](id)}catch(e){t=null;window.tipErr=(window.tipErr||[]).concat(k+':'+id+' '+e.message)}
+  return Array.isArray(t)?tI(t[0],gico(t[1]),[t[2]]):t||null;
+}
+const tipEl=e=>e.target.closest&&e.target.closest('[data-tip],[data-act],[data-tab]');
+let tipT=0,tipAt=null,tipMute=0;
+function tipHide(){const b=$('tipB');if(b&&!b.hidden){b.hidden=true;b.innerHTML=''}}
+function tipShow(t,x,y){
+  const b=$('tipB');b.style.setProperty('--c',t.c||'#c9a35a');
+  b.innerHTML=`<div class="tph"><span class="tpi">${t.ic}</span><div><b>${t.t}</b>${t.sub?`<small>${t.sub}</small>`:''}</div></div>${t.l.map(x=>x.startsWith('<div')?x:`<p>${x}</p>`).join('')}`;
+  b.hidden=false;const w=b.offsetWidth,h=b.offsetHeight,W=innerWidth,H=innerHeight;
+  b.style.left=Math.max(10,Math.min(W-w-10,x-w/2))+'px';b.style.top=(y-h-26>10?y-h-26:Math.min(H-h-10,y+30))+'px';
+}
+function tipInit(){
+  const b=document.createElement('div');b.id='tipB';b.hidden=true;b.setAttribute('role','tooltip');document.body.appendChild(b);
+  document.addEventListener('pointerdown',e=>{
+    tipHide();clearTimeout(tipT);tipAt=null;tipMute=0;if(e.button>0||e.target.closest('input,textarea,#tView'))return;
+    const el=tipEl(e);if(!el)return;tipAt={x:e.clientX,y:e.clientY};
+    tipT=setTimeout(()=>{if(!tipAt)return;const t=tipOf(el)||(el.dataset.act&&el.parentElement?tipOf(el.parentElement.closest('[data-tip]')):null);if(!t)return;tipMute=1;dn=null;holdOff();sfx.click();tipShow(t,tipAt.x,tipAt.y)},420);
+  },true);
+  const off=()=>{clearTimeout(tipT);tipAt=null};
+  document.addEventListener('pointermove',e=>{if(tipAt&&Math.hypot(e.clientX-tipAt.x,e.clientY-tipAt.y)>10)off()},true);
+  document.addEventListener('pointerup',off,true);document.addEventListener('pointercancel',off,true);document.addEventListener('scroll',()=>{off();tipHide()},true);
+  document.addEventListener('click',e=>{ // a long press only shows the info, it never also presses the button
+    if(tipMute){tipMute=0;e.stopPropagation();e.preventDefault();return}
+    const el=tipEl(e);if(el&&el.dataset.tip&&!el.dataset.act){const t=tipOf(el);if(t){sfx.click();tipShow(t,e.clientX,e.clientY)}}
+  },true);
+  document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
+}
 
 // ================= rendering =================
 let hSig='';
@@ -4885,7 +4925,7 @@ function renderHud(){ // shows what matters on the current tab; numbers change i
   const x=t==='mine'?[...Object.keys(zone().w).filter(k=>O[k]).map(k=>ore(O[k])),coal(),gms()]:t==='smelt'?[...openOres().reverse().filter(o=>S.ore[o.id]>0).map(ore),coal(),gms(),bars()]:t==='forge'||t==='counter'?[bars(),gms()]:[];
   const all=[...e,...x],sig=e.length+'|'+all.map(y=>y[0]).join();
   if(sig!==hSig){hSig=sig;
-    $('hud').innerHTML=`<span class="res lvl"><b id="hLv"></b><span class="xpb"><i id="hXp"></i></span></span><span class="res big" id="goldBox"><span id="coinIcon" style="display:inline-flex">${COIN}</span><b id="gold"></b></span>`+all.map(([k,ic],i)=>`${i===e.length?'<span class="sep"></span>':''}<span class="res">${ic}<span id="h_${k}"></span></span>`).join('');
+    $('hud').innerHTML=`<span class="res lvl" data-tip="lvl"><b id="hLv"></b><span class="xpb"><i id="hXp"></i></span></span><span class="res big" data-tip="gold" id="goldBox"><span id="coinIcon" style="display:inline-flex">${COIN}</span><b id="gold"></b></span>`+all.map(([k,ic],i)=>`${i===e.length?'<span class="sep"></span>':''}<span class="res" data-tip="${['rep','emb','ess','bars','gems'].includes(k)?k:'ore:'+k}">${ic}<span id="h_${k}"></span></span>`).join('');
   }
   const set=(id,v)=>{const el=$(id);if(el&&el.textContent!==v)el.textContent=v};
   set('hLv','Lv '+S.level);set('gold',fmt(S.gold));$('hXp').style.width=Math.min(100,S.xp/xpNeed(S.level)*100)+'%';all.forEach(([k,,v])=>set('h_'+k,fmt(v)));
@@ -5015,12 +5055,12 @@ function renderIndex(){
   const keys=Object.keys(S.index).sort((x,y)=>matVal(y)-matVal(x)),sec=new Set(keys.filter(named).map(k=>{const{b,a}=parseKey(k);return aname(b,a)[0]})).size,l=idxAll?keys:keys.slice(0,10);
   const sig=idxAll+keys.length+l.map(k=>k+(S.bars[k]||0)+S.index[k].made).join();if(sig===ixSig)return;ixSig=sig;
   $('idxInfo').textContent=`secret alloys ${sec} of ${SECRET}`;
-  $('idx').innerHTML=keys.length?l.map(k=>{const st=matStats(k,S.barQ[k]||0);return `<div class="alloy" style="--c:${matColor(k)}">${ingotK(k)}<div><b>${matName(k)}${named(k)?' <span class="sec">★</span>':''}</b><div class="comp">${compIcons(k)}<span class="mut sm">value ×${+matVal(k).toFixed(1)}</span></div>${statBars(st)}</div><div class="stock">${fmt(S.bars[k]||0)}<small>in stock</small><small>${fmt(S.index[k].made)} made</small></div></div>`}).join('')+(keys.length>10?`<button class="btn alt wide" data-act="idxAll">${idxAll?'Show fewer':`Show all ${keys.length}`}</button>`:'')
+  $('idx').innerHTML=keys.length?l.map(k=>{const st=matStats(k,S.barQ[k]||0);return `<div class="alloy" data-tip="bar:${k}" style="--c:${matColor(k)}">${ingotK(k)}<div><b>${matName(k)}${named(k)?' <span class="sec">★</span>':''}</b><div class="comp">${compIcons(k)}<span class="mut sm">value ×${+matVal(k).toFixed(1)}</span></div>${statBars(st)}</div><div class="stock">${fmt(S.bars[k]||0)}<small>in stock</small><small>${fmt(S.index[k].made)} made</small></div></div>`}).join('')+(keys.length>10?`<button class="btn alt wide" data-act="idxAll">${idxAll?'Show fewer':`Show all ${keys.length}`}</button>`:'')
     :'<div class="empty">Smelt something to start your index. Every new combination you make shows up here.</div>';
 }
 function renderBook(){
   $('book').innerHTML=ITEMS.map(it=>{const on=canMake(it);
-    return `<div class="tile${on?'':' locked'}">${itemSVG(it.id,on?'#b8c2cc':'#888')}<b>${it.n}</b><span>${on?it.bars+(it.bars>1?' bars':' bar')+(it.gems?` + ${it.gems} gem${it.gems>1?'s':''}`:''):it.bp?'blueprint':'★ '+it.rep}</span></div>`}).join('');
+    return `<div data-tip="it:${it.id}" class="tile${on?'':' locked'}">${itemSVG(it.id,on?'#b8c2cc':'#888')}<b>${it.n}</b><span>${on?it.bars+(it.bars>1?' bars':' bar')+(it.gems?` + ${it.gems} gem${it.gems>1?'s':''}`:''):it.bp?'blueprint':'★ '+it.rep}</span></div>`}).join('');
 }
 let sSig='',fSig='',kSig='';
 function renderSmelt(){
@@ -5109,24 +5149,24 @@ function renderMine(){
   $('cart').innerHTML=`<svg viewBox="0 0 100 72" aria-hidden="true">${f.map((id,i)=>{const[x,y]=pos[i],c=colOf(id);return `<polygon points="${x-9},${y+8} ${x-3},${y-3} ${x+8},${y} ${x+9},${y+9}" fill="${c}" stroke="${dark(c)}" stroke-width="1.5"/><polygon points="${x-9},${y+8} ${x-3},${y-3} ${x},${y+4}" fill="#fff" opacity=".35"/>`}).join('')}
     <path d="M6 32H94L86 60H14Z" fill="url(#gSteel)" stroke="#0c0e10" stroke-width="2"/><path d="M4 30H96V36H4Z" fill="#5c646d" stroke="#0c0e10" stroke-width="1.5"/><path d="M30 34V58M50 34V60M70 34V58" stroke="#1b1e22" stroke-width="2"/>
     <circle cx="26" cy="64" r="7" fill="#2a2d31" stroke="#0c0e10" stroke-width="2"/><circle cx="74" cy="64" r="7" fill="#2a2d31" stroke="#0c0e10" stroke-width="2"/><circle cx="26" cy="64" r="2" fill="#8d969f"/><circle cx="74" cy="64" r="2" fill="#8d969f"/></svg>`;
-  $('finds').innerHTML=S.finds.map(id=>`<div class="find" style="--c:${RAR[Math.min(6,rarOf(id))][1]}" title="${nameOf(id)}">${matIcon(id)}</div>`).join('')+Array.from({length:Math.max(0,8-S.finds.length)},()=>'<div class="find empty">?</div>').join('')}
+  $('finds').innerHTML=S.finds.map(id=>`<div class="find" data-tip="ore:${id}" style="--c:${RAR[Math.min(6,rarOf(id))][1]}">${matIcon(id)}</div>`).join('')+Array.from({length:Math.max(0,8-S.finds.length)},()=>'<div class="find empty">?</div>').join('')}
   const m=S.lv.miners,show=Math.min(3,m),hat=S.lv.crew>=9?'#ff9be0':S.lv.crew>=6?'#5fe0d8':S.lv.crew>=3?'#c9d1d9':'#e0b13a';
   if($('miners').dataset.n!=m+hat){$('miners').dataset.n=m+hat;$('miners').innerHTML=Array.from({length:show},(_,i)=>`<svg viewBox="0 0 48 64" aria-hidden="true" style="animation-delay:${i*.2}s"><ellipse cx="24" cy="62" rx="14" ry="2.5" fill="#000" opacity=".5"/><path d="M12 62V40Q12 32 24 32Q36 32 36 40V62Z" fill="#6a4f3a"/><path d="M12 50H36V54H12Z" fill="#3a2614"/><circle cx="24" cy="24" r="9" fill="#d9a47a"/><path d="M14 22Q14 11 24 11Q34 11 34 22Z" fill="${hat}"/><circle cx="24" cy="16" r="2.5" fill="#fff6c8"/><g class="arm" style="animation-delay:${-i*.25}s"><path d="M30 38L42 30" stroke="#6a4f3a" stroke-width="5" stroke-linecap="round"/><path d="M38 16L44 46" stroke="#7a5530" stroke-width="3" stroke-linecap="round"/><path d="M30 18Q40 10 50 16" stroke="#8d969f" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>`).join('')+(m>3?`<b>×${m}</b>`:'');}
   const bn=bagN(),tv=S.geo+'|'+CHESTS.map(c=>S.chests[c.id]).join();if($('trove').dataset.s!==tv){$('trove').dataset.s=tv;$('trove').innerHTML=bn?`<button class="slot on trv" data-act="bag" data-id="loot"><span class="tic">${S.geo?GEODE():''}${CHESTS.filter(c=>S.chests[c.id]).slice(-2).map(c=>CHEST(c.id)).join('')}</span><div><b>${bn} treasure${bn>1?'s':''} to open</b><small>${[S.geo&&`${S.geo} geode${S.geo>1?'s':''}`,...CHESTS.map(c=>S.chests[c.id]&&`${S.chests[c.id]} ${c.n.toLowerCase()}${S.chests[c.id]>1?'s':''}`)].filter(Boolean).join(', ')}</small></div></button>`:''}
   const gs=GEMS.filter(g=>S.gems[g.id]),stSig=[!!S.mat.stone,gm(),...gs.map(g=>g.id)].join();
   if(stSig!==tSig){tSig=stSig;
-    $('stash').innerHTML=`<div class="st">${STONE('')}<b id="s_stone"></b><span>Stone, for pommels and alloys</span><button class="btn alt" data-act="sellStone" ${S.mat.stone?'':'disabled'}>Sell all${S.mat.stone?` · ${COIN}<i id="s_sum" style="font-style:normal"></i>`:''}</button></div>
-      <div class="st">${COAL('')}<b id="s_coal"></b><span>Coal turns metals into steels</span><button class="btn alt" data-act="tab" data-go="smelt">To the smelter</button></div>`
-      +gs.map(g=>`<div class="st">${gemIcon(g)}<b id="s_${g.id}"></b><span>${g.n}, for alloys, jewellery and the fire</span><button class="btn alt" data-act="sellGem" data-id="${g.id}">Sell 1 · ${COIN}${fmt(Math.round(g.sell*gm()))}</button></div>`).join('');
+    $('stash').innerHTML=`<div class="st" data-tip="ore:stone">${STONE('')}<b id="s_stone"></b><span>Stone, for pommels and alloys</span><button class="btn alt" data-act="sellStone" ${S.mat.stone?'':'disabled'}>Sell all${S.mat.stone?` · ${COIN}<i id="s_sum" style="font-style:normal"></i>`:''}</button></div>
+      <div class="st" data-tip="ore:coal">${COAL('')}<b id="s_coal"></b><span>Coal turns metals into steels</span><button class="btn alt" data-act="tab" data-go="smelt">To the smelter</button></div>`
+      +gs.map(g=>`<div class="st" data-tip="gem:${g.id}">${gemIcon(g)}<b id="s_${g.id}"></b><span>${g.n}, for alloys, jewellery and the fire</span><button class="btn alt" data-act="sellGem" data-id="${g.id}">Sell 1 · ${COIN}${fmt(Math.round(g.sell*gm()))}</button></div>`).join('');
   }
   {const set=(id,v)=>{const el=$(id);if(el&&el.textContent!==v)el.textContent=v};set('s_stone',fmt(S.mat.stone));set('s_coal',fmt(S.mat.coal));set('s_sum',fmt(Math.round(S.mat.stone*gm())));gs.forEach(g=>set('s_'+g.id,fmt(S.gems[g.id])))}
   const sig=[S.zone,S.unlocked,findLuck().toFixed(2),S.lv.luck,tal('geo')].join(',');
   if(sig!==mSig){mSig=sig;
     const t=lootTable(),sum=t.reduce((a,x)=>a+x[1],0),geo=1+.2*tal('geo'),vl=1+.08*S.lv.luck+charm('find')*.5;
-    const row=(ic,nm,rn,rc,p)=>`<div class="odd">${ic}<div><b>${nm}</b><small style="color:${rc}">${rn}</small></div><div class="bar"><i style="width:${Math.max(p,1)}%;background:${rc}"></i></div><span class="pc">${(p<9.95?+p.toFixed(1):p.toFixed(0))+'%'}</span></div>`;
-    $('odds').innerHTML=[...t].sort((a,b)=>b[1]-a[1]).map(([id,w])=>{const r=id==='gem'?2:rarOf(id);return row(id==='gem'?gemIcon(G.ruby):matIcon(id),id==='gem'?'Any gem':nameOf(id),RAR[r][0],RAR[r][1],w/sum*100)}).join('')
-      +row(GEODE(),'Geode','on top of the find',RAR[2][1],2.8*geo)+row(CHEST('iron'),'Chest','on top of the find',RAR[4][1],.5*geo)
-      +Object.entries(VEINS).map(([k,v])=>row(`<svg viewBox="0 0 48 48"><path d="M6 34L10 18L22 9L36 12L44 26L40 38L20 42Z" fill="${dk(v.c,.35)}" stroke="${v.c}" stroke-width="2.6"/><path d="M24 17l2.4 6.6L33 26l-6.6 2.4L24 35l-2.4-6.6L15 26l6.6-2.4z" fill="${v.c}"/></svg>`,v.n,v.d,v.c,v.p*vl)).join('');
+    const row=(ic,nm,rn,rc,p,tp='')=>`<div class="odd" data-tip="${tp}">${ic}<div><b>${nm}</b><small style="color:${rc}">${rn}</small></div><div class="bar"><i style="width:${Math.max(p,1)}%;background:${rc}"></i></div><span class="pc">${(p<9.95?+p.toFixed(1):p.toFixed(0))+'%'}</span></div>`;
+    $('odds').innerHTML=[...t].sort((a,b)=>b[1]-a[1]).map(([id,w])=>{const r=id==='gem'?2:rarOf(id);return row(id==='gem'?gemIcon(G.ruby):matIcon(id),id==='gem'?'Any gem':nameOf(id),RAR[r][0],RAR[r][1],w/sum*100,id==='gem'?'gems':'ore:'+id)}).join('')
+      +row(GEODE(),'Geode','on top of the find',RAR[2][1],2.8*geo,'box:geode')+row(CHEST('iron'),'Chest','on top of the find',RAR[4][1],.5*geo,'box:iron')
+      +Object.entries(VEINS).map(([k,v])=>row(`<svg viewBox="0 0 48 48"><path d="M6 34L10 18L22 9L36 12L44 26L40 38L20 42Z" fill="${dk(v.c,.35)}" stroke="${v.c}" stroke-width="2.6"/><path d="M24 17l2.4 6.6L33 26l-6.6 2.4L24 35l-2.4-6.6L15 26l6.6-2.4z" fill="${v.c}"/></svg>`,v.n,v.d,v.c,v.p*vl,'vein:'+k)).join('');
   }
   const dps=minerDps(),st=[[+tapDmg().toFixed(1),'damage per tap'],[rockMax(),S.vein?'toughness of this rock':'rock toughness here'],[m,m===1?'miner digging':'miners digging'],[m?fmt(dps/zone().hp*60):'0','rocks per minute from miners']];
   $('mStats').innerHTML=st.map(([v,l])=>`<div class="stat"><b>${v}</b><span class="mut sm">${l}</span></div>`).join('');
@@ -5205,7 +5245,7 @@ $('smelter').addEventListener('pointerdown',e=>{
   box.classList.add('boost');clearTimeout(box._b);box._b=setTimeout(()=>box.classList.remove('boost'),350);
   jobsStep(0);flush();updateBars();
 });
-$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeMenu()});
+document.addEventListener('click',e=>{if(e.target.id==='sheet')closeMenu()});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(talkOn)talkEnd();else if(!$('sheet').hidden)closeMenu();else if(!$('tree').hidden)closeTree();else playNow()});
 let lastSwing=0,rockBusy=0;
 let holdT=0;
@@ -5337,12 +5377,14 @@ function act(b){
   if(a==='tClose'){closeTree();return}
   if(a==='tTake')treeTake(id);
   if(a==='tRefund')treeRefund(id);
-  if(a==='tMast')treeMast(id,+b.dataset.n);
   if(a==='tFate')treeFate(id);
   if(a==='tSum'){openSheet('tsum');return}
   if(a==='tReset'){if(!arm(b,'Tap again to refund every node'))return;treeReset();closeMenu()}
   if(a==='tZoom'){tZoomBy(n>0?1.6:1/1.6);return}
   if(a==='tHome'){tHome();return}
+  if(a==='tReg'){sfx.click();tRegGo(+id);return}
+  if(a==='tHeart'){treeHeart();return}
+  if(a==='tNext'){sfx.click();tNext();return}
   if(a==='tFind'){const s=$('tSearch');s.hidden=!s.hidden;if(s.hidden){tQ='';$('tQ').value='';treeUI()}else $('tQ').focus();tZoomPos();return}
   if(a==='tDesel'){tSel=null;treeUI();return}
   if(a==='buy')buy(id);
@@ -5402,17 +5444,18 @@ function act8(a,id,n,b){
     case'codeC':{const s=sh;if(s&&s.code)copyT(s.code,$('codeO')).then(ok=>toast(ok?'Copied. Keep it somewhere safe.':'That did not work. Press and hold the text to copy it.'));return 1}
     case'codeL':{const t=$('codeI').value;readCode(t).then(o=>{adopt(o,'load');toast('Welcome back to your forge','','',1)}).catch(()=>toast('This is not a complete Smithly save code'));return 1}
     case'backL':{if(!arm(b,'Sure?'))return 1;let raw=null;if(isNaN(n))raw=localStorage.getItem(id);else{const l=readB()[n];raw=l&&l.s}try{if(!raw)throw 0;adopt(JSON.parse(raw),'back');toast('Your older save is back','','',1)}catch(e){toast('This save could not be read')}return 1}
-    case'wipeGo':if(!arm(b,'Tap again to erase everything'))return 1;{const set=S.set,snd=S.sound;backup('wipe');endFight();loadState(null);S.set=set;S.sound=snd;S.news='8';newGame=1;freshSigs();save();closeMenu(1);applySet();show('counter');mark(...ALL,'upsF');flush();firstRun=afterPlay;openMain(1)}return 1;
+    case'wipeGo':if(!arm(b,'Tap again to erase everything'))return 1;{const set=S.set,snd=S.sound;backup('wipe');endFight();loadState(null);S.set=set;S.sound=snd;S.news='9';newGame=1;freshSigs();save();closeMenu(1);applySet();show('counter');mark(...ALL,'upsF');flush();firstRun=afterPlay;openMain(1)}return 1;
     case'gift':openGift();return 1;
     case'bufI':{const x=(S.buf||[])[n];if(x)toast(`${x.n}: ${stLines(x.o).join(' · ')}, for ${fmtT(x.t)}`,bufIcon(x),'gold');return 1}
   }
   return 0;
 }
-function freshSigs(){gSig=sSig2=mkSig=mvSig=zSig=rkSig=apSig=goSig=ixSig=hSig=tSig=mSig=sSig=oSig=uSig=fSig=kSig='';cSig=null;stSig=encSig=feSig=gdSig=petSig=wdSig=wsSig='-';TVW.init=0;tSel=null;visiting=false;away=null}
+function freshSigs(){tipHide();gSig=sSig2=mkSig=mvSig=zSig=rkSig=apSig=goSig=ixSig=hSig=tSig=mSig=sSig=oSig=uSig=fSig=kSig='';cSig=null;stSig=encSig=feSig=gdSig=petSig=wdSig=wsSig='-';TVW.init=0;tSel=null;visiting=false;away=null}
 // brings any older save up to date; without one it starts a new game
 function loadState(s,raw){
   if(s&&!(s.v>=6)&&raw){try{localStorage.setItem('smithly-backup-v5',raw)}catch(e){}} // keep the old save, just in case
   if(s&&s.v===6&&raw){try{localStorage.setItem('smithly-backup-v6',raw)}catch(e){}}
+  if(s&&s.v===8&&raw&&!(s.tree&&s.tree.v===2)){try{localStorage.setItem('smithly-backup-v8',raw)}catch(e){}}
   if(s&&s.v===7&&raw){try{localStorage.setItem('smithly-backup-v7',raw)}catch(e){}}
   const f=fresh();
   S=Object.assign(f,s||{});treeLoad();
@@ -5468,15 +5511,15 @@ function checkWorld(){ // throws out anything in the newer parts that could not 
 let newGame=0;
 function afterPlay(){ // what waits behind the title screen
   if(newGame){newGame=0;storyGo();return}
-  if(S.news!=='8'){S.news='8';openSheet('news');save();return}
+  if(S.news!=='9'){S.news='9';openSheet('news');save();return}
   showAway();if(!sh&&S.tab==='counter')playVisits();
 }
 function start(d){
   let s=d&&d.S,raw=null;
   if(!s){try{raw=localStorage.getItem(KEY)||localStorage.getItem(OLDKEY);s=JSON.parse(raw)}catch(e){}}
-  loadState(s,raw);newGame=s?0:1;if(!s)S.news='8';
+  loadState(s,raw);newGame=s?0:1;if(!s)S.news='9';
   for(const[k,t]of[['counter','counter'],['forge','forge'],['smelter','smelt'],['mine','mine'],['gal','gal'],['mkt','mkt']]){const z=document.createElement('div');z.className='petz';z.dataset.t=t;$(k).appendChild(z)}
-  glyphInit();applySet();
+  glyphInit();tipInit();applySet();setTimeout(tWarm,1200);
   embersInit('embers',66,30);embersInit('embers2',20,30);
   {const H=document.querySelector('header'),f=()=>document.documentElement.style.setProperty('--hh',H.offsetHeight-1+'px');f();try{new ResizeObserver(f).observe(H)}catch(e){}}
   if(s)catchUp((Date.now()-S.last)/1000);
